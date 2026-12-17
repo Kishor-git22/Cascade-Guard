@@ -1,0 +1,19 @@
+# CascadeGuard runtime config, read by the Go gateway and the Rust core.
+# No secrets here: the LLM API key comes only from the ANTHROPIC_API_KEY environment variable.
+llm:
+  provider: anthropic
+  model: "<set me>"              # the big model used as baseline
+  price_per_mtok_in: 0.0         # fill from provider pricing page on the day
+  price_per_mtok_out: 0.0
+  prompt_version: v1
+small_model:
+  name: jhu-clsp/mmBERT-small
+  checkpoint: models/mmbert_banking77_v1
+  server_cost_per_1k_usd: 0.0    # fixed CPU server cost, estimated
+router:
+  target_error: 0.02
+  threshold_file: models/threshold_v1.json
+serving:
+  default_mode: replay
+  daily_usd_cap: 1.0
+  per_ip_per_min: 10

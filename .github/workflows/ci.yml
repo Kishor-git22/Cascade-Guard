@@ -18,9 +18,6 @@ jobs:
     name: rust
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    defaults:
-      run:
-        working-directory: crates
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -28,20 +25,15 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: crates
-      - name: cargo fmt
-        run: cargo fmt --all --check
-      - name: cargo clippy
-        run: cargo clippy --all-targets --locked -- -D warnings
-      - name: cargo test
-        run: cargo test --locked
+      - name: lint
+        run: make lint-rust
+      - name: test
+        run: make test-rust
 
   go:
     name: go
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: go
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -50,28 +42,19 @@ jobs:
         with:
           go-version-file: go/go.mod
           cache: false
-      - name: gofmt
-        run: |
-          unformatted="$(gofmt -l .)"
-          if [ -n "$unformatted" ]; then
-            echo "Files need gofmt:"; echo "$unformatted"; exit 1
-          fi
-      - name: go vet
-        run: go vet ./...
       - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
           version: v2.16.0
-          working-directory: go
-      - name: go test
-        run: go test -race ./...
+          install-only: true
+      - name: lint
+        run: make lint-go
+      - name: test
+        run: make test-go
 
   python:
     name: python
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: training
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -79,24 +62,18 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           working-directory: training
-      - name: uv sync
-        run: uv sync --locked
-      - name: ruff check
-        run: uv run ruff check
-      - name: ruff format
-        run: uv run ruff format --check
-      - name: pytest
-        run: uv run pytest
+      - name: lint
+        run: make lint-python
+      - name: test
+        run: make test-python
       - name: pip-audit
+        working-directory: training
         run: uv run pip-audit --strict --progress-spinner off
 
   proto:
     name: proto
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: proto
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -105,10 +82,8 @@ jobs:
         with:
           setup_only: true
           version: 1.76.0
-      - name: buf lint
-        run: buf lint
-      - name: buf format
-        run: buf format -d --exit-code
+      - name: lint
+        run: make proto
 
   secrets:
     name: secrets
