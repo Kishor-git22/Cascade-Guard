@@ -6,7 +6,8 @@ SHELL := /bin/bash
 SEMGREP_CONFIGS := --config p/secrets --config p/owasp-top-ten --config p/python --config p/golang --config p/rust
 
 .PHONY: help setup proto build test test-rust test-go test-python \
-        lint lint-rust lint-go lint-python security ci \
+        lint lint-rust lint-go lint-python security deps \
+        coverage coverage-rust coverage-go coverage-python ci \
         data train export eval serve
 
 help: ## List targets
@@ -56,7 +57,26 @@ security: ## gitleaks, semgrep, pip-audit
 	semgrep scan $(SEMGREP_CONFIGS) --error --metrics off
 	cd training && uv run pip-audit --strict --progress-spinner off
 
-ci: lint test security ## Everything CI runs
+deps: ## Dependency checks: cargo-deny, govulncheck, pip-audit
+	cd crates && cargo deny check
+	cd go && govulncheck ./...
+	cd training && uv run pip-audit --strict --progress-spinner off
+
+coverage: coverage-rust coverage-go coverage-python ## Coverage reports in coverage/
+
+coverage-rust: ## Rust coverage (lcov)
+	mkdir -p coverage
+	cd crates && cargo llvm-cov --locked --workspace --lcov --output-path ../coverage/rust.lcov
+
+coverage-go: ## Go coverage (coverprofile)
+	mkdir -p coverage
+	cd go && go test -race -covermode=atomic -coverprofile=../coverage/go.out ./...
+
+coverage-python: ## Python coverage (xml)
+	mkdir -p coverage
+	cd training && uv run pytest --cov=. --cov-report=xml:../coverage/python.xml --cov-report=term
+
+ci: lint test security deps coverage ## Everything CI runs
 
 data: ## Download and freeze splits (#12)
 	@echo "make data: not implemented yet, see issue #12" >&2; exit 1
