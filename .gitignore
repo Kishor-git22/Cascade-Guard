@@ -10,3 +10,17 @@ training/.venv/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Data and model weights (never committed)
+data/raw/
+models/**
+!models/
+!models/threshold_*.json
+*.onnx
+*.safetensors
+*.bin
