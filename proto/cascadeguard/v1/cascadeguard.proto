@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package cascadeguard.v1;
+
+// CoreService is the Rust core's gRPC API, called by the Go gateway.
+// Placeholder: Classify, Finalize and VerifyAudit are added in #16.
+service CoreService {
+  // Health reports whether the core is ready to serve.
+  rpc Health(HealthRequest) returns (HealthResponse);
+}
+
+// HealthRequest has no fields.
+message HealthRequest {}
+
+// HealthResponse reports the core's readiness.
+message HealthResponse {
+  // ready is true when the model and policy are loaded.
+  bool ready = 1;
+}

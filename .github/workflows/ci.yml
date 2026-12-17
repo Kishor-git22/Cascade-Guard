@@ -90,6 +90,26 @@ jobs:
       - name: pip-audit
         run: uv run pip-audit --strict --progress-spinner off
 
+  proto:
+    name: proto
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: proto
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: bufbuild/buf-action@37ac33d8960807670a6e9719080e885197b09cc6 # v1.7.0
+        with:
+          setup_only: true
+          version: 1.76.0
+      - name: buf lint
+        run: buf lint
+      - name: buf format
+        run: buf format -d --exit-code
+
   secrets:
     name: secrets
     runs-on: ubuntu-latest
