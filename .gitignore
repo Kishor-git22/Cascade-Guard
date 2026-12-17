@@ -1,0 +1,6 @@
+# Claude Code: local skills, plugins, agents, commands and settings
+.claude/
+.mcp.json
+
+# Rust build output
+crates/target/
