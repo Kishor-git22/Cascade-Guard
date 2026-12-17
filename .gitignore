@@ -24,3 +24,7 @@ models/**
 *.onnx
 *.safetensors
 *.bin
+
+# Coverage reports
+coverage/
+.coverage
