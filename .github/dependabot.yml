@@ -1,0 +1,58 @@
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: ci(deps)
+    labels: ["type: ci", "area: infra"]
+
+  - package-ecosystem: cargo
+    directory: /crates
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      cargo-minor-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore(deps)
+    labels: ["type: chore", "area: rust"]
+
+  - package-ecosystem: gomod
+    directory: /go
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      gomod-minor-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore(deps)
+    labels: ["type: chore", "area: go"]
+
+  - package-ecosystem: uv
+    directory: /training
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      uv-minor-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore(deps)
+    labels: ["type: chore", "area: training"]
