@@ -1,6 +1,6 @@
 # CascadeGuard: project instructions
 
-The full design is in `PROJECT_SPEC.md`; read the section for the current issue before coding. The global `~/.claude/CLAUDE.md` rules (approval, tests, OWASP security, git safety) still apply. This file adds the project-specific parts.
+The full design is in `docs/design.md` and the engineering rules are in `CONTRIBUTING.md`; read the section for the current issue before coding. The global `~/.claude/CLAUDE.md` rules (approval, tests, OWASP security, git safety) still apply. This file adds the project-specific parts.
 
 ## Stack
 - **Rust core** (`crates/`): redact, model, conformal, policy, audit, core-server (tokio, tonic, ort, tokenizers, rusqlite, sha2).
@@ -37,6 +37,8 @@ The full design is in `PROJECT_SPEC.md`; read the section for the current issue 
 - PR title: conventional prefix + summary. Body: `Closes #N`, labels, project, milestone.
 - PR body: mermaid Flow Before/After and Sequence diagrams where they apply; always the Security Impact block, Security Checklist and Security Scans & OWASP section, with real results only.
 - No Linear links and no AI attribution lines.
+- Merge only with **Merge pull request** (merge commit); squash and rebase merging are disabled.
+- **Never delete merged branches**, locally or on GitHub. Auto-delete on merge is off; handover blocks never include `git branch -D` or `git push --delete`.
 
 ## Project rules (from the spec)
 - Never put a number in the README or docs that did not come from a run in `results/`.

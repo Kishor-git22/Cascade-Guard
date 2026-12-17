@@ -97,6 +97,11 @@ make data
 make eval                     # writes results/<date>_<commit>.md
 ```
 
+## Docs
+
+- [Design](docs/design.md): architecture, components, evals and build phases
+- [Contributing](CONTRIBUTING.md): setup, checks, branch and engineering rules
+
 ## Project layout
 
 ```

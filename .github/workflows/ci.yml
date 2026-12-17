@@ -85,6 +85,25 @@ jobs:
       - name: lint
         run: make proto
 
+  links:
+    name: links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          # Planned files, excluded until their issue creates them:
+          # docs/case_study.md, docs/compliance.md, docs/demo.gif (#38); results/ (#21, #31).
+          args: >-
+            --offline --include-fragments --no-progress
+            --exclude 'docs/case_study\.md$' --exclude 'docs/compliance\.md$'
+            --exclude 'docs/demo\.gif$' --exclude '/results(/sweep\.png)?$'
+            './**/*.md'
+          fail: true
+
   secrets:
     name: secrets
     runs-on: ubuntu-latest
