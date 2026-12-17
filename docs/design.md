@@ -1,8 +1,6 @@
-# CascadeGuard: project spec for Claude Code
+# CascadeGuard: design
 
-> Hand this whole file to Claude Code in VS Code. Save it in the empty repo as `PROJECT_SPEC.md`, then say:
-> "Read PROJECT_SPEC.md. Build Phase 0 only, run its checks, and stop for my review."
-> Go one phase at a time. Each phase ends with checks that must pass.
+The design for CascadeGuard: what it does, how it is built, and how it is measured. Engineering rules for contributors are in [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 
 ---
 
@@ -25,7 +23,7 @@ If the small model cannot hold accuracy, report that honestly with the threshold
 ## 2. Design principles (rules for every phase)
 
 1. **Safety before savings.** Critical intents are routed by a fixed rule, never by a confidence score.
-2. **Rules for policy, models for language.** Redaction, critical routing and "never ask for OTP/PIN/CVV/card number" are plain, tested Python. ML only reads the customer's words.
+2. **Rules for policy, models for language.** Redaction, critical routing and "never ask for OTP/PIN/CVV/card number" are plain, tested Rust (the `redact` and `policy` crates). ML only reads the customer's words.
 3. **A stated guarantee.** The threshold comes from conformal risk control with a written target error (default 2%), stated in the README.
 4. **The LLM is the teacher.** LLM labels become training data for the small model, checked against a human-labelled gold set.
 5. **Honest baselines.** Always compare LLM-only, small-only, router, and a **cost-matched random mix**, with 95% bootstrap intervals, sliced by language and intent.
@@ -100,7 +98,7 @@ Modes: `llm_only`, `small_only`, `router`, `random_mix` (cost-matched baseline),
 
 ```
 cascadeguard/
-├── PROJECT_SPEC.md
+├── docs/design.md
 ├── README.md
 ├── Makefile                    # setup, proto, data, train, export, build, eval, serve, test
 ├── config.yaml                 # models, prices, thresholds, caps (read by Go and Rust)
@@ -368,20 +366,7 @@ serving:
 
 ---
 
-## 13. Instructions for Claude Code
-
-- Work one phase at a time; stop after each with a short summary and the check results.
-- Never put numbers in the README that did not come from a run in `results/`.
-- Never commit secrets, `data/raw` or model weights. Read the API key only from the environment, and only in the Go gateway.
-- Cache every LLM call; print estimated cost before any run that would call the LLM more than 200 times and wait for my OK.
-- Verify crate and module APIs (`ort`, `tokenizers`, `tonic`, `anthropic-sdk-go`, mmBERT ONNX export) from their current docs before writing code against them; pin versions.
-- Rust: no `unwrap()` in server code paths, `clippy` clean. Go: errors wrapped with context, `golangci-lint` clean.
-- Keep Rust and Python numerically in sync with shared test vectors (model outputs, conformal sets).
-- Small, tested functions; a test with every module. Conventional commits.
-
----
-
-## 14. References
+## 13. References
 
 - FrugalGPT (LLM cascades): https://arxiv.org/abs/2305.05176
 - Online Cascade Learning (ICML 2024): https://arxiv.org/html/2402.04513v3
