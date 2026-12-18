@@ -96,3 +96,19 @@ def test_fuzz_uses_a_dated_nightly() -> None:
     assert re.fullmatch(r"nightly-\d{4}-\d{2}-\d{2}", job["env"]["NIGHTLY"])
     runs = " ".join(step.get("run", "") for step in job["steps"])
     assert "+nightly " not in runs and "install nightly" not in runs
+
+
+def test_release_uses_the_bot_app_token() -> None:
+    job = load(ROOT / ".github" / "workflows" / "release.yml")["jobs"]["release-please"]
+    assert job["permissions"] == {"contents": "read"}
+    steps = job["steps"]
+    app = next(s for s in steps if "create-github-app-token" in s.get("uses", ""))
+    assert app["with"]["private-key"] == "${{ secrets.BOT_APP_KEY }}"
+    assert app["with"]["repositories"] == "${{ github.event.repository.name }}"
+    release = next(s for s in steps if "release-please-action" in s.get("uses", ""))
+    # The credential must come from the app-token step's output, not a stored secret.
+    assert "steps.app.outputs." in release["with"]["token"]
+    assert "secrets." not in release["with"]["token"]
+    assert (
+        "RELEASE_PLEASE_TOKEN" not in (ROOT / ".github" / "workflows" / "release.yml").read_text()
+    )
