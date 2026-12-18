@@ -20,7 +20,8 @@ CI runs the same `make` targets. A PR can merge only when every required check p
   `git fetch origin && git switch --no-track -c <type>/<issue>-<slug> origin/main`
 - Types: `feat`, `fix`, `chore`, `docs`, `test`, `ci`, `perf`.
 - Commits and PR titles use [Conventional Commits](https://www.conventionalcommits.org/) (`feat: ...`, `fix: ...`); release-please reads them.
-- PRs say `Closes #N` and are merged with **Merge pull request**.
+- PRs say `Closes #N` and are merged with **Merge pull request**. New issues use the forms in `.github/ISSUE_TEMPLATE/`; PRs use `.github/pull_request_template.md`.
+- Report security problems privately through the repository's "Report a vulnerability" button, never in a public issue.
 
 ## Engineering rules
 
