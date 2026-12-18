@@ -1,0 +1,6 @@
+target/
+artifacts/
+coverage/
+# Generated inputs; only the hand-written seeds are committed.
+corpus/redact/*
+!corpus/redact/seed-*

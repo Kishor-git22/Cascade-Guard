@@ -89,3 +89,10 @@ def test_claude_review_is_read_only() -> None:
     disallowed = args.split("--disallowedTools", 1)[1]
     for tool in ("Edit", "Write", "WebFetch", "Read(/proc/**)"):
         assert tool in disallowed, tool
+
+
+def test_fuzz_uses_a_dated_nightly() -> None:
+    job = load(ROOT / ".github" / "workflows" / "fuzz.yml")["jobs"]["redact"]
+    assert re.fullmatch(r"nightly-\d{4}-\d{2}-\d{2}", job["env"]["NIGHTLY"])
+    runs = " ".join(step.get("run", "") for step in job["steps"])
+    assert "+nightly " not in runs and "install nightly" not in runs

@@ -37,7 +37,7 @@ flowchart LR
 | STRIDE | Threat | Mitigation | Proof |
 |---|---|---|---|
 | D | Cost denial of service: floods of tickets exhaust the LLM budget | Per-client rate limit and a daily USD spend cap; every LLM call is cached | 🔜 #20, #19 |
-| D | Huge or crafted input slows redaction (ReDoS, quadratic scans) | The `regex` crate runs in linear time; overlap resolution is O(n log n) | ✅ `crates/redact/tests/props.rs::many_matches_run_in_linear_time`; 🔜 #43 fuzzing |
+| D | Huge or crafted input slows redaction (ReDoS, quadratic scans) | The `regex` crate runs in linear time; overlap resolution is O(n log n) | ✅ `crates/redact/tests/props.rs::many_matches_run_in_linear_time`; ✅ nightly fuzzing (`crates/redact/fuzz`, `.github/workflows/fuzz.yml`) |
 | S | Callers impersonate the dashboard or skip the gateway | The core listens only to the gateway; replay by default, live mode behind caps | 🔜 #36, #37 |
 | I | Error messages echo the customer's text | Errors carry kinds, never text | ✅ `crates/policy/src/lib.rs::violation_message_never_contains_reply_text`; 🔜 #20 |
 
@@ -46,7 +46,7 @@ flowchart LR
 | STRIDE | Threat | Mitigation | Proof |
 |---|---|---|---|
 | I | PII (card, Aadhaar, PAN, UPI, phone) reaches the LLM, logs, traces or metric labels | Redaction in Rust before anything leaves the core. Card and Aadhaar numbers are checked with Luhn and Verhoeff. Entities keep only a kind and a byte range, never the value. | ✅ `crates/redact/src/lib.rs` unit tests (for example `redacts_valid_cards_in_all_formats`, `card_followed_by_number_is_still_redacted`, `redacts_valid_aadhaar`). ✅ `props.rs::luhn_valid_cards_are_always_removed`, `verhoeff_valid_aadhaar_is_always_removed`, `valid_card_followed_by_any_text_is_removed`. 🔜 #18 (only redacted text is returned), #44 (no PII in telemetry) |
-| T | Redaction fails silently (for example, a pattern fails to build) | Fails closed: the whole text becomes `<REDACTED>` | ✅ the `REDACTED_ALL` path in `crates/redact/src/lib.rs`; 🔜 #43 |
+| T | Redaction fails silently (for example, a pattern fails to build) | Fails closed: the whole text becomes `<REDACTED>` | ✅ the `REDACTED_ALL` path in `crates/redact/src/lib.rs`; ✅ `props.rs::no_valid_identifier_survives_in_a_message`, `text_without_identifiers_is_unchanged` |
 | D | Input that panics the core | No `unwrap`/`expect` in library code (clippy deny); property test on arbitrary input | ✅ `props.rs::never_panics`; ✅ clippy `unwrap_used`/`expect_used` = deny in CI stage 2 |
 
 ## B3: gateway ↔ LLM

@@ -1,0 +1,47 @@
+name: Fuzz
+
+# Nightly fuzzing of the redact crate (#43): 60 seconds of arbitrary UTF-8 into `redact`, which
+# must never panic and must return sorted, non-overlapping, in-bounds entities. Any crashing
+# input is uploaded as a run artifact. The fuzzer makes up its own inputs, so artifacts hold no
+# real customer data. Fuzzing needs nightly Rust; the project itself stays on its pinned toolchain.
+on:
+  schedule:
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: fuzz
+  cancel-in-progress: true
+
+jobs:
+  redact:
+    name: Fuzz redact
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      NIGHTLY: nightly-2026-12-18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # A dated nightly, so the toolchain only changes through a reviewed PR. Bump it deliberately.
+      - name: Install nightly Rust
+        run: rustup toolchain install "$NIGHTLY" --profile minimal
+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: cargo-fuzz@0.13.2
+      - name: Fuzz for 60 seconds
+        working-directory: crates/redact
+        run: cargo "+$NIGHTLY" fuzz run redact fuzz/corpus/redact -- -max_total_time=60
+      - name: Keep crashing inputs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-crashes
+          path: crates/redact/fuzz/artifacts/
+          if-no-files-found: ignore
+          retention-days: 14
