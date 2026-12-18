@@ -102,6 +102,7 @@ make eval                     # writes results/<date>_<commit>.md
 - [Design](docs/design.md): architecture, components, evals and build phases
 - [Contributing](CONTRIBUTING.md): setup, checks, branch and engineering rules
 - [Architecture decisions](docs/adr/README.md): why it is built this way
+- [Security policy](SECURITY.md): how to report a vulnerability
 
 ## Project layout
 

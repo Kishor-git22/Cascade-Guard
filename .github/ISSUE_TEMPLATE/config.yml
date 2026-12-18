@@ -2,4 +2,4 @@ blank_issues_enabled: false
 contact_links:
   - name: Report a security vulnerability
     url: https://github.com/Kishor-git22/Cascade-Guard/security/advisories/new
-    about: Report privately. Do not open a public issue for security problems.
+    about: Report privately as described in SECURITY.md. Do not open a public issue for security problems.
