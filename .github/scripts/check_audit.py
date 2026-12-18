@@ -58,8 +58,21 @@ def check(dependencies: list[dict], allowlist: dict, today: date) -> tuple[list[
     return blocked, allowed
 
 
+def inside_workdir(arg: str) -> Path:
+    """The path, resolved; refuses anything outside the current directory (path traversal)."""
+    root = Path.cwd().resolve()
+    path = (root / arg).resolve()
+    if not path.is_relative_to(root):
+        raise ValueError(f"{arg!r} is outside {root}")
+    return path
+
+
 def main(argv: list[str], today: date | None = None) -> int:
-    report_path, allowlist_path = Path(argv[0]), Path(argv[1])
+    try:
+        report_path, allowlist_path = inside_workdir(argv[0]), inside_workdir(argv[1])
+    except ValueError as exc:
+        print(f"::error::refused path: {exc}")
+        return 1
     try:
         dependencies = load_report(report_path)
     except (OSError, ValueError) as exc:

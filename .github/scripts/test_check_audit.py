@@ -20,6 +20,11 @@ VULNERABLE = {
 }
 
 
+@pytest.fixture(autouse=True)
+def in_tmp(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+
+
 @pytest.fixture
 def files(tmp_path):
     def write(report, allowlist=None):
@@ -84,3 +89,11 @@ def test_an_invalid_report_fails_closed(files, capsys, report):
 
 def test_a_missing_report_fails_closed(tmp_path):
     assert main([str(tmp_path / "absent.json"), str(tmp_path / "allow.json")], TODAY) == 1
+
+
+@pytest.mark.parametrize("bad", ["../audit.json", "/etc/passwd"])
+def test_paths_outside_the_workdir_are_refused(tmp_path, capsys, bad):
+    (tmp_path / "allow.json").write_text("{}")
+    assert main([bad, "allow.json"], TODAY) == 1
+    assert main(["allow.json", bad], TODAY) == 1
+    assert "refused path" in capsys.readouterr().out
