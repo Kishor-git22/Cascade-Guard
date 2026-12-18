@@ -1,0 +1,20 @@
+CascadeGuard
+Copyright (c) 2026 Kishor Annamalai. Licensed under the MIT License (see LICENSE).
+
+Third-party data
+----------------
+
+data/splits/ is derived from the Banking77 dataset:
+
+  Banking77, PolyAI
+  https://huggingface.co/datasets/PolyAI/banking77 (revision 1846984189f2bc0ac51c6fc3a600fa9e1714e0c6)
+  Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)
+  https://creativecommons.org/licenses/by/4.0/
+
+  Casanueva, Temčinas, Gerz, Henderson and Vulić, "Efficient Intent Detection
+  with Dual Sentence Encoders", Proceedings of the 2nd Workshop on NLP for
+  ConvAI, ACL 2020.
+
+Changes made: the original train set is split 90/10 into train and calib
+(stratified by intent, seed 42), rows are given ids, and files are stored as
+JSON Lines with intent names. The text is unchanged.

@@ -1,0 +1,33 @@
+{
+  "dataset": "PolyAI/banking77",
+  "revision": "1846984189f2bc0ac51c6fc3a600fa9e1714e0c6",
+  "license": "CC-BY-4.0",
+  "seed": 42,
+  "calib_fraction": 0.1,
+  "raw_sha256": {
+    "train": "8dc89b87a188509c42cce5a086e8f7c1ff4a225bdd9ae3f23e6cdfa5806e363a",
+    "test": "1f40f777c33f0edfa6c530ff84fe2878db6490838c12d22d036f626948905341"
+  },
+  "files": {
+    "calib": {
+      "path": "calib.jsonl",
+      "rows": 1003,
+      "sha256": "77d8bf9751033f604c1830344d6e0466f10c82bc45340a9f001549dfb3dbf647"
+    },
+    "labels": {
+      "path": "labels.json",
+      "rows": 77,
+      "sha256": "233e8e40a348b5e1db448cc791f80b4b5e2bff6291f44ec650b9e4a5207496d3"
+    },
+    "test": {
+      "path": "test.jsonl",
+      "rows": 3080,
+      "sha256": "1df800d558a3b1b701bf414006c4ebf15ee3f91fb68770d1d0683546012334b7"
+    },
+    "train": {
+      "path": "train.jsonl",
+      "rows": 9000,
+      "sha256": "378dad1011355b597b2abe884bebef66581dc49514ad048ddb52290477735355"
+    }
+  }
+}
