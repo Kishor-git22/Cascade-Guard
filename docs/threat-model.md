@@ -63,6 +63,7 @@ flowchart LR
 | STRIDE | Threat | Mitigation | Proof |
 |---|---|---|---|
 | T/R | Audit records are edited, deleted or reordered | A hash chain over every decision, checked by `verify_chain` and the `VerifyAudit` RPC | 🔜 #17 |
+| T/R | The newest records are deleted, or the whole DB is replaced (a hash chain alone cannot see this) | The chain head (latest hash and row count) is anchored in a separate append-only checkpoint that `verify_chain` checks | 🔜 #71 |
 | I | Raw text stored in the audit log | Only redacted text and hashes are stored | 🔜 #17, #18 |
 | R | A decision can't be explained later | Each decision records the model and threshold versions; `cmd/replay` rebuilds it | 🔜 #33 |
 
@@ -88,7 +89,8 @@ flowchart LR
 
 ## Residual risks
 
-- **The reply checker is keyword-based.** It can miss creative wording, and it allows a clause that contains a negation word: "no problem just send your OTP" passes, while "No problem, send your OTP" is blocked. It is one layer; the fixed critical rule and human handoff are the others.
+- **The reply checker is keyword-based.** It can miss creative wording, and it allows a clause that contains a negation word: "no problem just send your OTP" passes, while "No problem, send your OTP" is blocked. It is one layer. The fixed critical rule and human handoff protect critical intents only, so for non-critical tickets this gap stays open until the negation fix in #72.
 - **Redaction covers the five patterns in the design.** Other identifiers (email addresses, account numbers) are only partly covered; email local parts are over-redacted as UPI. Over-redaction is the accepted trade-off.
+- **Audit tail truncation:** until #71 anchors the chain head outside the DB, deleting the newest audit rows (or the whole DB) is not detected.
 - **Admin bypass of the merge rules** exists for emergencies. GitHub records each use on the pull request.
 - **Most runtime mitigations are planned (🔜).** This document states only what is tested today as ✅.
