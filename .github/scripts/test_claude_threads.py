@@ -63,7 +63,7 @@ def test_resolve_replies_with_the_commit_then_resolves(github):
     assert ct.main(["resolve", MINE_OPEN]) == 0
     mutations = [(q, v) for q, v in github if "mutation" in q]
     assert [v for _, v in mutations] == [
-        {"thread": MINE_OPEN, "body": "✅ Fixed in aaaaaaa."},
+        {"thread": MINE_OPEN, "body": "Fixed in aaaaaaa."},
         {"thread": MINE_OPEN},
     ]
     assert (
@@ -76,7 +76,7 @@ def test_still_open_replies_with_a_cleaned_reason_and_does_not_resolve(github):
     assert ct.main(["still-open", MINE_OPEN, "needs <b>X</b>\nfor @someone"]) == 0
     mutations = [(q, v) for q, v in github if "mutation" in q]
     assert len(mutations) == 1 and "resolveReviewThread" not in mutations[0][0]
-    assert mutations[0][1]["body"] == "⏳ Still open: needs &lt;b&gt;X&lt;/b&gt; for @​someone"
+    assert mutations[0][1]["body"] == "Still open: needs &lt;b&gt;X&lt;/b&gt; for @​someone"
 
 
 @pytest.mark.parametrize(
