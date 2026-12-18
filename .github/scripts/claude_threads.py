@@ -1,8 +1,8 @@
 """Claude's own review threads on one pull request: list, mark fixed, mark still open.
 
 Called by Claude in the "Claude product review" workflow on every push, so it can re-check the
-inline findings it posted before: a fixed one gets a "✅ Fixed in <commit>" reply and is resolved,
-an unfixed one gets a "⏳ Still open: <reason>" reply. Claude approves only when `list` is empty.
+inline findings it posted before: a fixed one gets a "Fixed in <commit>." reply and is resolved,
+an unfixed one gets a "Still open: <reason>" reply. Claude approves only when `list` is empty.
 
 Usage (PR, REPO and SHA come from the workflow step's environment, never from Claude; the token
 is the one the Claude action already gives its gh commands, so replies come from claude[bot]):
@@ -133,13 +133,13 @@ def main(argv: list[str]) -> int:
         return 0
     if command == "resolve" and len(argv) == 2:
         check_thread(argv[1], mine)
-        graphql(token, REPLY, {"thread": argv[1], "body": f"✅ Fixed in {sha[:7]}."})
+        graphql(token, REPLY, {"thread": argv[1], "body": f"Fixed in {sha[:7]}."})
         graphql(token, RESOLVE, {"thread": argv[1]})
         print("resolved")
         return 0
     if command == "still-open" and len(argv) == 3:
         check_thread(argv[1], mine)
-        graphql(token, REPLY, {"thread": argv[1], "body": f"⏳ Still open: {clean(argv[2])}"})
+        graphql(token, REPLY, {"thread": argv[1], "body": f"Still open: {clean(argv[2])}"})
         print("replied")
         return 0
     raise SystemExit(

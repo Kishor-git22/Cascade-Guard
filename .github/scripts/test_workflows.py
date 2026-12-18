@@ -72,3 +72,20 @@ def test_ruleset_requires_review_and_ci_status() -> None:
     assert rules["pull_request"]["dismiss_stale_reviews_on_push"] is True
     contexts = {c["context"] for c in rules["required_status_checks"]["required_status_checks"]}
     assert {"CI status", "pr-title"} <= contexts
+
+
+def test_claude_review_is_read_only() -> None:
+    wf = load(ROOT / ".github" / "workflows" / "claude-product-review.yml")
+    job = wf["jobs"]["review"]
+    assert job["permissions"]["contents"] == "read"
+    args = next(s for s in job["steps"] if "claude-code-action" in s.get("uses", ""))["with"][
+        "claude_args"
+    ]
+    allowed = args.split("--allowedTools", 1)[1].split("\n", 1)[0]
+    # No shell beyond the listed gh/script commands, and no file writes.
+    for tool in ("Edit", "Write", "Bash(*", "Bash(make", "Bash(cargo", "Bash(go ", "Bash(uv"):
+        assert tool not in allowed, tool
+    assert "Read(./**)" in allowed
+    disallowed = args.split("--disallowedTools", 1)[1]
+    for tool in ("Edit", "Write", "WebFetch", "Read(/proc/**)"):
+        assert tool in disallowed, tool

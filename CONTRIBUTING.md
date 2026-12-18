@@ -31,7 +31,7 @@ CI (`.github/workflows/ci.yml`) is a chain of stages: **1 Detect changes → 2 L
 A pull request merges into `main` only when the **main merge rules** ruleset (`.github/rulesets/main-merge-rules.json`) holds:
 
 - **CI status**, **pr-title** and **SonarCloud Code Analysis** passed.
-- **One approval** on the latest commit; approvals are dismissed on every push. On the owner's PRs this is the `claude[bot]` product review (`.github/workflows/claude-product-review.yml`), which checks issue fit, product, flow and business. The owner approves bot PRs (release-please, Dependabot) by hand.
+- **One approval** on the latest commit; approvals are dismissed on every push. On the owner's PRs this is the `claude[bot]` review (`.github/workflows/claude-product-review.yml`). It checks issue fit, product, flow and business, and security, correctness, tests, performance and maintainability. Each finding is marked Blocking or Suggestion, and small fixes come as one-click suggestions. Claude approves when no Blocking finding is open; Suggestions still need to be applied or resolved, because every conversation must be resolved. Claude is read-only: it never runs code from the PR or pushes commits. The owner approves bot PRs (release-please, Dependabot) by hand.
 - All review conversations resolved; the branch is up to date with `main`; merge commits only.
 - No force-push to `main` and no deleting branches (the separate "Never delete branches" ruleset).
 
