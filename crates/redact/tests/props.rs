@@ -78,3 +78,59 @@ fn many_matches_run_in_linear_time() {
         "{small:?} -> {large:?}"
     );
 }
+
+/// A token of a generated support message: a word, an amount, an order number, or an
+/// identifier. Valid identifiers are returned in `secrets` so the test can check they are gone.
+fn token() -> impl Strategy<Value = (String, Option<String>)> {
+    prop_oneof![
+        "[a-z]{1,8}".prop_map(|w| (w, None)),
+        prop::sample::select(vec!["मेरा", "कार्ड", "खो", "गया", "kripya", "jaldi", "block"])
+            .prop_map(|w| (w.to_owned(), None)),
+        "[0-9]{1,6}(\\.[0-9]{2})?".prop_map(|a| (format!("₹{a}"), None)),
+        "ORD-20[0-9]{2}-[0-9]{6}".prop_map(|o| (o, None)),
+        (
+            "[3-6][0-9]{11,17}",
+            prop::sample::select(vec!["", " ", "-"])
+        )
+            .prop_map(|(body, sep)| {
+                let card = luhn_complete(&body);
+                let shown = card
+                    .as_bytes()
+                    .chunks(4)
+                    .map(|c| String::from_utf8_lossy(c).into_owned())
+                    .collect::<Vec<_>>()
+                    .join(sep);
+                (shown.clone(), Some(shown))
+            }),
+        ("[2-9][0-9]{10}", any::<bool>()).prop_map(|(body, spaced)| {
+            let id = verhoeff_complete(&body);
+            let shown = if spaced {
+                format!("{} {} {}", &id[0..4], &id[4..8], &id[8..12])
+            } else {
+                id
+            };
+            (shown.clone(), Some(shown))
+        }),
+        ("[A-Za-z]{5}[0-9]{4}[A-Za-z]").prop_map(|p| (p.clone(), Some(p))),
+    ]
+}
+
+proptest! {
+    /// Identifiers placed at word boundaries in a mixed message never survive redaction.
+    /// (A card glued to a letter or a decimal part is a documented limit; see the threat model.)
+    #[test]
+    fn no_valid_identifier_survives_in_a_message(tokens in prop::collection::vec(token(), 1..12)) {
+        let text = tokens.iter().map(|(t, _)| t.as_str()).collect::<Vec<_>>().join(" ");
+        let (out, _) = redact(&text);
+        for secret in tokens.iter().filter_map(|(_, s)| s.as_ref()) {
+            prop_assert!(!out.contains(secret.as_str()), "{secret:?} survived in {out:?}");
+        }
+        prop_assert_eq!(redact(&out).0, out.clone());
+    }
+
+    /// Text with no ASCII digits and no `@` cannot hold any identifier, so it is unchanged.
+    #[test]
+    fn text_without_identifiers_is_unchanged(text in "[a-zA-Zअ-ह .,!?\\-]{0,200}") {
+        prop_assert_eq!(redact(&text).0, text.clone());
+    }
+}

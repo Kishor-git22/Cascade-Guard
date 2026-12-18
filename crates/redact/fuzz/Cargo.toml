@@ -1,0 +1,24 @@
+[package]
+name = "cascadeguard-redact-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4.13"
+cascadeguard-redact = { path = "..", version = "0.1.0" }
+
+# Kept out of the main workspace: it builds only with nightly (`cargo +nightly fuzz`).
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "redact"
+path = "fuzz_targets/redact.rs"
+test = false
+doc = false
+bench = false

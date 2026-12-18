@@ -25,7 +25,7 @@ IGNORED = re.compile(
     r"|^\.pre-commit-config\.yaml$|^\.github/dependabot\.yml$|^\.github/ISSUE_TEMPLATE/"
     r"|^\.github/CODEOWNERS$|^\.github/rulesets/"
     r"|^\.release-please-manifest\.json$|^release-please-config\.json$|^CHANGELOG\.md$"
-    r"|^\.github/workflows/(release|scorecard|claude-product-review|pr-title)\.yml$)"
+    r"|^\.github/workflows/(release|scorecard|claude-product-review|pr-title|fuzz)\.yml$)"
 )
 # Files every part of the build reads: change one and everything is tested.
 SHARED = re.compile(
