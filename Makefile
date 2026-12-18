@@ -78,8 +78,8 @@ coverage-python: ## Python coverage (xml)
 
 ci: lint test security deps coverage ## Everything CI runs
 
-data: ## Download and freeze splits (#12)
-	@echo "make data: not implemented yet, see issue #12" >&2; exit 1
+data: ## Download Banking77 and freeze train/calib/test splits
+	cd training && uv run --locked python prepare_data.py
 
 train: ## Fine-tune the small model (#22)
 	@echo "make train: not implemented yet, see issue #22" >&2; exit 1
