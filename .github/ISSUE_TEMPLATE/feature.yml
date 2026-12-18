@@ -1,0 +1,38 @@
+name: Feature or task
+description: New work for CascadeGuard (one issue per branch).
+title: "feat: "
+labels: ["type: feat"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should exist when this is done, and why.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Acceptance checks
+      description: Checkable outcomes. Use "- [ ]" lines.
+      value: "- [ ] "
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Tests
+      description: Unit, integration/API and E2E tests this needs, or why a type does not apply.
+    validations:
+      required: true
+  - type: input
+    id: spec
+    attributes:
+      label: Spec
+      description: Section of docs/design.md this follows.
+      placeholder: "docs/design.md §7"
+  - type: input
+    id: blocked
+    attributes:
+      label: Blocked by
+      placeholder: "#14, #15"
