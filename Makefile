@@ -25,7 +25,7 @@ build: ## Build the Rust core and Go binaries
 	cd crates && cargo build --locked
 	cd go && go build ./...
 
-test: test-rust test-go test-python ## Run every test suite
+test: test-rust test-go test-python test-ci ## Run every test suite
 
 test-rust: ## Rust tests
 	cd crates && cargo test --locked
@@ -36,7 +36,10 @@ test-go: ## Go tests (race detector on)
 test-python: ## Python tests
 	cd training && uv run pytest
 
-lint: lint-rust lint-go lint-python proto ## Run every linter and format check
+test-ci: ## CI helper script tests (.github/scripts)
+	cd training && uv run pytest -q ../.github/scripts
+
+lint: lint-rust lint-go lint-python lint-ci proto ## Run every linter and format check
 
 lint-rust: ## rustfmt + clippy
 	cd crates && cargo fmt --all --check
@@ -52,15 +55,22 @@ lint-python: ## ruff check + format
 	cd training && uv run ruff check
 	cd training && uv run ruff format --check
 
+lint-ci: ## ruff on the CI helper scripts
+	cd training && uv run ruff check ../.github/scripts
+	cd training && uv run ruff format --check ../.github/scripts
+
 security: ## gitleaks, semgrep, pip-audit
 	gitleaks git . --redact
 	semgrep scan $(SEMGREP_CONFIGS) --error --metrics off
 	cd training && uv run pip-audit --strict --progress-spinner off
 
-deps: ## Dependency checks: cargo-deny, govulncheck, pip-audit
+deps: ## Dependency checks: cargo-deny, govulncheck, pip-audit (allow-list with expiry)
 	cd crates && cargo deny check
 	cd go && govulncheck ./...
-	cd training && uv run pip-audit --strict --progress-spinner off
+	mkdir -p coverage
+	cd training && uv export --locked --format requirements-txt --no-emit-project -q -o ../coverage/requirements-audit.txt
+	cd training && uv run pip-audit -r ../coverage/requirements-audit.txt --disable-pip --progress-spinner off -f json -o ../coverage/audit.json || true
+	python3 .github/scripts/check_audit.py coverage/audit.json .audit-allowlist.json
 
 coverage: coverage-rust coverage-go coverage-python ## Coverage reports in coverage/
 

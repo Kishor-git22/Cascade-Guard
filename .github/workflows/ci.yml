@@ -1,139 +1,121 @@
 name: CI
 
+# A chain of stages; each starts only when the previous one passed:
+#   1 Detect changes -> 2 Lint & format -> 3 Security -> 4 Tests -> CI status -> 5 SonarCloud
+#   1 Detect:     which targets a pull request touched (.github/scripts/detect_changes.py):
+#                 rust, go, python, proto, ci. Pushes to main always run everything.
+#   2 Lint:       the touched targets, plus workflow lint (actionlint, zizmor) and links.
+#   3 Security:   always everything: gitleaks on the PR's commits, Semgrep, cargo-deny,
+#                 govulncheck, pip-audit (allow-list with expiry, .audit-allowlist.json).
+#   4 Tests:      one step per touched target, with coverage. Every step runs even if an
+#                 earlier one failed; the job fails if any did.
+#   CI status:    the single required check for the main merge rules.
+#   5 SonarCloud: after CI status, static analysis and coverage go to SonarCloud. Secretless
+#                 (OIDC). Its own "SonarCloud Code Analysis" check is required separately.
+#                 Runs only when the repo variable SONAR_ENABLED is "true".
+# GitHub-hosted runners only: this is a public repo, and a self-hosted runner would run code
+# from fork pull requests on the host.
 on:
   pull_request:
     branches: [main]
   push:
     branches: [main]
 
-permissions:
-  contents: read
+# Nothing by default; each job asks only for what it needs.
+permissions: {}
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  rust:
-    name: rust
-    runs-on: ubuntu-latest
+  changes:
+    name: "1 · Detect changes"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      run_full: ${{ steps.detect.outputs.run_full }}
+      targets: ${{ steps.detect.outputs.targets }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Detect changed targets
+        id: detect
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$EVENT_NAME" != "pull_request" ]; then
+            python3 .github/scripts/detect_changes.py --full | tee -a "$GITHUB_OUTPUT"
+          else
+            echo "Changed files:"
+            git diff --name-only "$BASE_SHA...$HEAD_SHA" | tee /dev/stderr \
+              | python3 .github/scripts/detect_changes.py | tee -a "$GITHUB_OUTPUT"
+          fi
+
+  quality:
+    name: "2 · Lint & format"
+    needs: changes
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      TARGETS: ${{ needs.changes.outputs.targets }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        if: contains(fromJSON(needs.changes.outputs.targets), 'rust')
         with:
           workspaces: crates
-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-        with:
-          tool: cargo-llvm-cov@0.9.4
-      - name: llvm-tools
-        run: rustup component add llvm-tools-preview
-      - name: lint
-        run: make lint-rust
-      - name: test with coverage
-        run: make coverage-rust
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: coverage-rust
-          path: coverage/rust.lcov
-          if-no-files-found: error
-
-  go:
-    name: go
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go/go.mod
           cache: false
       - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+        if: contains(fromJSON(needs.changes.outputs.targets), 'go')
         with:
           version: v2.16.0
           install-only: true
-      - name: lint
-        run: make lint-go
-      - name: test with coverage
-        run: make coverage-go
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: coverage-go
-          path: coverage/go.out
-          if-no-files-found: error
-
-  python:
-    name: python
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           working-directory: training
-      - name: lint
-        run: make lint-python
-      - name: test with coverage
-        run: make coverage-python
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: coverage-python
-          path: coverage/python.xml
-          if-no-files-found: error
-
-  deps:
-    name: deps
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-        with:
-          tool: cargo-deny@0.22.3
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: go/go.mod
-          cache: false
-      - name: install govulncheck
-        run: go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          working-directory: training
-      - name: dependency checks
-        run: make deps
-
-  proto:
-    name: proto
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
       - uses: bufbuild/buf-action@37ac33d8960807670a6e9719080e885197b09cc6 # v1.7.0
+        if: contains(fromJSON(needs.changes.outputs.targets), 'proto')
         with:
           setup_only: true
           version: 1.76.0
-      - name: lint
+      - name: Rust
+        if: ${{ !cancelled() && contains(fromJSON(needs.changes.outputs.targets), 'rust') }}
+        run: make lint-rust
+      - name: Go
+        if: ${{ !cancelled() && contains(fromJSON(needs.changes.outputs.targets), 'go') }}
+        run: make lint-go
+      - name: Python
+        if: ${{ !cancelled() && contains(fromJSON(needs.changes.outputs.targets), 'python') }}
+        run: make lint-python
+      - name: CI scripts
+        if: ${{ !cancelled() && contains(fromJSON(needs.changes.outputs.targets), 'ci') }}
+        run: make lint-ci
+      - name: Proto
+        if: ${{ !cancelled() && contains(fromJSON(needs.changes.outputs.targets), 'proto') }}
         run: make proto
-
-  links:
-    name: links
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+      - name: Workflows (actionlint)
+        if: ${{ !cancelled() }}
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+      - name: Workflows (zizmor)
+        if: ${{ !cancelled() }}
+        run: uvx zizmor==1.33.1 --persona=regular .github/
+      - name: Links
+        if: ${{ !cancelled() }}
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           # Planned files, excluded until their issue creates them:
           # docs/case_study.md, docs/compliance.md, docs/demo.gif (#38); results/ (#21, #31).
@@ -144,53 +126,143 @@ jobs:
             './**/*.md'
           fail: true
 
-  secrets:
-    name: secrets
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+  security:
+    name: "3 · Security"
+    needs: quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+      - name: Secrets (gitleaks, this pull request's commits; full history on main)
+        if: ${{ !cancelled() }}
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-  sast:
-    name: sast
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+          GITHUB_TOKEN: ${{ github.token }}
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          enable-cache: false
-      - name: semgrep
+          working-directory: training
+      - name: Static analysis (Semgrep)
+        if: ${{ !cancelled() }}
         run: >-
           uvx semgrep==1.189.0 scan
           --config p/secrets --config p/owasp-top-ten
           --config p/python --config p/golang --config p/rust
           --error --metrics off
+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: cargo-deny@0.22.3
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go/go.mod
+          cache: false
+      - name: Install govulncheck
+        run: go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+      - name: Dependencies (cargo-deny, govulncheck, pip-audit with allow-list)
+        if: ${{ !cancelled() }}
+        run: make deps
 
-  workflows:
-    name: workflows
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+  test:
+    name: "4 · Tests"
+    needs: [changes, security]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        if: contains(fromJSON(needs.changes.outputs.targets), 'rust')
+        with:
+          workspaces: crates
+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        if: contains(fromJSON(needs.changes.outputs.targets), 'rust')
+        with:
+          tool: cargo-llvm-cov@0.9.4
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        if: contains(fromJSON(needs.changes.outputs.targets), 'go')
         with:
           go-version-file: go/go.mod
           cache: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          enable-cache: false
-      - name: actionlint
-        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
-      - name: zizmor
-        run: uvx zizmor==1.33.1 --persona=regular .github/
+          working-directory: training
+      - name: Rust (with coverage)
+        if: ${{ !cancelled() && contains(fromJSON(needs.changes.outputs.targets), 'rust') }}
+        run: |
+          rustup component add llvm-tools-preview
+          make coverage-rust
+      - name: Go (with coverage)
+        if: ${{ !cancelled() && contains(fromJSON(needs.changes.outputs.targets), 'go') }}
+        run: make coverage-go
+      - name: Python (with coverage)
+        if: ${{ !cancelled() && contains(fromJSON(needs.changes.outputs.targets), 'python') }}
+        run: make coverage-python
+      - name: CI scripts
+        if: ${{ !cancelled() && contains(fromJSON(needs.changes.outputs.targets), 'ci') }}
+        run: make test-ci
+      - name: Keep coverage for SonarCloud
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage
+          path: coverage/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  ci-status:
+    name: "CI status"
+    if: always()
+    needs: [changes, quality, security, test]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Check job results
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Job results: $RESULTS"
+          # Fail closed: every stage must have passed, so a skipped stage is a failure too.
+          for r in $RESULTS; do
+            if [ "$r" != "success" ]; then
+              echo "A CI stage did not pass ($RESULTS)."; exit 1
+            fi
+          done
+
+  # Advisory to CI status, but SonarSource's own "SonarCloud Code Analysis" check is required
+  # by the merge rules. Secretless: GitHub's OIDC token is traded for a short-lived token scoped
+  # to this project. Fork pull requests get no OIDC token, so they are skipped.
+  sonarcloud:
+    name: "5 · SonarCloud"
+    needs: ci-status
+    if: ${{ vars.SONAR_ENABLED == 'true' && needs.ci-status.result == 'success' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history, so SonarCloud can tell new code from old.
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Download coverage
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: coverage
+          path: coverage
+      - name: SonarCloud login (OIDC)
+        uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
+        with:
+          project-key: Kishor-git22_Cascade-Guard
+      - name: SonarCloud scan
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1

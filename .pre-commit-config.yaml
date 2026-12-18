@@ -1,0 +1,41 @@
+# Install once with: uvx pre-commit install
+# Formatting and basic checks then run before each commit, so CI rarely fails on them.
+
+exclude: '^data/'
+
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.4
+    hooks:
+      - id: ruff-format
+        files: ^(training/|\.github/scripts/)
+      - id: ruff
+        args: [--fix]
+        files: ^(training/|\.github/scripts/)
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=512]
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      # Catches a private key committed by accident.
+      - id: detect-private-key
+
+  - repo: local
+    hooks:
+      - id: cargo-fmt
+        name: cargo fmt
+        entry: sh -c 'cd crates && cargo fmt --all'
+        language: system
+        files: ^crates/.*\.rs$
+        pass_filenames: false
+      - id: gofmt
+        name: gofmt
+        entry: gofmt -w
+        language: system
+        files: ^go/.*\.go$

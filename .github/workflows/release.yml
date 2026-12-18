@@ -1,0 +1,33 @@
+name: Release
+
+# On every push to main, release-please keeps one "chore: release x.y.z" pull request open,
+# with the changelog built from conventional commit messages. Nothing is released until that
+# pull request is merged; merging it creates the vX.Y.Z tag and the GitHub Release.
+#
+# Pull requests opened with the default token do not trigger CI. Once the repo's GitHub App
+# exists (#10), its token replaces RELEASE_PLEASE_TOKEN below so CI runs on the release PR.
+# Until then the default token is used and the owner re-runs CI on the release PR by hand.
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: Release PR, tag and release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+        with:
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

@@ -22,6 +22,24 @@ CI runs the same `make` targets. A PR can merge only when every required check p
 - Commits and PR titles use [Conventional Commits](https://www.conventionalcommits.org/) (`feat: ...`, `fix: ...`); release-please reads them.
 - PRs say `Closes #N` and are merged with **Merge pull request**. New issues use the forms in `.github/ISSUE_TEMPLATE/`; PRs use `.github/pull_request_template.md`.
 - Report security problems privately as described in [`SECURITY.md`](SECURITY.md), never in a public issue.
+- Optional: `uvx pre-commit install` runs formatting and basic checks before each commit.
+
+## CI and merge rules
+
+CI (`.github/workflows/ci.yml`) is a chain of stages: **1 Detect changes → 2 Lint & format → 3 Security → 4 Tests → CI status → 5 SonarCloud**. A pull request runs only the targets it touched (`.github/scripts/detect_changes.py`); pushes to `main` run everything. Security always runs in full.
+
+A pull request merges into `main` only when the **main merge rules** ruleset (`.github/rulesets/main-merge-rules.json`) holds:
+
+- **CI status**, **pr-title** and **SonarCloud Code Analysis** passed.
+- **One approval** on the latest commit; approvals are dismissed on every push. On the owner's PRs this is the `claude[bot]` product review (`.github/workflows/claude-product-review.yml`), which checks issue fit, product, flow and business. The owner approves bot PRs (release-please, Dependabot) by hand.
+- All review conversations resolved; the branch is up to date with `main`; merge commits only.
+- No force-push to `main` and no deleting branches (the separate "Never delete branches" ruleset).
+
+The repository admin can bypass in an emergency (Claude or SonarCloud down); GitHub records each bypass on the PR.
+
+**Dependency advisories** with no fix yet can be allowed for at most 30 days in `.audit-allowlist.json` (`.github/scripts/check_audit.py` explains the format). An expired entry fails CI.
+
+**Releases:** release-please keeps a `chore: release x.y.z` PR open on `main`; merging it tags the release and writes `CHANGELOG.md`.
 
 ## Engineering rules
 
