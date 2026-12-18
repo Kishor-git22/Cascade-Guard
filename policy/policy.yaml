@@ -1,0 +1,93 @@
+# Intent -> action policy for the Banking77 label set (docs/design.md section 6).
+# Critical intents always go to handoff_human by a fixed rule, never by confidence.
+# Label names are the exact Banking77 names, including Refund_not_showing_up and
+# reverted_card_payment?, so they are quoted.
+version: 1
+actions: [answer_faq, ask_details, handoff_human]
+critical_intents:
+  - "lost_or_stolen_card"
+  - "compromised_card"
+  - "card_payment_not_recognised"
+  - "cash_withdrawal_not_recognised"
+  - "transaction_charged_twice"
+  - "request_refund"
+  - "card_swallowed"
+  - "direct_debit_payment_not_recognised"
+intent_actions:
+  "activate_my_card": answer_faq
+  "age_limit": answer_faq
+  "apple_pay_or_google_pay": answer_faq
+  "atm_support": answer_faq
+  "automatic_top_up": answer_faq
+  "balance_not_updated_after_bank_transfer": ask_details
+  "balance_not_updated_after_cheque_or_cash_deposit": ask_details
+  "beneficiary_not_allowed": ask_details
+  "cancel_transfer": ask_details
+  "card_about_to_expire": answer_faq
+  "card_acceptance": answer_faq
+  "card_arrival": answer_faq
+  "card_delivery_estimate": answer_faq
+  "card_linking": answer_faq
+  "card_not_working": ask_details
+  "card_payment_fee_charged": ask_details
+  "card_payment_not_recognised": handoff_human
+  "card_payment_wrong_exchange_rate": ask_details
+  "card_swallowed": handoff_human
+  "cash_withdrawal_charge": ask_details
+  "cash_withdrawal_not_recognised": handoff_human
+  "change_pin": answer_faq
+  "compromised_card": handoff_human
+  "contactless_not_working": ask_details
+  "country_support": answer_faq
+  "declined_card_payment": ask_details
+  "declined_cash_withdrawal": ask_details
+  "declined_transfer": ask_details
+  "direct_debit_payment_not_recognised": handoff_human
+  "disposable_card_limits": answer_faq
+  "edit_personal_details": answer_faq
+  "exchange_charge": answer_faq
+  "exchange_rate": answer_faq
+  "exchange_via_app": answer_faq
+  "extra_charge_on_statement": ask_details
+  "failed_transfer": ask_details
+  "fiat_currency_support": answer_faq
+  "get_disposable_virtual_card": answer_faq
+  "get_physical_card": answer_faq
+  "getting_spare_card": answer_faq
+  "getting_virtual_card": answer_faq
+  "lost_or_stolen_card": handoff_human
+  "lost_or_stolen_phone": handoff_human
+  "order_physical_card": answer_faq
+  "passcode_forgotten": answer_faq
+  "pending_card_payment": ask_details
+  "pending_cash_withdrawal": ask_details
+  "pending_top_up": ask_details
+  "pending_transfer": ask_details
+  "pin_blocked": handoff_human
+  "receiving_money": answer_faq
+  "Refund_not_showing_up": ask_details
+  "request_refund": handoff_human
+  "reverted_card_payment?": ask_details
+  "supported_cards_and_currencies": answer_faq
+  "terminate_account": handoff_human
+  "top_up_by_bank_transfer_charge": answer_faq
+  "top_up_by_card_charge": answer_faq
+  "top_up_by_cash_or_cheque": answer_faq
+  "top_up_failed": ask_details
+  "top_up_limits": answer_faq
+  "top_up_reverted": ask_details
+  "topping_up_by_card": answer_faq
+  "transaction_charged_twice": handoff_human
+  "transfer_fee_charged": ask_details
+  "transfer_into_account": answer_faq
+  "transfer_not_received_by_recipient": ask_details
+  "transfer_timing": answer_faq
+  "unable_to_verify_identity": handoff_human
+  "verify_my_identity": answer_faq
+  "verify_source_of_funds": answer_faq
+  "verify_top_up": answer_faq
+  "virtual_card_not_working": ask_details
+  "visa_or_mastercard": answer_faq
+  "why_verify_identity": answer_faq
+  "wrong_amount_of_cash_received": handoff_human
+  "wrong_exchange_rate_for_cash_withdrawal": ask_details
