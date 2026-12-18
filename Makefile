@@ -37,7 +37,8 @@ test-python: ## Python tests
 	cd training && uv run pytest
 
 test-ci: ## CI helper script tests (.github/scripts)
-	cd training && uv run pytest -q ../.github/scripts
+	mkdir -p coverage
+	cd training && uv run pytest -q ../.github/scripts --cov=../.github/scripts --cov-report=xml:../coverage/ci.xml --cov-report=term
 
 lint: lint-rust lint-go lint-python lint-ci proto ## Run every linter and format check
 
