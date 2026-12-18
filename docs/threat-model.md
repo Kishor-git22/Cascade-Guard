@@ -1,0 +1,94 @@
+# Threat model
+
+This is the threat model for CascadeGuard, a conformal LLM cascade for a fintech support desk ([design](design.md)). It uses STRIDE for each trust boundary. Each threat lists its mitigation and the proof: a test or CI check that exists today, or the open issue that will add it. To report a vulnerability, see [SECURITY.md](../SECURITY.md).
+
+It is a living document. When a planned mitigation lands, replace its issue number with the test that proves it.
+
+STRIDE: **S**poofing, **T**ampering, **R**epudiation, **I**nformation disclosure, **D**enial of service, **E**levation of privilege.
+
+## Data flow and trust boundaries
+
+```mermaid
+flowchart LR
+  C[Client / dashboard] -->|B1: HTTP, untrusted text| G[Go gateway]
+  G -->|B2: gRPC, raw ticket text| R[Rust core<br/>redact · model · conformal · policy]
+  R -->|redacted text only| G
+  G -->|B3: HTTPS, redacted text| L[LLM API]
+  L -->|untrusted answer| G
+  G -->|Finalize| R
+  R -->|B4| A[(Audit DB<br/>hash chain)]
+  R -->|B5: read at start| M[/model.onnx, tokenizer,<br/>threshold_vN.json, policy.yaml/]
+  CI[B6: GitHub Actions, dependencies] -.builds.-> G & R & M
+```
+
+| Boundary | What crosses it | Trust |
+|---|---|---|
+| B1 client → gateway | ticket text, mode | Untrusted input |
+| B2 gateway ↔ core | raw text in, decisions and redacted text out | Internal. Raw text never leaves the core. |
+| B3 gateway ↔ LLM | redacted text out, JSON answer in | The LLM's answer is untrusted |
+| B4 core → audit DB | decisions, hashes | Must be tamper-evident |
+| B5 files → core | model, thresholds, policy | Must be the reviewed versions |
+| B6 supply chain | crates, modules, wheels, Actions | Third-party code |
+
+**Status:** ✅ = tested today, 🔜 = planned, with the issue that will add it.
+
+## B1: client → gateway
+
+| STRIDE | Threat | Mitigation | Proof |
+|---|---|---|---|
+| D | Cost denial of service: floods of tickets exhaust the LLM budget | Per-client rate limit and a daily USD spend cap; every LLM call is cached | 🔜 #20, #19 |
+| D | Huge or crafted input slows redaction (ReDoS, quadratic scans) | The `regex` crate runs in linear time; overlap resolution is O(n log n) | ✅ `crates/redact/tests/props.rs::many_matches_run_in_linear_time`; 🔜 #43 fuzzing |
+| S | Callers impersonate the dashboard or skip the gateway | The core listens only to the gateway; replay by default, live mode behind caps | 🔜 #36, #37 |
+| I | Error messages echo the customer's text | Errors carry kinds, never text | ✅ `crates/policy/src/lib.rs::violation_message_never_contains_reply_text`; 🔜 #20 |
+
+## B2: gateway ↔ Rust core
+
+| STRIDE | Threat | Mitigation | Proof |
+|---|---|---|---|
+| I | PII (card, Aadhaar, PAN, UPI, phone) reaches the LLM, logs, traces or metric labels | Redaction in Rust before anything leaves the core. Card and Aadhaar numbers are checked with Luhn and Verhoeff. Entities keep only a kind and a byte range, never the value. | ✅ `crates/redact/src/lib.rs` unit tests (for example `redacts_valid_cards_in_all_formats`, `card_followed_by_number_is_still_redacted`, `redacts_valid_aadhaar`). ✅ `props.rs::luhn_valid_cards_are_always_removed`, `verhoeff_valid_aadhaar_is_always_removed`, `valid_card_followed_by_any_text_is_removed`. 🔜 #18 (only redacted text is returned), #44 (no PII in telemetry) |
+| T | Redaction fails silently (for example, a pattern fails to build) | Fails closed: the whole text becomes `<REDACTED>` | ✅ the `REDACTED_ALL` path in `crates/redact/src/lib.rs`; 🔜 #43 |
+| D | Input that panics the core | No `unwrap`/`expect` in library code (clippy deny); property test on arbitrary input | ✅ `props.rs::never_panics`; ✅ clippy `unwrap_used`/`expect_used` = deny in CI stage 2 |
+
+## B3: gateway ↔ LLM
+
+| STRIDE | Threat | Mitigation | Proof |
+|---|---|---|---|
+| E/T | Prompt injection in ticket text tries to change the intent or the action | The LLM sees redacted text only and has no tools. Its answer must be an intent from the fixed list, or the ticket goes to a human. Critical intents go to `handoff_human` by a fixed rule, never by a score. | ✅ `crates/policy/src/lib.rs::every_critical_intent_is_critical_and_hands_off`, `rejects_invalid_policies`; ✅ `training/tests/test_policy.py`; 🔜 #18 (Finalize validates the answer), #29 |
+| I | The LLM's reply asks the customer for an OTP, PIN, CVV, password or card number, or contains a card number | The `check_reply` guard blocks these before anything is sent | ✅ `crates/policy/src/lib.rs::blocks_requests_for_secrets`, `blocks_full_card_number_in_reply`, `allows_safe_replies`; 🔜 #18 (wired into Finalize) |
+| I | API key leaks (logs, repo, other processes) | Read from the environment only, and only in the Go gateway; never committed | ✅ gitleaks and Semgrep `p/secrets` in CI stage 3; ✅ `.env` is gitignored; 🔜 #19 |
+| D | The LLM is slow or down | Timeouts; a ticket goes to a human when no valid answer arrives | 🔜 #19, #20 |
+
+## B4: core → audit DB
+
+| STRIDE | Threat | Mitigation | Proof |
+|---|---|---|---|
+| T/R | Audit records are edited, deleted or reordered | A hash chain over every decision, checked by `verify_chain` and the `VerifyAudit` RPC | 🔜 #17 |
+| I | Raw text stored in the audit log | Only redacted text and hashes are stored | 🔜 #17, #18 |
+| R | A decision can't be explained later | Each decision records the model and threshold versions; `cmd/replay` rebuilds it | 🔜 #33 |
+
+## B5: model, threshold and policy files → core
+
+| STRIDE | Threat | Mitigation | Proof |
+|---|---|---|---|
+| T | The data splits are swapped or edited, or the test split leaks into training | `MANIFEST.json` pins the SHA-256 and row count of every split; the splits share no rows | ✅ `training/tests/test_manifest.py::test_file_hash_matches_manifest`, `test_no_row_in_two_splits`, `test_manifest_pins_dataset` |
+| T | The raw dataset is tampered with during download | Pinned dataset revision; SHA-256 checked before any write; 50 MB cap | ✅ `training/tests/test_prepare_data.py::test_download_rejects_tampered_file_and_writes_nothing`, `test_download_rejects_oversized_body_and_writes_nothing` |
+| T | `policy.yaml` is edited to send a critical intent to the LLM or an FAQ | Fail-closed loading: a critical intent must map to `handoff_human`; unknown fields, unknown actions and duplicate keys are rejected | ✅ `crates/policy/src/lib.rs::rejects_invalid_policies`; ✅ `training/tests/test_policy.py` |
+| T | `model.onnx` or `threshold_vN.json` is swapped | Version and hash checked at load; ONNX output matched against PyTorch; Rust and Python agree on shared test vectors | 🔜 #23, #24, #25, #28 |
+
+## B6: supply chain and CI/CD
+
+| STRIDE | Threat | Mitigation | Proof |
+|---|---|---|---|
+| T/E | A compromised or moved GitHub Action | Every action is pinned to a commit SHA; `permissions: {}` by default; no stored checkout credentials; no self-hosted runners | ✅ `.github/scripts/test_workflows.py`; ✅ zizmor and actionlint in CI stage 2; ✅ OpenSSF Scorecard (weekly) |
+| T | A vulnerable or malicious dependency | cargo-deny, govulncheck, pip-audit (allow-list entries expire after at most 30 days); Dependabot with a 7-day cooldown; uv `exclude-newer` | ✅ CI stage 3; ✅ `.github/scripts/test_check_audit.py` |
+| T | Code merged without review or checks | The "main merge rules" ruleset: 1 approval, CI status, pr-title and the SonarCloud gate, conversations resolved, no force-push | ✅ `.github/rulesets/main-merge-rules.json`, checked by `test_workflows.py::test_ruleset_requires_review_and_ci_status` |
+| E | Prompt injection against the Claude PR reviewer (it approves PRs) | Same-repo PRs only, no comment triggers, an allow-list of commands, PR text treated as data; the action refuses a workflow file that differs from `main` | ✅ `test_workflows.py::test_claude_review_has_no_comment_trigger_and_skips_forks` |
+| I | Secrets in the repo | gitleaks on every PR's commits; Semgrep `p/secrets`; SonarCloud through OIDC, so no stored token | ✅ CI stage 3 |
+| T | Release artifacts are tampered with | SBOM, image scanning and signed releases | 🔜 #47 |
+
+## Residual risks
+
+- **The reply checker is keyword-based.** It can miss creative wording, and it allows a clause that contains a negation word: "no problem just send your OTP" passes, while "No problem, send your OTP" is blocked. It is one layer; the fixed critical rule and human handoff are the others.
+- **Redaction covers the five patterns in the design.** Other identifiers (email addresses, account numbers) are only partly covered; email local parts are over-redacted as UPI. Over-redaction is the accepted trade-off.
+- **Admin bypass of the merge rules** exists for emergencies. GitHub records each use on the pull request.
+- **Most runtime mitigations are planned (🔜).** This document states only what is tested today as ✅.

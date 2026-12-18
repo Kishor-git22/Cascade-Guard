@@ -103,6 +103,7 @@ make eval                     # writes results/<date>_<commit>.md
 - [Contributing](CONTRIBUTING.md): setup, checks, branch and engineering rules
 - [Architecture decisions](docs/adr/README.md): why it is built this way
 - [Security policy](SECURITY.md): how to report a vulnerability
+- [Threat model](docs/threat-model.md): STRIDE per trust boundary, each threat mapped to its test or issue
 
 ## Project layout
 
