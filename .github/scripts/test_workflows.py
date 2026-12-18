@@ -1,0 +1,74 @@
+"""Invariants every workflow must keep: pinned actions, no default permissions, no stored
+credentials, and a CI status job that waits for every stage."""
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+WORKFLOWS = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
+PINNED = re.compile(r"^[\w.-]+/[\w./-]+@[0-9a-f]{40}$")
+
+
+def load(path: Path) -> dict:
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def steps(workflow: dict):
+    for job in workflow["jobs"].values():
+        yield from job.get("steps", [])
+
+
+@pytest.mark.parametrize("path", WORKFLOWS, ids=lambda p: p.name)
+def test_every_action_is_pinned_to_a_commit(path: Path) -> None:
+    for step in steps(load(path)):
+        if "uses" in step:
+            assert PINNED.match(step["uses"]), f"{path.name}: {step['uses']} is not SHA-pinned"
+
+
+@pytest.mark.parametrize("path", WORKFLOWS, ids=lambda p: p.name)
+def test_workflow_permissions_are_never_write(path: Path) -> None:
+    assert set(load(path)["permissions"].values()) <= {"read"}, path.name
+
+
+@pytest.mark.parametrize("path", WORKFLOWS, ids=lambda p: p.name)
+def test_checkout_never_keeps_credentials(path: Path) -> None:
+    for step in steps(load(path)):
+        if step.get("uses", "").startswith("actions/checkout@"):
+            assert step.get("with", {}).get("persist-credentials") is False, path.name
+
+
+@pytest.mark.parametrize("path", WORKFLOWS, ids=lambda p: p.name)
+def test_no_self_hosted_runners(path: Path) -> None:
+    for job in load(path)["jobs"].values():
+        assert "self-hosted" not in str(job.get("runs-on", "")), path.name
+
+
+def test_ci_status_needs_every_stage_and_runs_always() -> None:
+    jobs = load(ROOT / ".github" / "workflows" / "ci.yml")["jobs"]
+    status = jobs["ci-status"]
+    stages = set(jobs) - {"ci-status", "sonarcloud"}
+    assert set(status["needs"]) == stages
+    assert status["if"] == "always()"
+
+
+def test_claude_review_has_no_comment_trigger_and_skips_forks() -> None:
+    wf = load(ROOT / ".github" / "workflows" / "claude-product-review.yml")
+    # PyYAML reads the `on:` key as True.
+    assert set(wf[True]) == {"pull_request"}
+    condition = wf["jobs"]["review"]["if"]
+    assert "head.repo.full_name == github.repository" in condition
+    assert "vars.CLAUDE_REVIEW == 'true'" in condition
+
+
+def test_ruleset_requires_review_and_ci_status() -> None:
+    ruleset = json.loads((ROOT / ".github" / "rulesets" / "main-merge-rules.json").read_text())
+    rules = {r["type"]: r.get("parameters", {}) for r in ruleset["rules"]}
+    assert {"deletion", "non_fast_forward"} <= set(rules)
+    assert rules["pull_request"]["required_approving_review_count"] >= 1
+    assert rules["pull_request"]["dismiss_stale_reviews_on_push"] is True
+    contexts = {c["context"] for c in rules["required_status_checks"]["required_status_checks"]}
+    assert {"CI status", "pr-title"} <= contexts
