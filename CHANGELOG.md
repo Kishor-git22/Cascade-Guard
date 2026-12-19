@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.1](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.1.0...v1.1.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* refuse a zero small-model cost in savings and break-even ([9212c93](https://github.com/Kishor-git22/Cascade-Guard/commit/9212c93d077eeae34c3869b994043fff071a95a7))
+
+
+### Documentation
+
+* cost model, break-even and stop rule ([1ead483](https://github.com/Kishor-git22/Cascade-Guard/commit/1ead4834e9e1bc3833372228722177b695bb2ccb))
+
 ## [1.1.0](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.0.0...v1.1.0) (2026-12-19)
 
 
