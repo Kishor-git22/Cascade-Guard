@@ -1,0 +1,60 @@
+# Changelog
+
+## 1.0.0 (2026-12-19)
+
+
+### Features
+
+* add Banking77 data prep with frozen splits and manifest ([0c934b0](https://github.com/Kishor-git22/Cascade-Guard/commit/0c934b0b99d74f1b164ea24261f182204e5a7c5e))
+* add Banking77 data prep with frozen splits and manifest ([27da2ad](https://github.com/Kishor-git22/Cascade-Guard/commit/27da2ad279a5ffd22f2e31b121b171c4a31e8223))
+* add policy crate with critical rule and reply checker ([a16e563](https://github.com/Kishor-git22/Cascade-Guard/commit/a16e563a71df301391cca231214a2ccf8851883e))
+* add policy crate with critical rule and reply checker ([f9de0c7](https://github.com/Kishor-git22/Cascade-Guard/commit/f9de0c71edf5cd526207b59313579b9a740e0833))
+* add policy.yaml mapping all 77 Banking77 intents ([84c6770](https://github.com/Kishor-git22/Cascade-Guard/commit/84c6770e7b33a8de3642cc001d438883afaedc37))
+* add policy.yaml mapping all 77 Banking77 intents ([2fa2479](https://github.com/Kishor-git22/Cascade-Guard/commit/2fa2479de6a502aea19bbb6102265b014b97f3fb))
+* add redact crate for PAN, Aadhaar, card, UPI and phone ([2b1ce2c](https://github.com/Kishor-git22/Cascade-Guard/commit/2b1ce2c4c0748a9621dcbe2a6da0536829a9dd59))
+* add redact crate for PAN, Aadhaar, card, UPI and phone ([a42ff64](https://github.com/Kishor-git22/Cascade-Guard/commit/a42ff649ad4615bb4840d64263aff4acc07e234c))
+
+
+### Bug Fixes
+
+* refuse audit paths outside the working directory ([4be7260](https://github.com/Kishor-git22/Cascade-Guard/commit/4be726068baced40c306f0caca23493e96f4ac19))
+
+
+### Documentation
+
+* add architecture decision records 0001-0006 ([d69a062](https://github.com/Kishor-git22/Cascade-Guard/commit/d69a062bbd70a80e358340ddd2bc65d04b997451))
+* add architecture decision records 0001-0006 ([ca1a5a6](https://github.com/Kishor-git22/Cascade-Guard/commit/ca1a5a667fa150d4bb499b1e54192f9e0ea7ce96))
+* add project spec and Claude project instructions ([#39](https://github.com/Kishor-git22/Cascade-Guard/issues/39)) ([99d8e96](https://github.com/Kishor-git22/Cascade-Guard/commit/99d8e964166598992bce01c19315a40d8d5ed8b6))
+* add security policy ([87181be](https://github.com/Kishor-git22/Cascade-Guard/commit/87181bef88b550abec79b03630fee8cdf0598d62))
+* add security policy ([e2f9510](https://github.com/Kishor-git22/Cascade-Guard/commit/e2f95102e5c520908bd46bbdf3ea7eae4491451e))
+* add STRIDE threat model with tests and issues per threat ([107d225](https://github.com/Kishor-git22/Cascade-Guard/commit/107d225cd38f8411ca754ed0d4a358f9048e7262))
+* add STRIDE threat model with tests and issues per threat ([053c3b8](https://github.com/Kishor-git22/Cascade-Guard/commit/053c3b82c1dd1b01507f8dc00527f3e3d473c1a0))
+* link audit anchoring and reply-checker follow-ups in threat model ([7569afc](https://github.com/Kishor-git22/Cascade-Guard/commit/7569afc0d2d9ef4bcb68481ccda71bd168d262fb))
+* move spec to docs/design.md and add CONTRIBUTING.md ([5cd4e4c](https://github.com/Kishor-git22/Cascade-Guard/commit/5cd4e4c85a384abe285f60ce035144e57cbae83e))
+* move spec to docs/design.md and add CONTRIBUTING.md ([d4f6d90](https://github.com/Kishor-git22/Cascade-Guard/commit/d4f6d90f313ce8d81dd30bde3ddc72bd5346d262))
+
+
+### Maintenance
+
+* add cargo-deny, govulncheck and coverage reports ([88bf2c8](https://github.com/Kishor-git22/Cascade-Guard/commit/88bf2c8df3cd7258af271c8c4ff60cb1e284ec0e))
+* add cargo-deny, govulncheck and coverage reports ([5bbdd4c](https://github.com/Kishor-git22/Cascade-Guard/commit/5bbdd4c0cb5000c95a663d22d0c83820b7434292))
+* add Dependabot for actions, cargo, gomod and uv ([8c56774](https://github.com/Kishor-git22/Cascade-Guard/commit/8c56774e34030eb8bbf22dcb82dac1e39865930f))
+* add Dependabot for actions, cargo, gomod and uv ([b16ac7f](https://github.com/Kishor-git22/Cascade-Guard/commit/b16ac7f468b5312c12ecb9bb680dab6e48da4e4d))
+* add GitHub Actions pipeline for Rust, Go, Python, secrets and SAST ([#55](https://github.com/Kishor-git22/Cascade-Guard/issues/55)) ([edf92bf](https://github.com/Kishor-git22/Cascade-Guard/commit/edf92bfea529a6b5a10c8d51d4125ce6c1dd45b1))
+* add Go module skeleton with gateway and eval commands ([#53](https://github.com/Kishor-git22/Cascade-Guard/issues/53)) ([4dd77ad](https://github.com/Kishor-git22/Cascade-Guard/commit/4dd77ad4d3460e8107faf2600f8ea4fac8d9d65f))
+* add license, community files, templates and PR title check ([b244da6](https://github.com/Kishor-git22/Cascade-Guard/commit/b244da6668f4fe95e59cdc8b801815a4ccd4ba37))
+* add license, community files, templates and PR title check ([2e0faef](https://github.com/Kishor-git22/Cascade-Guard/commit/2e0faefd78ec07cc9ca6922f574c71e325af18c5))
+* add Makefile, config.yaml and .env.example; CI runs make targets ([8bc4bec](https://github.com/Kishor-git22/Cascade-Guard/commit/8bc4bec4d06b3c1f7e823ce25fff07866bee026e))
+* add Makefile, config.yaml and .env.example; CI runs make targets ([4355366](https://github.com/Kishor-git22/Cascade-Guard/commit/43553665bea4aac54af446f95ec913ce4184116f))
+* add proto module with buf lint and format checks ([e27a401](https://github.com/Kishor-git22/Cascade-Guard/commit/e27a40167fc0d19d88684c844fbc77350a0f096d))
+* add proto module with buf lint and format checks ([f1649f4](https://github.com/Kishor-git22/Cascade-Guard/commit/f1649f4c1f9150fc6b9eb81fdeb838d3a48e80d3))
+* add Rust workspace with six placeholder crates ([#52](https://github.com/Kishor-git22/Cascade-Guard/issues/52)) ([6525b4f](https://github.com/Kishor-git22/Cascade-Guard/commit/6525b4fd2fcc8626361312e09854889b2957cc05))
+* add training uv project with ruff, pytest and pip-audit ([#54](https://github.com/Kishor-git22/Cascade-Guard/issues/54)) ([a224408](https://github.com/Kishor-git22/Cascade-Guard/commit/a2244086aadc7e5310fb077648e86c06d11831cb))
+* open release PRs with the cascade-guard-bot app token ([1c3a8e3](https://github.com/Kishor-git22/Cascade-Guard/commit/1c3a8e31cd4c92c0beeedb1357343c8fb1fcba4f))
+* open release PRs with the cascade-guard-bot app token ([5c6b2d5](https://github.com/Kishor-git22/Cascade-Guard/commit/5c6b2d5da5be86b4d6f0993033ee99af6563a798))
+* pin a dated nightly for the fuzz job ([77a7448](https://github.com/Kishor-git22/Cascade-Guard/commit/77a744872589a6cbc38f8c3d56eb8b01c2fa269a))
+* report CI script coverage to SonarCloud ([596b4b9](https://github.com/Kishor-git22/Cascade-Guard/commit/596b4b9666edfdedc9d3f50e06df88020defb405))
+* staged pipeline with CI status, SonarCloud, Claude product review and release-please ([74f9ddf](https://github.com/Kishor-git22/Cascade-Guard/commit/74f9ddfb9e20b474727a18e83d6d8f725c535974))
+* staged pipeline with CI status, SonarCloud, Claude product review and release-please ([dde4bbd](https://github.com/Kishor-git22/Cascade-Guard/commit/dde4bbd9e37c4450af756173b415451b822f8846))
+* widen Claude review to security, correctness, tests and improvements ([dccb1db](https://github.com/Kishor-git22/Cascade-Guard/commit/dccb1dbb165c53421193c7ec1e9900bcb521e4d8))
+* widen Claude review to security, correctness, tests and improvements ([3c30dfa](https://github.com/Kishor-git22/Cascade-Guard/commit/3c30dfa1b79d8dbceb8b778ac463199a630924d2))
