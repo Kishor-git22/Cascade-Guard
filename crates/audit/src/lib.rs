@@ -364,12 +364,16 @@ mod tests {
         Ok(())
     }
 
-    /// A temp DB path that is removed, with its journal, when dropped, even if the test fails.
+    /// A test DB path that is removed, with its journal, when dropped, even if the test fails.
     struct TempDb(std::path::PathBuf);
 
     impl TempDb {
-        fn new(name: &str) -> Result<Self, AuditError> {
-            Ok(Self(std::env::temp_dir().join(format!(
+        /// Under the gitignored `crates/target`, not the shared system temp directory.
+        fn new(name: &str) -> Result<Self, Box<dyn std::error::Error>> {
+            let dir =
+                std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../target/audit-test-tmp");
+            std::fs::create_dir_all(&dir)?;
+            Ok(Self(dir.join(format!(
                 "cg-audit-{name}-{}-{}.db",
                 std::process::id(),
                 now_ms()?
