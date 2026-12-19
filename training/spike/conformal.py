@@ -115,3 +115,41 @@ def summarise(
         "coverage": covered / n,
         "critical_recall": crit_caught / crit_total if crit_total else float("nan"),
     }
+
+
+def decision(llm_share: float, critical_recall: float) -> str:
+    """Provisional go / adjust / stop at ε = 0.02 against docs/cost-model.md.
+
+    Savings of at least 30% need f <= 0.70 - r, where r = C_small / C_llm. Any critical
+    recall below 1.0 is stated as a known gap: the design sends every critical ticket to
+    a human, and the fixed rule only sees the model's top label and set.
+    """
+    if llm_share <= 0.60:
+        verdict = (
+            f"**Go (provisional).** At ε = 0.02 the LLM gets {llm_share:.1%} of tickets. "
+            "That meets the 30% savings rule for any small-model cost share r ≤ "
+            f"{0.70 - llm_share:.2f}, which Phase 3 must confirm by measuring C_small."
+        )
+    elif llm_share <= 0.70:
+        verdict = (
+            f"**Adjust.** At ε = 0.02 the LLM gets {llm_share:.1%} of tickets. Savings reach 30% "
+            f"only if r ≤ {0.70 - llm_share:.2f}; measure C_small early and try a better small "
+            "model before building the Rust serving path."
+        )
+    else:
+        verdict = (
+            f"**Stop or rethink.** At ε = 0.02 the LLM gets {llm_share:.1%} of tickets, above "
+            "the 70% ceiling: the router cannot save 30% against Opus 5.5 at any server cost. "
+            "Try a larger ε with stated risk or a better small model, or say so in the README."
+        )
+    if critical_recall < 1.0:
+        verdict += (
+            f"\n\n**Known gap: critical recall is {critical_recall:.1%}, not 100%.** The fixed "
+            "rule fires only when a critical intent is the top label or in the prediction set, "
+            "so a critical ticket the model confidently misreads as a non-critical intent is "
+            "kept or sent to the LLM instead of a human. This breaks the design rule that "
+            "critical intents always reach a human, and must be mitigated in Phase 4 (#29), "
+            "for example with a lower threshold for critical-adjacent intents or critical "
+            "keywords checked on the redacted text."
+        )
+    return verdict

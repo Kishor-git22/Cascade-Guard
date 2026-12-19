@@ -7,6 +7,7 @@ from spike.conformal import (
     LeakageError,
     check_no_leakage,
     conformal_qhat,
+    decision,
     drop_test_duplicates,
     load_splits,
     prediction_set,
@@ -98,3 +99,33 @@ def test_drop_test_duplicates_removes_only_overlapping_rows():
     kept, dropped = drop_test_duplicates(rows, [_row(3, "where is my  card?")])
     assert dropped == 1
     assert [r.text for r in kept] == ["keep me"]
+
+
+def test_summarise_counts_a_missed_critical_ticket():
+    # True label 2 is critical, but the model is sure of label 0: the rule never fires.
+    s = summarise([[0.9, 0.05, 0.05], [0.05, 0.05, 0.9]], [2, 2], qhat=0.5, critical={2})
+    assert s["critical_recall"] == pytest.approx(1 / 2)
+    assert s["kept_share"] == pytest.approx(1 / 2)
+    assert s["kept_error"] == 1.0
+
+
+@pytest.mark.parametrize(
+    ("llm_share", "verdict"),
+    [
+        (0.0, "**Go"),
+        (0.60, "**Go"),
+        (0.6001, "**Adjust"),
+        (0.70, "**Adjust"),
+        (0.7001, "**Stop"),
+        (1.0, "**Stop"),
+    ],
+)
+def test_decision_boundaries(llm_share, verdict):
+    assert decision(llm_share, 1.0).startswith(verdict)
+
+
+def test_decision_states_the_critical_gap_only_below_full_recall():
+    assert "Known gap" not in decision(0.2, 1.0)
+    gap = decision(0.2, 0.991)
+    assert "Known gap: critical recall is 99.1%" in gap
+    assert "#29" in gap
