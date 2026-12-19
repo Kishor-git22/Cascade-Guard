@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.2.0](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.1.1...v1.2.0) (2026-12-19)
+
+
+### Features
+
+* offline fallback-rate spike for the router ([a11a25f](https://github.com/Kishor-git22/Cascade-Guard/commit/a11a25fde875cc38c6a29c7ee51ecd3f8eb676ac))
+* offline fallback-rate spike for the router ([aa17f96](https://github.com/Kishor-git22/Cascade-Guard/commit/aa17f961ee7b4e9336567a907c8c0d9865dd8b10))
+
+
+### Bug Fixes
+
+* exclude the spike script from coverage and avoid float equality ([8b2b3c4](https://github.com/Kishor-git22/Cascade-Guard/commit/8b2b3c48325d618b2b466a8ea8fcaa9ac7a1a4ae))
+* state the critical-recall gap and test the spike decision ([9f783ab](https://github.com/Kishor-git22/Cascade-Guard/commit/9f783ab1ca2bc0b46fa6594d4264c2cda13f2adf))
+
 ## [1.1.1](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.1.0...v1.1.1) (2026-12-19)
 
 
