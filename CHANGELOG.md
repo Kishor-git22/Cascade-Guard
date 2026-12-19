@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.1](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.2.0...v1.2.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* widen redaction to OTPs, CVVs, Indic digits and more phone and card formats ([87611bd](https://github.com/Kishor-git22/Cascade-Guard/commit/87611bde881e6be1eebc20a3e4ce8a86a24127a7))
+* widen redaction to OTPs, CVVs, Indic digits and more phone and card formats ([2fac99b](https://github.com/Kishor-git22/Cascade-Guard/commit/2fac99b43ab0d858be5e487ab40c01b034c8b225))
+
 ## [1.2.0](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.1.1...v1.2.0) (2026-12-19)
 
 
