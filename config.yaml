@@ -2,14 +2,16 @@
 # No secrets here: the LLM API key comes only from the ANTHROPIC_API_KEY environment variable.
 llm:
   provider: anthropic
-  model: "<set me>"              # the big model used as baseline
-  price_per_mtok_in: 0.0         # fill from provider pricing page on the day
-  price_per_mtok_out: 0.0
+  model: claude-opus-5-5         # the big model used as baseline (see docs/cost-model.md)
+  # USD per million tokens, standard tier, from platform.claude.com/docs/en/about-claude/pricing
+  # as of 2026-12-19. Sensitivity case in the cost model: claude-haiku-5-5 at 0.10 / 0.50.
+  price_per_mtok_in: 4.00
+  price_per_mtok_out: 20.00
   prompt_version: v1
 small_model:
   name: jhu-clsp/mmBERT-small
   checkpoint: models/mmbert_banking77_v1
-  server_cost_per_1k_usd: 0.0    # fixed CPU server cost, estimated
+  server_cost_per_1k_usd: 0.0    # not measured yet: Phase 3 sets it from measured throughput
 router:
   target_error: 0.02
   threshold_file: models/threshold_v1.json
