@@ -50,6 +50,15 @@ func TestCostRejectsBadInput(t *testing.T) {
 	}
 }
 
+func TestZeroSmallCostIsNotSet(t *testing.T) {
+	if _, err := BreakEvenFallback(10, 0); !errors.Is(err, ErrCostNotSet) {
+		t.Errorf("BreakEvenFallback(10, 0) err = %v, want ErrCostNotSet", err)
+	}
+	if _, err := Savings(0.2, 10, 0); !errors.Is(err, ErrCostNotSet) {
+		t.Errorf("Savings(0.2, 10, 0) err = %v, want ErrCostNotSet", err)
+	}
+}
+
 func TestRouterBreakEvenAndSavings(t *testing.T) {
 	const cLLM, cSmall = 10.0, 1.0
 	fStar, err := BreakEvenFallback(cLLM, cSmall)

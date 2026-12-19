@@ -15,6 +15,11 @@ type Prices struct {
 // ErrInvalidCostInput reports a negative, NaN or infinite cost input.
 var ErrInvalidCostInput = errors.New("invalid cost input")
 
+// ErrCostNotSet reports a small-model cost of zero: config.yaml leaves
+// server_cost_per_1k_usd at 0.0 until Phase 3 measures it, and a zero would
+// overstate the router's savings.
+var ErrCostNotSet = errors.New("small-model cost not set")
+
 func finiteNonNegative(vals ...float64) bool {
 	for _, v := range vals {
 		if v < 0 || math.IsNaN(v) || math.IsInf(v, 0) {
@@ -47,6 +52,9 @@ func BreakEvenFallback(cLLM, cSmall float64) (float64, error) {
 	if !finiteNonNegative(cLLM, cSmall) || cLLM == 0 {
 		return 0, fmt.Errorf("break-even (cLLM=%v): %w", cLLM, ErrInvalidCostInput)
 	}
+	if cSmall == 0 {
+		return 0, fmt.Errorf("break-even: %w", ErrCostNotSet)
+	}
 	return math.Max(0, 1-cSmall/cLLM), nil
 }
 
@@ -58,6 +66,9 @@ func Savings(f, cLLM, cSmall float64) (float64, error) {
 	}
 	if cLLM == 0 {
 		return 0, fmt.Errorf("savings (cLLM=0): %w", ErrInvalidCostInput)
+	}
+	if cSmall == 0 {
+		return 0, fmt.Errorf("savings: %w", ErrCostNotSet)
 	}
 	return 1 - router/cLLM, nil
 }

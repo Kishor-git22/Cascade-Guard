@@ -7,7 +7,7 @@ This page sets out the business case behind the headline number. CascadeGuard se
 > - The fallback rate comes from the offline spike (#79).
 > - The small-model server cost comes from Phase 3.
 
-The formulas are implemented and tested in [`go/internal/metrics/cost.go`](../go/internal/metrics/cost.go).
+The formulas are implemented and tested in [`go/internal/metrics/cost.go`](../go/internal/metrics/cost.go). `config.yaml` leaves `server_cost_per_1k_usd` at 0.0 until Phase 3 measures it. The break-even and savings functions refuse a zero small-model cost (`ErrCostNotSet`), so a pending value can never produce a headline number.
 
 ## Inputs
 

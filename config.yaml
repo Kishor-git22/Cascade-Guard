@@ -11,7 +11,7 @@ llm:
 small_model:
   name: jhu-clsp/mmBERT-small
   checkpoint: models/mmbert_banking77_v1
-  server_cost_per_1k_usd: 0.0    # not measured yet: Phase 3 sets it from measured throughput
+  server_cost_per_1k_usd: 0.0    # 0.0 = not set; savings code refuses it. Phase 3 measures it
 router:
   target_error: 0.02
   threshold_file: models/threshold_v1.json
