@@ -4,7 +4,7 @@ SHELL := /bin/bash
 .SHELLFLAGS := -euo pipefail -c
 
 SEMGREP_CONFIGS := --config p/secrets --config p/owasp-top-ten --config p/python --config p/golang --config p/rust
-BUF_AGAINST ?= ../.git#ref=origin/main,subdir=proto
+BUF_AGAINST ?= ../.git\#ref=origin/main,subdir=proto
 
 .PHONY: help setup proto proto-gen build test test-rust test-go test-python \
         lint lint-rust lint-go lint-python security deps \
