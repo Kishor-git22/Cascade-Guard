@@ -1,0 +1,9 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 774bc2690728b9dbb3d8dc6157b626fdeafe78ab24ba0c6827db4e54723d77ab # shrinks to tokens = [("otp 0000000", Some("0000000")), ("₹000", None)]
+cc c72a5062ec7d509d9c59dd95b498f94e9b6ab81a3acde3cbb6cab2dd7ded2270 # shrinks to tokens = [("a/c 0018002000001", Some("0018002000001")), ("3030000000004", Some("3030000000004"))]
+cc bdb2c4e12e1c5df7930568705bf152744bf2b9f826f0618d3ba06f170ddd7a4a # shrinks to tokens = [("ORD-2013-455258", None), ("8737 0842 0006", Some("8737 0842 0006")), ("otp 0000000", Some("0000000"))]

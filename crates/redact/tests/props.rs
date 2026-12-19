@@ -10,6 +10,17 @@ fn luhn_complete(body: &str) -> String {
         .unwrap_or_default()
 }
 
+/// Writes ASCII digits in Devanagari (U+0966..U+096F); other characters are kept.
+fn devanagari(text: &str) -> String {
+    text.chars()
+        .map(|c| {
+            c.to_digit(10)
+                .and_then(|d| char::from_u32(0x0966 + d))
+                .unwrap_or(c)
+        })
+        .collect()
+}
+
 fn verhoeff_complete(body: &str) -> String {
     (0..10)
         .map(|d| format!("{body}{d}"))
@@ -23,6 +34,7 @@ proptest! {
         let (out, entities) = redact(&text);
         for e in &entities {
             prop_assert!(e.start < e.end && e.end <= text.len());
+            prop_assert!(text.is_char_boundary(e.start) && text.is_char_boundary(e.end));
         }
         prop_assert!(entities.is_empty() || out != text);
     }
@@ -79,6 +91,23 @@ fn many_matches_run_in_linear_time() {
     );
 }
 
+#[test]
+fn keyword_secrets_and_indic_digits_run_in_linear_time() {
+    let time = |n: usize| {
+        let text = "otp hai ४८२९१३ a/c 123456789012 ".repeat(n);
+        let start = Instant::now();
+        let (_, entities) = redact(&text);
+        assert_eq!(entities.len(), 2 * n);
+        start.elapsed()
+    };
+    let small = time(20_000);
+    let large = time(80_000);
+    assert!(
+        large < small * 8 + Duration::from_millis(50),
+        "{small:?} -> {large:?}"
+    );
+}
+
 /// A token of a generated support message: a word, an amount, an order number, or an
 /// identifier. Valid identifiers are returned in `secrets` so the test can check they are gone.
 fn token() -> impl Strategy<Value = (String, Option<String>)> {
@@ -112,6 +141,25 @@ fn token() -> impl Strategy<Value = (String, Option<String>)> {
             (shown.clone(), Some(shown))
         }),
         ("[A-Za-z]{5}[0-9]{4}[A-Za-z]").prop_map(|p| (p.clone(), Some(p))),
+        // A card written in Devanagari digits.
+        "[3-6][0-9]{11,17}".prop_map(|body| {
+            let card = devanagari(&luhn_complete(&body));
+            (card.clone(), Some(card))
+        }),
+        // A secret after its keyword; 7-8 digits so it cannot collide with other tokens.
+        (
+            prop::sample::select(vec![
+                "otp",
+                "OTP is",
+                "cvv",
+                "mpin",
+                "verification code hai"
+            ]),
+            "[0-9]{7,8}",
+        )
+            .prop_map(|(k, v)| (format!("{k} {v}"), Some(v))),
+        // An account number after its keyword.
+        "[0-9]{13,18}".prop_map(|n| (format!("a/c {n}"), Some(n))),
     ]
 }
 
@@ -128,7 +176,18 @@ proptest! {
         prop_assert_eq!(redact(&out).0, out.clone());
     }
 
-    /// Text with no ASCII digits and no `@` cannot hold any identifier, so it is unchanged.
+    /// Writing the same message in Devanagari digits gives the same redaction.
+    #[test]
+    fn indic_digits_redact_like_ascii(tokens in prop::collection::vec(token(), 1..8)) {
+        let text = tokens.iter().map(|(t, _)| t.as_str()).collect::<Vec<_>>().join(" ");
+        let ascii = redact(&text);
+        let indic = redact(&devanagari(&text));
+        let kinds = |v: &[cascadeguard_redact::Entity]| v.iter().map(|e| e.kind).collect::<Vec<_>>();
+        prop_assert_eq!(kinds(&ascii.1), kinds(&indic.1));
+        prop_assert_eq!(devanagari(&ascii.0), devanagari(&indic.0));
+    }
+
+    /// Text with no digits and no `@` cannot hold any identifier, so it is unchanged.
     #[test]
     fn text_without_identifiers_is_unchanged(text in "[a-zA-Zअ-ह .,!?\\-]{0,200}") {
         prop_assert_eq!(redact(&text).0, text.clone());

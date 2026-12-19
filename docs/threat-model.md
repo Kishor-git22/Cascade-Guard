@@ -37,7 +37,7 @@ flowchart LR
 | STRIDE | Threat | Mitigation | Proof |
 |---|---|---|---|
 | D | Cost denial of service: floods of tickets exhaust the LLM budget | Per-client rate limit and a daily USD spend cap; every LLM call is cached | 🔜 #20, #19 |
-| D | Huge or crafted input slows redaction (ReDoS, quadratic scans) | The `regex` crate runs in linear time; overlap resolution is O(n log n) | ✅ `crates/redact/tests/props.rs::many_matches_run_in_linear_time`; ✅ nightly fuzzing (`crates/redact/fuzz`, `.github/workflows/fuzz.yml`) |
+| D | Huge or crafted input slows redaction (ReDoS, quadratic scans) | The `regex` crate runs in linear time; overlap resolution is O(n log n) | ✅ `crates/redact/tests/props.rs::many_matches_run_in_linear_time`, `keyword_secrets_and_indic_digits_run_in_linear_time`; ✅ nightly fuzzing (`crates/redact/fuzz`, `.github/workflows/fuzz.yml`) |
 | S | Callers impersonate the dashboard or skip the gateway | The core listens only to the gateway; replay by default, live mode behind caps | 🔜 #36, #37 |
 | I | Error messages echo the customer's text | Errors carry kinds, never text | ✅ `crates/policy/src/lib.rs::violation_message_never_contains_reply_text`; 🔜 #20 |
 
@@ -45,7 +45,7 @@ flowchart LR
 
 | STRIDE | Threat | Mitigation | Proof |
 |---|---|---|---|
-| I | PII (card, Aadhaar, PAN, UPI, phone) reaches the LLM, logs, traces or metric labels | Redaction in Rust before anything leaves the core. Card and Aadhaar numbers are checked with Luhn and Verhoeff. Entities keep only a kind and a byte range, never the value. | ✅ `crates/redact/src/lib.rs` unit tests (for example `redacts_valid_cards_in_all_formats`, `card_followed_by_number_is_still_redacted`, `redacts_valid_aadhaar`). ✅ `props.rs::luhn_valid_cards_are_always_removed`, `verhoeff_valid_aadhaar_is_always_removed`, `valid_card_followed_by_any_text_is_removed`. 🔜 #18 (only redacted text is returned), #44 (no PII in telemetry) |
+| I | PII and secrets (card, Aadhaar, PAN, UPI, phone, bank account, IFSC, OTP, CVV, PIN) reach the LLM, logs, traces or metric labels, including when written in Indic or full-width digits | Redaction in Rust before anything leaves the core. Digits from Indic and full-width scripts are read as ASCII first, with ranges mapped back to the original text. Card and Aadhaar numbers are checked with Luhn and Verhoeff; OTP, CVV, PIN and account numbers need a keyword (or an IFSC) nearby. Entities keep only a kind and a byte range, never the value. | ✅ `crates/redact/src/lib.rs` unit tests (for example `redacts_valid_cards_in_all_formats`, `issue_80_probe_rows_are_redacted`, `secret_keywords_and_hinglish`, `accounts_need_a_keyword_or_ifsc`, `indic_digit_ranges_point_into_the_original_text`). ✅ `props.rs::luhn_valid_cards_are_always_removed`, `verhoeff_valid_aadhaar_is_always_removed`, `valid_card_followed_by_any_text_is_removed`, `indic_digits_redact_like_ascii`. 🔜 #18 (only redacted text is returned), #44 (no PII in telemetry) |
 | T | Redaction fails silently (for example, a pattern fails to build) | Fails closed: the whole text becomes `<REDACTED>` | ✅ the `REDACTED_ALL` path in `crates/redact/src/lib.rs`; ✅ `props.rs::no_valid_identifier_survives_in_a_message`, `text_without_identifiers_is_unchanged` |
 | D | Input that panics the core | No `unwrap`/`expect` in library code (clippy deny); property test on arbitrary input | ✅ `props.rs::never_panics`; ✅ clippy `unwrap_used`/`expect_used` = deny in CI stage 2 |
 
@@ -90,7 +90,12 @@ flowchart LR
 ## Residual risks
 
 - **The reply checker is keyword-based.** It can miss creative wording, and it allows a clause that contains a negation word: "no problem just send your OTP" passes, while "No problem, send your OTP" is blocked. It is one layer. The fixed critical rule and human handoff protect critical intents only, so for non-critical tickets this gap stays open until the negation fix in #72.
-- **Redaction covers the five patterns in the design.** Other identifiers (email addresses, account numbers) are only partly covered; email local parts are over-redacted as UPI. Over-redaction is the accepted trade-off.
+- **Redaction is pattern- and keyword-based.** It covers the patterns in the design (§7), in ASCII, Indic and full-width digits. It does not catch:
+  - an OTP, CVV, PIN or account number with no keyword nearby (`482913 is the number`), or further from it than the pattern allows (12 characters for secrets, 20 for accounts, or across a comma or full stop);
+  - numbers written out in words (`four eight two nine`);
+  - digit scripts outside its table.
+
+  Email addresses are not a separate kind: their local part is over-redacted as UPI. Keyword matches can over-redact a nearby number (`otp hai 4829 rupees`). Over-redaction is the accepted trade-off; `pin code` and bare `code` are excluded because they are usually not secrets.
 - **Audit tail truncation:** until #71 anchors the chain head outside the DB, deleting the newest audit rows (or the whole DB) is not detected.
 - **Admin bypass of the merge rules** exists for emergencies. GitHub records each use on the pull request.
 - **Most runtime mitigations are planned (🔜).** This document states only what is tested today as ✅.
