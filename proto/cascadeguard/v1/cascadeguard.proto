@@ -2,11 +2,149 @@ syntax = "proto3";
 
 package cascadeguard.v1;
 
-// CoreService is the Rust core's gRPC API, called by the Go gateway.
-// Placeholder: Classify, Finalize and VerifyAudit are added in #16.
+// CoreService is the Rust core's gRPC API, called only by the Go gateway.
+//
+// Trust rule: ClassifyRequest.text is the only field that may carry raw
+// customer text. It is redacted inside the Rust core and is never logged,
+// stored or returned. Every other text field in this contract is redacted.
 service CoreService {
+  // Classify redacts the ticket, runs the small model and the conformal gate,
+  // applies the critical-intent rule, and either decides or asks for the LLM.
+  rpc Classify(ClassifyRequest) returns (ClassifyResponse);
+  // Finalize applies the policy guard to the LLM's answer, audits it and
+  // returns the final decision.
+  rpc Finalize(FinalizeRequest) returns (FinalizeResponse);
   // Health reports whether the core is ready to serve.
   rpc Health(HealthRequest) returns (HealthResponse);
+  // VerifyAudit checks the audit log's hash chain end to end.
+  rpc VerifyAudit(VerifyAuditRequest) returns (VerifyAuditResponse);
+}
+
+// Mode selects how a ticket is routed.
+enum Mode {
+  // MODE_UNSPECIFIED is rejected by the core.
+  MODE_UNSPECIFIED = 0;
+  // MODE_ROUTER uses the small model when it is sure, the LLM otherwise.
+  MODE_ROUTER = 1;
+  // MODE_SMALL_ONLY always uses the small model's answer.
+  MODE_SMALL_ONLY = 2;
+  // MODE_LLM_ONLY always asks the LLM.
+  MODE_LLM_ONLY = 3;
+}
+
+// Action is what the support desk does with the ticket.
+enum Action {
+  // ACTION_UNSPECIFIED is never a valid decision.
+  ACTION_UNSPECIFIED = 0;
+  // ACTION_ANSWER_FAQ sends a known answer.
+  ACTION_ANSWER_FAQ = 1;
+  // ACTION_ASK_DETAILS asks the customer for more information.
+  ACTION_ASK_DETAILS = 2;
+  // ACTION_HANDOFF_HUMAN hands the ticket to a person.
+  ACTION_HANDOFF_HUMAN = 3;
+}
+
+// Route records which part of the cascade made the decision.
+enum Route {
+  // ROUTE_UNSPECIFIED is never a valid decision.
+  ROUTE_UNSPECIFIED = 0;
+  // ROUTE_SMALL is the small model.
+  ROUTE_SMALL = 1;
+  // ROUTE_LLM is the LLM.
+  ROUTE_LLM = 2;
+  // ROUTE_RULE is the fixed critical-intent rule.
+  ROUTE_RULE = 3;
+}
+
+// ClassifyRequest carries one customer ticket.
+message ClassifyRequest {
+  // ticket_id is the caller's id for the ticket.
+  string ticket_id = 1;
+  // text is the raw customer message. It never leaves the Rust core.
+  string text = 2;
+  // mode selects the routing mode.
+  Mode mode = 3;
+}
+
+// ClassifyResponse is either a final decision or a request for the LLM.
+message ClassifyResponse {
+  // result is the outcome of Classify.
+  oneof result {
+    // decision is final; no LLM call is needed.
+    Decision decision = 1;
+    // needs_llm asks the gateway to call the LLM, then Finalize.
+    NeedsLlm needs_llm = 2;
+  }
+}
+
+// NeedsLlm is what the gateway may send to the LLM. Its text is redacted.
+message NeedsLlm {
+  // ticket_id is the ticket's id.
+  string ticket_id = 1;
+  // redacted_text is the ticket text with identifiers replaced.
+  string redacted_text = 2;
+  // pred_set is the conformal prediction set of intents.
+  repeated string pred_set = 3;
+  // confidence is the small model's top calibrated probability.
+  float confidence = 4;
+}
+
+// FinalizeRequest carries the LLM's answer for a ticket.
+message FinalizeRequest {
+  // ticket_id is the ticket's id.
+  string ticket_id = 1;
+  // intent is the intent the LLM chose.
+  string intent = 2;
+  // action is the action the LLM proposed.
+  Action action = 3;
+  // reason is the LLM's short explanation.
+  string reason = 4;
+  // tokens_in is the prompt token count.
+  int32 tokens_in = 5;
+  // tokens_out is the completion token count.
+  int32 tokens_out = 6;
+  // latency_ms is the LLM call's latency.
+  float latency_ms = 7;
+  // valid is false when the LLM's output did not parse or validate.
+  bool valid = 8;
+  // cost_usd is the estimated cost of the LLM call.
+  double cost_usd = 9;
+}
+
+// FinalizeResponse carries the final decision.
+message FinalizeResponse {
+  // decision is the final decision after the policy guard.
+  Decision decision = 1;
+}
+
+// Decision is the cascade's final, audited answer for a ticket.
+message Decision {
+  // ticket_id is the ticket's id.
+  string ticket_id = 1;
+  // intent is the chosen Banking77 intent.
+  string intent = 2;
+  // action is what the desk does.
+  Action action = 3;
+  // route is which part of the cascade decided.
+  Route route = 4;
+  // reason is a short explanation, with no customer text.
+  string reason = 5;
+  // confidence is the small model's top calibrated probability.
+  float confidence = 6;
+  // pred_set is the conformal prediction set of intents.
+  repeated string pred_set = 7;
+  // model_version identifies the small model.
+  string model_version = 8;
+  // threshold_version identifies the conformal threshold file.
+  string threshold_version = 9;
+  // latency_ms is the total time spent deciding.
+  float latency_ms = 10;
+  // cost_usd is the estimated LLM cost; zero when no LLM was called.
+  double cost_usd = 11;
+  // tokens_in is the LLM prompt token count.
+  int32 tokens_in = 12;
+  // tokens_out is the LLM completion token count.
+  int32 tokens_out = 13;
 }
 
 // HealthRequest has no fields.
@@ -16,4 +154,17 @@ message HealthRequest {}
 message HealthResponse {
   // ready is true when the model and policy are loaded.
   bool ready = 1;
+}
+
+// VerifyAuditRequest has no fields.
+message VerifyAuditRequest {}
+
+// VerifyAuditResponse reports the audit chain check.
+message VerifyAuditResponse {
+  // ok is true when every row's hash matches.
+  bool ok = 1;
+  // rows is the number of rows checked.
+  uint64 rows = 2;
+  // first_bad_seq is the first row that failed; zero when ok.
+  uint64 first_bad_seq = 3;
 }

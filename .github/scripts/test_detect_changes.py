@@ -15,6 +15,9 @@ SCRIPT = Path(__file__).with_name("detect_changes.py")
     [
         (["crates/redact/src/lib.rs"], ["rust"]),
         (["go/cmd/gateway/main.go"], ["go"]),
+        (["go/go.mod"], ["go", "proto"]),
+        (["go/go.sum"], ["go", "proto"]),
+        (["go/gen/cascadeguard/v1/cascadeguard.pb.go"], ["go", "proto"]),
         (["training/prepare_data.py"], ["python"]),
         ([".github/scripts/check_audit.py"], ["ci"]),
         (["proto/cascadeguard/v1/cascadeguard.proto"], ["go", "proto", "rust"]),
