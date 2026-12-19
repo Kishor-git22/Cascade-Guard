@@ -233,7 +233,7 @@ message Decision {
 
 **Finalize:** if the LLM answer is invalid or its intent is not in the list → `handoff_human`; if critical → `handoff_human`; else map with policy; audit; return Decision.
 
-**Rust `audit` crate:** row = `{seq, ts, ticket_pseudo_id, redacted_text_sha256, decision_json, prev_hash, hash}` with `hash = sha256(prev_hash || canonical_json(row_without_hash))`. `verify_chain()`, and `replay(seq)` that re-runs stored redacted text with the stored model and threshold versions and compares.
+**Rust `audit` crate:** row = `{seq, ts, ticket_pseudo_id, redacted_text_sha256, decision_json, prev_hash, hash}` with `hash = sha256(prev_hash || canonical_json(row_without_hash))`. The redacted text is stored only as its SHA-256; SQLite triggers reject `UPDATE` and `DELETE`. `verify_chain()` reports the first broken row (#17). `replay(seq)` re-runs a decision with the stored model and threshold versions and compares; it needs the redacted text kept somewhere, which #33 decides.
 
 **Go `internal/llm`:** `type Provider interface { Classify(ctx, redactedText string) (LlmAnswer, error) }`. Anthropic implementation with the official Go SDK; prompt lists the 77 intents and asks for JSON `{intent, action, reason}`; validate against the fixed list. Disk cache keyed by sha256(model + prompt_version + redacted text) so evals cost money once. Cost = tokens × prices from `config.yaml`.
 
