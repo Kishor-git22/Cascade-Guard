@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import math
 import platform
 import time
 from datetime import date
@@ -175,7 +176,7 @@ def main() -> int:
         qhat = conformal_qhat(true_calib, eps)
         rows.append((eps, qhat, summarise(test_p, test_y, qhat, critical)))
 
-    at_2 = next(s for eps, _, s in rows if eps == 0.02)
+    at_2 = next(s for eps, _, s in rows if math.isclose(eps, 0.02))
     out = ROOT / "results" / f"spike_fallback_{date.today().isoformat()}.md"
     out.parent.mkdir(exist_ok=True)
     table = "\n".join(
