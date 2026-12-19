@@ -34,3 +34,8 @@ dev = [
     "pyyaml>=6.0.4",
     "ruff>=0.17.7",
 ]
+spike = [
+    "accelerate>=1.16.0",
+    "torch>=2.15.0",
+    "transformers>=5.27.1",
+]

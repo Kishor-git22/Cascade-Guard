@@ -292,6 +292,7 @@ Stop after each phase, show the checks, wait for my review.
 - Check: first results table committed for LLM only; audit chain verifies.
 
 **Phase 3 — Small model (week 2)**
+- Offline spike (#79) gave a provisional **go**: see [`results/spike_fallback_2026-12-19.md`](../results/spike_fallback_2026-12-19.md) for the fallback rate at each ε and the stop-rule check against [`cost-model.md`](cost-model.md).
 - `training/train_small.py` (Colab/Kaggle steps printed), `calibrate.py`, `export_onnx.py` with an output-match check (max abs diff on 100 samples).
 - Rust `model` crate: ONNX inference + temperature; parity test against Python outputs on the same 100 samples.
 - `make_hinglish.py` → `hinglish_300_draft.jsonl` for my manual review.
