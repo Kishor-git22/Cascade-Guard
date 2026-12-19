@@ -73,14 +73,21 @@ proptest! {
     }
 }
 
+/// The fastest of three runs, so a busy CI runner does not fail the timing checks below.
+fn fastest(run: impl Fn() -> Duration) -> Duration {
+    (0..3).map(|_| run()).min().unwrap_or_default()
+}
+
 #[test]
 fn many_matches_run_in_linear_time() {
     let time = |n: usize| {
         let text = "a@b ".repeat(n);
-        let start = Instant::now();
-        let (_, entities) = redact(&text);
-        assert_eq!(entities.len(), n);
-        start.elapsed()
+        fastest(|| {
+            let start = Instant::now();
+            let (_, entities) = redact(&text);
+            assert_eq!(entities.len(), n);
+            start.elapsed()
+        })
     };
     let small = time(50_000);
     let large = time(200_000);
@@ -95,10 +102,12 @@ fn many_matches_run_in_linear_time() {
 fn keyword_secrets_and_indic_digits_run_in_linear_time() {
     let time = |n: usize| {
         let text = "otp hai ४८२९१३ a/c 123456789012 ".repeat(n);
-        let start = Instant::now();
-        let (_, entities) = redact(&text);
-        assert_eq!(entities.len(), 2 * n);
-        start.elapsed()
+        fastest(|| {
+            let start = Instant::now();
+            let (_, entities) = redact(&text);
+            assert_eq!(entities.len(), 2 * n);
+            start.elapsed()
+        })
     };
     let small = time(20_000);
     let large = time(80_000);
