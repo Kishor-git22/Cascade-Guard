@@ -34,6 +34,10 @@ SHARED = re.compile(
 )
 MODULES = {
     "crates/": {"rust"},
+    # Plugin versions and generated code: the proto check fails if go/gen is stale.
+    "go/go.mod": {"go", "proto"},
+    "go/go.sum": {"go", "proto"},
+    "go/gen/": {"go", "proto"},
     "go/": {"go"},
     "training/": {"python"},
     ".github/scripts/": {"ci"},
