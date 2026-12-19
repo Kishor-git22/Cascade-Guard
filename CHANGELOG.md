@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.1.0](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.0.0...v1.1.0) (2026-12-19)
+
+
+### Features
+
+* proto contract and Rust/Go codegen ([d3b4e08](https://github.com/Kishor-git22/Cascade-Guard/commit/d3b4e0821fab4bed6eb1da036a7acdf9712f2195))
+* proto contract and Rust/Go codegen ([0acb600](https://github.com/Kishor-git22/Cascade-Guard/commit/0acb60062c2489f117cdceed357d60a2218c44a2))
+
+
+### Bug Fixes
+
+* bump golang.org/x/net to v0.64.0 and Go to 1.27.5 for GO-2026-7051/7052 ([e78d53d](https://github.com/Kishor-git22/Cascade-Guard/commit/e78d53db8c4435dcc19e2b0086d0e15e9cea053d))
+* escape # in the buf breaking target ([9aafb14](https://github.com/Kishor-git22/Cascade-Guard/commit/9aafb147cbb8716ee14241375883c4e94a6f07bf))
+
 ## 1.0.0 (2026-12-19)
 
 
