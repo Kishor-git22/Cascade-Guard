@@ -39,7 +39,7 @@ The repository admin can bypass in an emergency (Claude or SonarCloud down); Git
 
 **Dependency advisories** with no fix yet can be allowed for at most 30 days in `.audit-allowlist.json` (`.github/scripts/check_audit.py` explains the format). An expired entry fails CI.
 
-**Releases:** release-please keeps a `chore: release x.y.z` PR open on `main`; merging it tags the release and writes `CHANGELOG.md`.
+**Releases:** release-please keeps a `chore: release x.y.z` PR open on `main`; merging it tags the release and writes `CHANGELOG.md`. The release PR is opened by the `cascade-guard-bot` GitHub App (a one-hour, repo-only token), so CI runs on it; the owner approves it, since Claude skips bot PRs.
 
 ## Engineering rules
 

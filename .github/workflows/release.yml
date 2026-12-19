@@ -4,9 +4,11 @@ name: Release
 # with the changelog built from conventional commit messages. Nothing is released until that
 # pull request is merged; merging it creates the vX.Y.Z tag and the GitHub Release.
 #
-# Pull requests opened with the default token do not trigger CI. Once the repo's GitHub App
-# exists (#10), its token replaces RELEASE_PLEASE_TOKEN below so CI runs on the release PR.
-# Until then the default token is used and the owner re-runs CI on the release PR by hand.
+# The release PR is opened with a one-hour token from the repo's cascade-guard-bot GitHub App
+# (BOT_APP_ID variable, BOT_APP_KEY secret), so CI and SonarCloud run on it; anything done with
+# the default token starts no other workflow, and the repo does not let Actions open pull
+# requests. The app can write contents and pull requests on this repo only and has no bypass of
+# the main merge rules, so the release PR still needs CI, SonarCloud and the owner's approval.
 on:
   push:
     branches: [main]
@@ -22,12 +24,22 @@ jobs:
     name: Release PR, tag and release
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    # The default token only reads; all writes use the app token below.
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
     steps:
+      # One hour, this repository only, contents and pull requests only.
+      - name: Token for cascade-guard-bot
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_APP_KEY }}
+          repositories: ${{ github.event.repository.name }}
+          permission-contents: write
+          permission-pull-requests: write
       - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         with:
-          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          token: ${{ steps.app.outputs.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
