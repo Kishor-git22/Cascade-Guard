@@ -53,6 +53,10 @@ func TestCacheHitSkipsTheNetwork(t *testing.T) {
 	if first.Cached || !second.Cached {
 		t.Fatalf("cached flags: first=%v second=%v", first.Cached, second.Cached)
 	}
+	if first.CostUSD == 0 || second.CostUSD != 0 || second.TokensIn != 0 || second.TokensOut != 0 || second.LatencyMs != 0 {
+		t.Fatalf("a hit must cost nothing: first %+v, second %+v", first, second)
+	}
+	first.CostUSD, first.TokensIn, first.TokensOut, first.LatencyMs = 0, 0, 0, 0
 	second.Cached = false
 	if first != second {
 		t.Fatalf("cached answer differs: %+v vs %+v", first, second)

@@ -87,6 +87,8 @@ func (c *Cache) Classify(ctx context.Context, redactedText string) (Answer, erro
 		var ans Answer
 		if json.Unmarshal(data, &ans) == nil && c.usable(ans) {
 			ans.Cached = true
+			// This call was free: drop the original call's spend and timing.
+			ans.CostUSD, ans.TokensIn, ans.TokensOut, ans.LatencyMs = 0, 0, 0, 0
 			return ans, nil
 		}
 	}
