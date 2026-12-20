@@ -286,7 +286,7 @@ Stop after each phase, show the checks, wait for my review.
 
 **Phase 2 — Go gateway + LLM baseline (week 1)**
 - Proto file and generated code for Rust and Go.
-- Rust `core-server` with `Classify` stub that only redacts and returns `NeedsLlm`; `Finalize`; `audit` crate with `verify_chain`.
+- Rust `core-server` with `Classify` stub that only redacts and returns `NeedsLlm`; `Finalize`; `audit` crate with `verify_chain`. Built in #18: `Finalize` accepts only tickets the core sent to the LLM, once per `Classify`, within 10 minutes; the policy (not the LLM) picks the action, critical intents go to a human by rule, and an invalid or unknown answer goes to a human. A pending ticket is never replaced (the same text is a retry; different text is refused), and a failed audit write returns `Unavailable` and keeps the ticket for a retry. The audit row's ticket ID is `HMAC-SHA256(CG_AUDIT_ID_KEY, ticket_id)`. The listener is loopback by default and has no TLS or caller authentication yet (#36, #37).
 - Go gateway: `/v1/classify?mode=llm_only`, `/health`, LLM client with cache and cost.
 - Go eval CLI v1: accuracy, macro-F1, action accuracy, critical recall, cost per 1,000, p50/p95 on Banking77 test.
 - Check: first results table committed for LLM only; audit chain verifies.

@@ -10,9 +10,20 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+cascadeguard-audit = { path = "../audit", version = "0.1.0" }
+cascadeguard-policy = { path = "../policy", version = "0.1.0" }
+cascadeguard-redact = { path = "../redact", version = "0.1.0" }
 prost = "0.14.6"
+serde_json = "1.0.157"
+hmac = "0.13.0"
+sha2 = "0.11.3"
+tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread", "signal", "sync"] }
 tonic = "0.14.11"
 tonic-prost = "0.14.11"
+
+[dev-dependencies]
+rusqlite = "0.44.0"
+tokio-stream = { version = "0.1.19", features = ["net"] }
 
 [build-dependencies]
 protox = "0.10.0"
