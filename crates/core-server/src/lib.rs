@@ -21,7 +21,7 @@ use std::time::{Duration, Instant};
 use cascadeguard_audit::{AuditLog, ChainStatus};
 use cascadeguard_policy::{Policy, check_reply};
 use serde_json::json;
-use sha2::{Digest, Sha256};
+use sha2::Sha256;
 use tonic::{Request, Response, Status};
 
 use pb::core_service_server::CoreService;
@@ -73,8 +73,23 @@ pub mod reason {
 /// finalized at most once.
 #[derive(Debug, Default)]
 pub struct Pending {
-    tickets: HashMap<String, (Instant, String)>,
+    tickets: HashMap<String, Entry>,
     bytes: usize,
+}
+
+#[derive(Debug)]
+struct Entry {
+    at: Instant,
+    text: String,
+    /// Set while `Finalize` writes the audit row; the ticket can be neither taken again nor
+    /// replaced until the write ends.
+    committing: bool,
+}
+
+impl Entry {
+    fn live(&self, now: Instant) -> bool {
+        self.committing || now.saturating_duration_since(self.at) < PENDING_TTL
+    }
 }
 
 /// The result of [`Pending::insert`].
@@ -84,7 +99,7 @@ pub enum Insert {
     Added,
     /// The same ticket with the same text was already pending: a retry, left unchanged.
     Retry,
-    /// The ticket is already pending with different text.
+    /// The ticket is already pending with different text, or its audit write is in progress.
     Conflict,
     /// The table is full even after dropping expired entries.
     Full,
@@ -94,9 +109,12 @@ impl Pending {
     /// Records a ticket. A pending ticket is never replaced, so the text the LLM saw is the
     /// text that gets audited.
     pub fn insert(&mut self, ticket_id: &str, redacted: String, now: Instant) -> Insert {
-        if let Some((at, text)) = self.tickets.get(ticket_id) {
-            if now.saturating_duration_since(*at) < PENDING_TTL {
-                return if *text == redacted {
+        if let Some(e) = self.tickets.get(ticket_id) {
+            if e.committing {
+                return Insert::Conflict;
+            }
+            if e.live(now) {
+                return if e.text == redacted {
                     Insert::Retry
                 } else {
                     Insert::Conflict
@@ -105,15 +123,21 @@ impl Pending {
             self.remove(ticket_id);
         }
         if !self.fits(redacted.len()) {
-            self.tickets
-                .retain(|_, (at, _)| now.saturating_duration_since(*at) < PENDING_TTL);
-            self.bytes = self.tickets.values().map(|(_, t)| t.len()).sum();
+            self.tickets.retain(|_, e| e.live(now));
+            self.bytes = self.tickets.values().map(|e| e.text.len()).sum();
             if !self.fits(redacted.len()) {
                 return Insert::Full;
             }
         }
         self.bytes += redacted.len();
-        self.tickets.insert(ticket_id.to_owned(), (now, redacted));
+        self.tickets.insert(
+            ticket_id.to_owned(),
+            Entry {
+                at: now,
+                text: redacted,
+                committing: false,
+            },
+        );
         Insert::Added
     }
 
@@ -121,25 +145,38 @@ impl Pending {
         self.tickets.len() < MAX_PENDING && self.bytes + len <= MAX_PENDING_BYTES
     }
 
-    /// Removes a ticket if it is pending and not expired, returning when it was added and its
-    /// redacted text.
-    pub fn take(&mut self, ticket_id: &str, now: Instant) -> Option<(Instant, String)> {
-        let (at, text) = self.remove(ticket_id)?;
-        (now.saturating_duration_since(at) < PENDING_TTL).then_some((at, text))
+    /// Starts finalizing a ticket: if it is pending, not expired and not already being
+    /// committed, marks it and returns its redacted text. Follow with [`Pending::finish`] or
+    /// [`Pending::abort`].
+    pub fn begin(&mut self, ticket_id: &str, now: Instant) -> Option<String> {
+        let e = self.tickets.get_mut(ticket_id)?;
+        if e.committing {
+            return None;
+        }
+        if !e.live(now) {
+            self.remove(ticket_id);
+            return None;
+        }
+        e.committing = true;
+        Some(e.text.clone())
     }
 
-    /// Puts back a ticket taken by [`Pending::take`] whose audit write failed, so a retry works.
-    pub fn restore(&mut self, ticket_id: &str, at: Instant, text: String) {
-        if !self.tickets.contains_key(ticket_id) {
-            self.bytes += text.len();
-            self.tickets.insert(ticket_id.to_owned(), (at, text));
+    /// The audit row is written: the ticket is done.
+    pub fn finish(&mut self, ticket_id: &str) {
+        self.remove(ticket_id);
+    }
+
+    /// The audit write failed: the ticket is pending again, with its original text and time.
+    pub fn abort(&mut self, ticket_id: &str) {
+        if let Some(e) = self.tickets.get_mut(ticket_id) {
+            e.committing = false;
         }
     }
 
-    fn remove(&mut self, ticket_id: &str) -> Option<(Instant, String)> {
-        let old = self.tickets.remove(ticket_id)?;
-        self.bytes = self.bytes.saturating_sub(old.1.len());
-        Some(old)
+    fn remove(&mut self, ticket_id: &str) {
+        if let Some(old) = self.tickets.remove(ticket_id) {
+            self.bytes = self.bytes.saturating_sub(old.text.len());
+        }
     }
 
     /// Number of pending tickets.
@@ -210,27 +247,15 @@ pub fn pseudo_id(key: &[u8], ticket_id: &str) -> String {
     s
 }
 
-/// HMAC-SHA256 (RFC 2104) on top of `sha2`, so no extra crate is needed.
+/// HMAC-SHA256 with RustCrypto's `hmac` crate.
 fn hmac_sha256(key: &[u8], msg: &[u8]) -> [u8; 32] {
-    const BLOCK: usize = 64;
-    let mut k = [0u8; BLOCK];
-    if key.len() > BLOCK {
-        k[..32].copy_from_slice(&Sha256::digest(key));
-    } else {
-        k[..key.len()].copy_from_slice(key);
-    }
-    let pad = |byte: u8| k.map(|b| b ^ byte);
-    let inner = Sha256::new()
-        .chain_update(pad(0x36))
-        .chain_update(msg)
-        .finalize();
-    let outer = Sha256::new()
-        .chain_update(pad(0x5c))
-        .chain_update(inner)
-        .finalize();
-    let mut out = [0u8; 32];
-    out.copy_from_slice(&outer);
-    out
+    use hmac::{KeyInit, Mac};
+    // HMAC accepts keys of any length, so `new_from_slice` cannot fail here.
+    let Ok(mut mac) = hmac::Hmac::<Sha256>::new_from_slice(key) else {
+        return [0; 32];
+    };
+    mac.update(msg);
+    mac.finalize().into_bytes().into()
 }
 
 /// Refuses a non-loopback listen address unless remote access is explicitly allowed, because
@@ -362,18 +387,20 @@ async fn commit(
     pid: String,
     record: serde_json::Value,
 ) -> Result<(), Status> {
-    let (taken_at, redacted) = lock(&pending)?
-        .take(&ticket_id, Instant::now())
+    let text = lock(&pending)?
+        .begin(&ticket_id, Instant::now())
         .ok_or_else(|| Status::not_found("ticket is not waiting for an LLM answer"))?;
-    let text = redacted.clone();
-    if let Err(status) =
-        run_audit(audit, move |log| log.append(&pid, &text, &record).map(drop)).await
-    {
-        // Fail closed, but keep the ticket so the gateway can retry.
-        lock(&pending)?.restore(&ticket_id, taken_at, redacted);
-        return Err(status);
+    match run_audit(audit, move |log| log.append(&pid, &text, &record).map(drop)).await {
+        Ok(()) => {
+            lock(&pending)?.finish(&ticket_id);
+            Ok(())
+        }
+        Err(status) => {
+            // Fail closed, but keep the ticket, unchanged, so the gateway can retry.
+            lock(&pending)?.abort(&ticket_id);
+            Err(status)
+        }
     }
-    Ok(())
 }
 
 #[tonic::async_trait]
@@ -590,8 +617,11 @@ mod tests {
         );
     }
 
-    fn text_of(taken: Option<(Instant, String)>) -> Option<String> {
-        taken.map(|(_, t)| t)
+    /// Begins and finishes a ticket in one step, as a successful `Finalize` does.
+    fn take(p: &mut Pending, id: &str, now: Instant) -> Option<String> {
+        let text = p.begin(id, now)?;
+        p.finish(id);
+        Some(text)
     }
 
     #[test]
@@ -599,10 +629,10 @@ mod tests {
         let now = Instant::now();
         let mut p = Pending::default();
         assert_eq!(p.insert("a", "text".into(), now), Insert::Added);
-        assert_eq!(text_of(p.take("a", now)).as_deref(), Some("text"));
-        assert_eq!(p.take("a", now), None);
+        assert_eq!(take(&mut p, "a", now).as_deref(), Some("text"));
+        assert_eq!(take(&mut p, "a", now), None);
         assert_eq!(p.insert("b", "text".into(), now), Insert::Added);
-        assert_eq!(p.take("b", now + PENDING_TTL), None);
+        assert_eq!(take(&mut p, "b", now + PENDING_TTL), None);
         assert!(p.is_empty());
     }
 
@@ -613,36 +643,48 @@ mod tests {
         assert_eq!(p.insert("a", "first".into(), now), Insert::Added);
         assert_eq!(p.insert("a", "first".into(), now), Insert::Retry);
         assert_eq!(p.insert("a", "second".into(), now), Insert::Conflict);
-        assert_eq!(text_of(p.take("a", now)).as_deref(), Some("first"));
+        assert_eq!(take(&mut p, "a", now).as_deref(), Some("first"));
         // Once expired, the ID can be used again.
         assert_eq!(p.insert("b", "old".into(), now), Insert::Added);
         assert_eq!(
             p.insert("b", "new".into(), now + PENDING_TTL),
             Insert::Added
         );
-        assert_eq!(
-            text_of(p.take("b", now + PENDING_TTL)).as_deref(),
-            Some("new")
-        );
+        assert_eq!(take(&mut p, "b", now + PENDING_TTL).as_deref(), Some("new"));
     }
 
     #[test]
-    fn restore_puts_a_taken_ticket_back_with_its_time() {
+    fn a_ticket_being_committed_cannot_be_taken_or_replaced() {
         let now = Instant::now();
         let mut p = Pending::default();
-        p.insert("a", "text".into(), now);
-        let Some((at, text)) = p.take("a", now) else {
-            panic!("ticket was pending");
-        };
-        p.restore("a", at, text);
-        assert_eq!(text_of(p.take("a", now)).as_deref(), Some("text"));
-        p.restore("b", now, "late".into());
+        p.insert("a", "seen by the llm".into(), now);
+        assert_eq!(p.begin("a", now).as_deref(), Some("seen by the llm"));
+        assert_eq!(p.begin("a", now), None, "a second Finalize gets nothing");
+        assert_eq!(p.insert("a", "other text".into(), now), Insert::Conflict);
         assert_eq!(
-            p.take("b", now + PENDING_TTL),
-            None,
-            "the original time is kept"
+            p.insert("a", "seen by the llm".into(), now),
+            Insert::Conflict
         );
+        // A failed write puts it back unchanged, even past its TTL while committing.
+        p.abort("a");
+        assert_eq!(p.insert("a", "other text".into(), now), Insert::Conflict);
+        assert_eq!(take(&mut p, "a", now).as_deref(), Some("seen by the llm"));
         assert!(p.is_empty());
+    }
+
+    #[test]
+    fn committing_entries_survive_a_full_table_sweep() {
+        let now = Instant::now();
+        let mut p = Pending::default();
+        p.insert("a", "x".into(), now);
+        assert!(p.begin("a", now).is_some());
+        let later = now + PENDING_TTL;
+        for i in 0..MAX_PENDING {
+            p.insert(&format!("t{i}"), String::new(), later);
+        }
+        assert_eq!(p.len(), MAX_PENDING, "the committing entry was kept");
+        p.finish("a");
+        assert_eq!(p.len(), MAX_PENDING - 1);
     }
 
     #[test]
@@ -676,7 +718,7 @@ mod tests {
             assert_eq!(p.insert(&format!("t{i}"), big.clone(), now), Insert::Added);
         }
         assert_eq!(p.insert("over", big.clone(), now), Insert::Full);
-        assert!(p.take("t0", now).is_some());
+        assert!(take(&mut p, "t0", now).is_some());
         assert_eq!(p.insert("over", big, now), Insert::Added);
     }
 

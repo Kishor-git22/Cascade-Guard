@@ -11,6 +11,7 @@ use cascadeguard_core_server::pb::{
 };
 use cascadeguard_core_server::{Core, MAX_MESSAGE_BYTES, MAX_REASON_BYTES, pseudo_id, reason};
 use cascadeguard_policy::Policy;
+use sha2::Digest;
 use tokio_stream::wrappers::TcpListenerStream;
 use tonic::Code;
 use tonic::transport::{Channel, Server};
@@ -416,9 +417,28 @@ async fn a_failed_audit_write_fails_closed_and_can_be_retried() -> TestResult {
     assert_eq!(err.code(), Code::Unavailable);
     assert!(!err.message().contains("blocked"), "{}", err.message());
 
+    // The failed ticket is pending again, so different text for its ID is refused.
+    let err = client
+        .classify(classify_req("t-1", "refund my money"))
+        .await
+        .err()
+        .ok_or("different text replaced the ticket after a failed write")?;
+    assert_eq!(err.code(), Code::AlreadyExists);
+
     other.execute_batch("DROP TRIGGER block_insert;")?;
     let d = finalize(&mut client, answer("t-1", "card_arrival")).await?;
     assert_eq!(d.action(), Action::AnswerFaq);
+    // The row audits the text the LLM saw.
+    let stored: String = other.query_row(
+        "SELECT redacted_text_sha256 FROM audit_log WHERE seq = 1",
+        [],
+        |r| r.get(0),
+    )?;
+    let expected: String = sha2::Sha256::digest(b"where is my card")
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect();
+    assert_eq!(stored, expected);
     let v = client
         .verify_audit(VerifyAuditRequest {})
         .await?
