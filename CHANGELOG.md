@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.4.0](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.3.0...v1.4.0) (2026-12-20)
+
+
+### Features
+
+* add the core gRPC server with Classify stub, Finalize guard and audit ([e2b1800](https://github.com/Kishor-git22/Cascade-Guard/commit/e2b1800882adca3a7154d7e149a4100cd8dd951a))
+* add the core gRPC server with Classify stub, Finalize guard and audit ([5bdecb2](https://github.com/Kishor-git22/Cascade-Guard/commit/5bdecb297f4ca1a8328b6c28301d22e70a6e7ce7))
+
+
+### Bug Fixes
+
+* hold a ticket while its audit write runs and use the hmac crate ([642f6d0](https://github.com/Kishor-git22/Cascade-Guard/commit/642f6d06bb0bf2961c2fc3d88d92a37103001403))
+
 ## [1.3.0](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.2.1...v1.3.0) (2026-12-20)
 
 
