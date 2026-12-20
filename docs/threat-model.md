@@ -36,7 +36,7 @@ flowchart LR
 
 | STRIDE | Threat | Mitigation | Proof |
 |---|---|---|---|
-| D | Cost denial of service: floods of tickets exhaust the LLM budget | Per-client rate limit and a daily USD spend cap; every LLM call is cached | 🔜 #20, #19 |
+| D | Cost denial of service: floods of tickets exhaust the LLM budget | Per-client rate limit and a daily USD spend cap; every LLM call is cached on disk, keyed by model, prompt version and redacted text | ✅ #19 `go/internal/llm/cache_test.go::TestCacheHitSkipsTheNetwork`, `TestInvalidAnswersAreCached`; 🔜 #20 (rate limit and cap) |
 | D | Huge or crafted input slows redaction (ReDoS, quadratic scans) | The `regex` crate runs in linear time; overlap resolution is O(n log n) | ✅ `crates/redact/tests/props.rs::many_matches_run_in_linear_time`, `keyword_secrets_and_indic_digits_run_in_linear_time`; ✅ nightly fuzzing (`crates/redact/fuzz`, `.github/workflows/fuzz.yml`) |
 | S | Callers impersonate the dashboard or skip the gateway | The core listens only to the gateway; replay by default, live mode behind caps | 🔜 #36, #37 |
 | I | Error messages echo the customer's text | Errors carry kinds, never text | ✅ `crates/policy/src/lib.rs::violation_message_never_contains_reply_text`; 🔜 #20 |
@@ -54,9 +54,11 @@ flowchart LR
 | STRIDE | Threat | Mitigation | Proof |
 |---|---|---|---|
 | E/T | Prompt injection in ticket text tries to change the intent or the action | The LLM sees redacted text only and has no tools. Its answer must be an intent from the fixed list, or the ticket goes to a human. Critical intents go to `handoff_human` by a fixed rule, never by a score. | ✅ `crates/policy/src/lib.rs::every_critical_intent_is_critical_and_hands_off`, `rejects_invalid_policies`; ✅ `training/tests/test_policy.py`; ✅ #18 `Finalize` takes the action from the policy, never the LLM, drops the LLM's free-text reason, and only accepts tickets the core is waiting on, once: `guard_uses_the_policy_action_not_the_llm_action`, `every_critical_intent_goes_to_a_human_by_rule`, `invalid_answers_go_to_a_human`, `grpc.rs::finalize_needs_a_pending_ticket_and_works_once`; 🔜 #29 |
+| T | The LLM returns an intent or action outside the fixed lists, or extra fields | A JSON schema limits the reply, and the Go client checks it again: unknown fields, unknown intents or actions, and over-long reasons make the answer invalid, which the core hands to a human | ✅ #19 `TestInvalidRepliesAreNotValid`; ✅ #18 `invalid_llm_answer_goes_to_a_human` |
+| I | The LLM cache leaks ticket text | Cache files hold only the answer, never the text, in a 0700 directory with 0600 files written atomically | ✅ #19 `TestCacheFilesArePrivateAndHoldNoText` |
 | I | The LLM's reply asks the customer for an OTP, PIN, CVV, password or card number, or contains a card number | The `check_reply` guard blocks these before anything is sent | ✅ `crates/policy/src/lib.rs::blocks_requests_for_secrets`, `blocks_full_card_number_in_reply`, `allows_safe_replies`; ✅ #18 `Finalize` runs `check_reply` on the LLM's reason and hands off on a violation (`unsafe_llm_reason_goes_to_a_human`); the contract has no reply text yet, so replies are checked where they are written |
-| I | API key leaks (logs, repo, other processes) | Read from the environment only, and only in the Go gateway; never committed | ✅ gitleaks and Semgrep `p/secrets` in CI stage 3; ✅ `.env` is gitignored; 🔜 #19 |
-| D | The LLM is slow or down | Timeouts; a ticket goes to a human when no valid answer arrives | 🔜 #19, #20 |
+| I | API key leaks (logs, repo, other processes) | Read from the environment only, and only in the Go gateway; never committed | ✅ gitleaks and Semgrep `p/secrets` in CI stage 3; ✅ `.env` is gitignored; ✅ #19 the client reads only `ANTHROPIC_API_KEY`, ignores other environment defaults that could redirect it, and keeps the key out of errors (`go/internal/llm/anthropic_test.go::TestKeyComesOnlyFromTheEnvironment`, `TestAPIErrorsAreReturnedWithoutTheKey`) |
+| D | The LLM is slow or down | Timeouts; a ticket goes to a human when no valid answer arrives | ✅ #19 30 s per-attempt timeout, 2 retries, 1,024 output tokens; a refusal, a cut-off or an off-list reply is `Valid=false` (`TestInvalidRepliesAreNotValid`); 🔜 #20 (gateway hands off on errors) |
 
 ## B4: core → audit DB
 
