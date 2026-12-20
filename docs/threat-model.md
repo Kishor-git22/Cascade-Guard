@@ -62,9 +62,9 @@ flowchart LR
 
 | STRIDE | Threat | Mitigation | Proof |
 |---|---|---|---|
-| T/R | Audit records are edited, deleted or reordered | A hash chain over every decision, checked by `verify_chain` and the `VerifyAudit` RPC | 🔜 #17 |
+| T/R | Audit records are edited, deleted or reordered | A hash chain over every decision, checked by `verify_chain` (the `VerifyAudit` RPC follows in #18); SQLite triggers also reject `UPDATE` and `DELETE` | ✅ #17 `tampering_with_any_field_is_detected`, `deleting_a_middle_row_is_detected`, `swapping_two_rows_is_detected`, `any_single_edit_is_detected`, `triggers_reject_update_and_delete` |
 | T/R | The newest records are deleted, or the whole DB is replaced (a hash chain alone cannot see this) | The chain head (latest hash and row count) is anchored in a separate append-only checkpoint that `verify_chain` checks | 🔜 #71 |
-| I | Raw text stored in the audit log | Only redacted text and hashes are stored | 🔜 #17, #18 |
+| I | Raw text stored in the audit log | The audit row holds only the SHA-256 of the redacted text, never the text. The decision and ticket ID are stored as given, so the caller must keep text out of the decision and pass a pseudonymous ID | ✅ #17 `text_is_stored_only_as_a_hash`; 🔜 #18 builds the decision and ID |
 | R | A decision can't be explained later | Each decision records the model and threshold versions; `cmd/replay` rebuilds it | 🔜 #33 |
 
 ## B5: model, threshold and policy files → core
@@ -96,6 +96,6 @@ flowchart LR
   - digit scripts outside its table.
 
   Email addresses are not a separate kind: their local part is over-redacted as UPI. Keyword matches can over-redact a nearby number (`otp hai 4829 rupees`). Over-redaction is the accepted trade-off; `pin code` and bare `code` are excluded because they are usually not secrets.
-- **Audit tail truncation:** until #71 anchors the chain head outside the DB, deleting the newest audit rows (or the whole DB) is not detected.
+- **Audit tail truncation:** until #71 anchors the chain head outside the DB, deleting the newest audit rows (or the whole DB) is not detected. The chain hash is not keyed, so anyone who can write the DB file can also rebuild the whole chain; the external anchor in #71 closes this too, provided whoever can write the DB cannot also rewrite the anchor. The text hash is unsalted, so someone with the DB can confirm a guess at a short redacted message by hashing it; the text is already redacted, and a keyed hash can replace it if that matters.
 - **Admin bypass of the merge rules** exists for emergencies. GitHub records each use on the pull request.
 - **Most runtime mitigations are planned (🔜).** This document states only what is tested today as ✅.
