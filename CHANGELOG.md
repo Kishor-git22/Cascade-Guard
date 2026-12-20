@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.0](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.2.1...v1.3.0) (2026-12-20)
+
+
+### Features
+
+* add the hash-chained audit log with verify_chain ([ca3ca8e](https://github.com/Kishor-git22/Cascade-Guard/commit/ca3ca8e35211e9df9eed3aaa4c8705fa4c42a52f))
+* add the hash-chained audit log with verify_chain ([a9c14fe](https://github.com/Kishor-git22/Cascade-Guard/commit/a9c14fecf7986a6c202e9ee0a0aa5c2cf1305e5c))
+
 ## [1.2.1](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.2.0...v1.2.1) (2026-12-19)
 
 
