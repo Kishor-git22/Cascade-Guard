@@ -131,10 +131,11 @@ func (c *Cache) Classify(ctx context.Context, redactedText string) (Answer, erro
 	return ans, nil
 }
 
-// free marks an answer this caller did not pay for.
+// free marks an answer this caller did not pay for: no cost or latency. The token counts
+// still describe the answer, so an eval can price it.
 func (c *Cache) free(ans Answer) Answer {
 	ans.Cached = true
-	ans.CostUSD, ans.TokensIn, ans.TokensOut, ans.LatencyMs = 0, 0, 0, 0
+	ans.CostUSD, ans.LatencyMs = 0, 0
 	return ans
 }
 

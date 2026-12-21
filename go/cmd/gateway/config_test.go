@@ -66,6 +66,7 @@ func TestBadConfigIsRefused(t *testing.T) {
 		"zero price":   strings.Replace(goodConfig, "price_per_mtok_in: 4.0", "price_per_mtok_in: 0", 1),
 		"negative cap": strings.Replace(goodConfig, "daily_usd_cap: 1.0", "daily_usd_cap: -1", 1),
 		"infinite cap": strings.Replace(goodConfig, "daily_usd_cap: 1.0", "daily_usd_cap: .inf", 1),
+		"cap too high": strings.Replace(goodConfig, "daily_usd_cap: 1.0", "daily_usd_cap: 500", 1),
 		"zero rate":    strings.Replace(goodConfig, "per_ip_per_min: 10", "per_ip_per_min: 0", 1),
 		"huge rate":    strings.Replace(goodConfig, "per_ip_per_min: 10", "per_ip_per_min: 100000", 1),
 	}
@@ -86,5 +87,33 @@ func TestBadConfigIsRefused(t *testing.T) {
 	c, p = writeFiles(t, goodConfig+"#"+strings.Repeat("x", maxConfigBytes), goodPolicy)
 	if _, err := loadConfig(c, p); !errors.Is(err, errBadConfig) {
 		t.Errorf("oversized file: got %v", err)
+	}
+}
+
+func TestEnvironmentOverrides(t *testing.T) {
+	c, p := writeFiles(t, goodConfig, goodPolicy)
+	t.Setenv("CG_DAILY_USD_CAP", "100")
+	t.Setenv("CG_PER_IP_PER_MIN", "600")
+	cfg, err := loadConfig(c, p)
+	if err != nil || cfg.DailyUSDCap != 100 || cfg.PerIPPerMin != 600 {
+		t.Fatalf("got %+v, %v", cfg, err)
+	}
+	for name, env := range map[string][2]string{
+		"cap not a number": {"CG_DAILY_USD_CAP", "lots"},
+		"negative cap":     {"CG_DAILY_USD_CAP", "-1"},
+		"NaN cap":          {"CG_DAILY_USD_CAP", "NaN"},
+		"cap over ceiling": {"CG_DAILY_USD_CAP", "100.01"},
+		"huge cap":         {"CG_DAILY_USD_CAP", "1e9"},
+		"rate not whole":   {"CG_PER_IP_PER_MIN", "1.5"},
+		"rate too high":    {"CG_PER_IP_PER_MIN", "20000"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Setenv("CG_DAILY_USD_CAP", "")
+			t.Setenv("CG_PER_IP_PER_MIN", "")
+			t.Setenv(env[0], env[1])
+			if _, err := loadConfig(c, p); !errors.Is(err, errBadConfig) {
+				t.Fatalf("got %v", err)
+			}
+		})
 	}
 }

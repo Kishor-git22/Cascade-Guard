@@ -7,11 +7,16 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strconv"
 
 	"go.yaml.in/yaml/v3"
 
 	"github.com/Kishor-git22/Cascade-Guard/go/internal/metrics"
 )
+
+// maxDailyUSDCap is the highest daily cap the config file or CG_DAILY_USD_CAP may set,
+// so the server-side backstop cannot be raised without a code change.
+const maxDailyUSDCap = 100.0
 
 // maxConfigBytes bounds the config and policy files read at startup.
 const maxConfigBytes = 1 << 20
@@ -83,17 +88,40 @@ func loadConfig(configPath, policyPath string) (config, error) {
 		c.Intents = append(c.Intents, intent)
 	}
 	slices.Sort(c.Intents)
+	if err := applyOverrides(&c); err != nil {
+		return config{}, err
+	}
 	switch {
 	case c.Model == "" || c.PromptVersion == "":
 		return config{}, fmt.Errorf("llm.model and llm.prompt_version are required: %w", errBadConfig)
 	case !positive(c.Prices.InPerMTok) || !positive(c.Prices.OutPerMTok):
 		return config{}, fmt.Errorf("llm prices must be positive: %w", errBadConfig)
-	case !positive(c.DailyUSDCap):
-		return config{}, fmt.Errorf("serving.daily_usd_cap must be positive: %w", errBadConfig)
+	case !positive(c.DailyUSDCap) || c.DailyUSDCap > maxDailyUSDCap:
+		return config{}, fmt.Errorf("serving.daily_usd_cap must be above 0 and at most %v: %w", maxDailyUSDCap, errBadConfig)
 	case c.PerIPPerMin <= 0 || c.PerIPPerMin > 10_000:
 		return config{}, fmt.Errorf("serving.per_ip_per_min must be 1 to 10000: %w", errBadConfig)
 	case len(c.Intents) == 0:
 		return config{}, fmt.Errorf("policy has no intents: %w", errBadConfig)
 	}
 	return c, nil
+}
+
+// applyOverrides reads CG_DAILY_USD_CAP and CG_PER_IP_PER_MIN when set, so an eval run can
+// use a cap the owner approved without editing config.yaml. They pass the same range checks.
+func applyOverrides(c *config) error {
+	if v := os.Getenv("CG_DAILY_USD_CAP"); v != "" {
+		f, err := strconv.ParseFloat(v, 64)
+		if err != nil {
+			return fmt.Errorf("CG_DAILY_USD_CAP is not a number: %w", errBadConfig)
+		}
+		c.DailyUSDCap = f
+	}
+	if v := os.Getenv("CG_PER_IP_PER_MIN"); v != "" {
+		n, err := strconv.Atoi(v)
+		if err != nil {
+			return fmt.Errorf("CG_PER_IP_PER_MIN is not a whole number: %w", errBadConfig)
+		}
+		c.PerIPPerMin = n
+	}
+	return nil
 }
