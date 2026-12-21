@@ -28,6 +28,8 @@ var (
 	// ErrBadBaseURL means the endpoint URL is not allowed: it must be HTTPS unless it
 	// points to this machine, and it must not carry credentials.
 	ErrBadBaseURL = errors.New("llm base_url must be https (or http on loopback) without credentials")
+	// ErrNoUsage means a priced endpoint replied without positive token counts.
+	ErrNoUsage = errors.New("llm reply has no usable token counts")
 	// ErrNoModel means config names no model.
 	ErrNoModel = errors.New("llm model is required")
 	// errRetryable marks a failure worth another attempt.
@@ -176,9 +178,14 @@ func (o *OpenAI) Classify(ctx context.Context, redactedText string) (Answer, err
 	if err != nil {
 		return Answer{}, err
 	}
+	priced := o.cfg.Prices.InPerMTok > 0 || o.cfg.Prices.OutPerMTok > 0
+	if priced && (resp.Usage.PromptTokens <= 0 || resp.Usage.CompletionTokens <= 0) {
+		// A priced call must be counted; without usage the gateway charges the full hold.
+		return Answer{}, ErrNoUsage
+	}
 	ans := Answer{
-		TokensIn:  resp.Usage.PromptTokens,
-		TokensOut: resp.Usage.CompletionTokens,
+		TokensIn:  max(resp.Usage.PromptTokens, 0), // a free endpoint's bad count costs nothing
+		TokensOut: max(resp.Usage.CompletionTokens, 0),
 		LatencyMs: float64(time.Since(start).Microseconds()) / 1000,
 	}
 	cost, err := metrics.CallCost(ans.TokensIn, ans.TokensOut, o.cfg.Prices)

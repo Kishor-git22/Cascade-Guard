@@ -163,9 +163,9 @@ func TestOpenAIInvalidRepliesAreNotValid(t *testing.T) {
 		"malformed json": chatJSON(`{"intent":`, "stop"),
 		"cut off":        chatJSON(`{"intent":"card_arrival","action":"answer_faq","reason":"x"}`, "length"),
 		"content filter": chatJSON(`{"intent":"card_arrival","action":"answer_faq","reason":"x"}`, "content_filter"),
-		"refusal":        `{"choices":[{"finish_reason":"stop","message":{"content":null,"refusal":"I can't help"}}],"usage":{}}`,
-		"no choices":     `{"choices":[],"usage":{}}`,
-		"null content":   `{"choices":[{"finish_reason":"stop","message":{"content":null}}],"usage":{}}`,
+		"refusal":        `{"choices":[{"finish_reason":"stop","message":{"content":null,"refusal":"I can't help"}}],"usage":{"prompt_tokens":1000,"completion_tokens":5}}`,
+		"no choices":     `{"choices":[],"usage":{"prompt_tokens":1000,"completion_tokens":5}}`,
+		"null content":   `{"choices":[{"finish_reason":"stop","message":{"content":null}}],"usage":{"prompt_tokens":1000,"completion_tokens":5}}`,
 		"trailing brace": chatJSON(`{"intent":"card_arrival","action":"answer_faq","reason":"x"}}`, "stop"),
 		"two answers":    chatJSON(`{"intent":"card_arrival","action":"answer_faq","reason":"x"}{}`, "stop"),
 	}
@@ -269,6 +269,29 @@ func TestBaseURLRules(t *testing.T) {
 		if _, err := chatEndpoint(bad); !errors.Is(err, ErrBadBaseURL) {
 			t.Errorf("%q accepted: %v", bad, err)
 		}
+	}
+}
+
+func TestPricedReplyWithoutUsageIsAnError(t *testing.T) {
+	c, _ := json.Marshal(`{"intent":"card_arrival","action":"answer_faq","reason":"x"}`)
+	content := `{"choices":[{"finish_reason":"stop","message":{"content":` + string(c) + `}}]`
+	for name, body := range map[string]string{
+		"no usage":       content + `}`,
+		"zero usage":     content + `,"usage":{"prompt_tokens":0,"completion_tokens":0}}`,
+		"negative usage": content + `,"usage":{"prompt_tokens":-5,"completion_tokens":10}}`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			f := newFakeChat(t)
+			f.reply = func(_ int32, w http.ResponseWriter) { _, _ = io.WriteString(w, body) }
+			if _, err := newOpenAI(t, openAIConfig(f.srv.URL)).Classify(context.Background(), "hi"); !errors.Is(err, ErrNoUsage) {
+				t.Fatalf("priced: got %v", err)
+			}
+			cfg := openAIConfig(f.srv.URL)
+			cfg.Prices = metrics.Prices{}
+			if ans, err := newOpenAI(t, cfg).Classify(context.Background(), "hi"); err != nil || !ans.Valid || ans.CostUSD != 0 {
+				t.Fatalf("free: %+v, %v", ans, err)
+			}
+		})
 	}
 }
 
