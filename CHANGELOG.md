@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.8.0](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.7.0...v1.8.0) (2026-12-21)
+
+
+### Features
+
+* add a bring-your-own OpenAI-compatible LLM provider ([4629d11](https://github.com/Kishor-git22/Cascade-Guard/commit/4629d1108c22e550c9aaaa85606a480157fce323))
+* add a bring-your-own OpenAI-compatible LLM provider ([91547f8](https://github.com/Kishor-git22/Cascade-Guard/commit/91547f8ee71aacbd8af77338e657d42997de730c))
+
+
+### Bug Fixes
+
+* refuse priced LLM replies without token usage so the daily cap counts them ([5d8cbf5](https://github.com/Kishor-git22/Cascade-Guard/commit/5d8cbf5cfaffa0e27ddb18536ed603f882779744))
+
 ## [1.7.0](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.6.0...v1.7.0) (2026-12-21)
 
 
