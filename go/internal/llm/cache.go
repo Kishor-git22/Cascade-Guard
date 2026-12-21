@@ -75,6 +75,13 @@ func (c *Cache) Close() error {
 	return nil
 }
 
+// CacheIdentity names the model a cache stores answers for: the provider, its base URL and
+// the model name, never the key. Pass it as NewCache's model, so two endpoints serving a
+// model of the same name never share answers.
+func CacheIdentity(provider, baseURL, model string) string {
+	return model + "@" + Key(provider, baseURL, model)[:16]
+}
+
 // Key is the cache key for one call: a sha256 over the parts, each ended by a zero byte.
 func Key(parts ...string) string {
 	h := sha256.New()

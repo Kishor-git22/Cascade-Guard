@@ -204,6 +204,28 @@ func TestKeyComesOnlyFromTheEnvironment(t *testing.T) {
 	}
 }
 
+func TestKeyComesFromTheNamedVariable(t *testing.T) {
+	f := newFakeAPI(t)
+	t.Setenv("ANTHROPIC_API_KEY", "")
+	t.Setenv("ORG_CLAUDE_KEY", "org-claude-key")
+	cfg := testConfig()
+	cfg.APIKeyEnv = "ORG_CLAUDE_KEY"
+	p, err := NewAnthropic(cfg, option.WithBaseURL(f.srv.URL), option.WithMaxRetries(0))
+	if err != nil {
+		t.Fatalf("NewAnthropic: %v", err)
+	}
+	if _, err := p.Classify(context.Background(), "hi"); err != nil {
+		t.Fatalf("Classify: %v", err)
+	}
+	if h := <-f.header; h.Get("X-Api-Key") != "org-claude-key" && h.Get("Authorization") != "Bearer org-claude-key" {
+		t.Fatal("the named key was not sent")
+	}
+	t.Setenv("ORG_CLAUDE_KEY", "")
+	if _, err := NewAnthropic(cfg); !errors.Is(err, ErrNoAPIKey) {
+		t.Fatalf("empty named key: got %v", err)
+	}
+}
+
 func TestEmptyIntentListIsRefused(t *testing.T) {
 	t.Setenv("ANTHROPIC_API_KEY", testKey)
 	cfg := testConfig()

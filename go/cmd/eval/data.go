@@ -8,10 +8,13 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"math"
 	"os"
 	"path/filepath"
 
 	"go.yaml.in/yaml/v3"
+
+	"github.com/Kishor-git22/Cascade-Guard/go/internal/llm"
 )
 
 var (
@@ -110,12 +113,17 @@ func (p policy) goldAction(intent string) (action string, critical bool) {
 
 type evalConfig struct {
 	LLM struct {
+		Provider      string  `yaml:"provider"`
+		BaseURL       string  `yaml:"base_url"`
 		Model         string  `yaml:"model"`
 		PriceIn       float64 `yaml:"price_per_mtok_in"`
 		PriceOut      float64 `yaml:"price_per_mtok_out"`
 		PromptVersion string  `yaml:"prompt_version"`
 	} `yaml:"llm"`
 }
+
+// price allows 0, for a self-hosted model that costs nothing per token.
+func price(v float64) bool { return v >= 0 && !math.IsInf(v, 0) }
 
 func loadEvalConfig(path string) (evalConfig, error) {
 	var c evalConfig
@@ -126,8 +134,12 @@ func loadEvalConfig(path string) (evalConfig, error) {
 	if err := yaml.Unmarshal(raw, &c); err != nil {
 		return c, fmt.Errorf("parse config: %w", err)
 	}
-	if c.LLM.Model == "" || c.LLM.PriceIn <= 0 || c.LLM.PriceOut <= 0 {
-		return c, fmt.Errorf("config llm model and prices are required: %w", errBadData)
+	if c.LLM.Model == "" || !price(c.LLM.PriceIn) || !price(c.LLM.PriceOut) {
+		return c, fmt.Errorf("config llm model and prices of 0 or more are required: %w", errBadData)
+	}
+	free := c.LLM.PriceIn == 0 || c.LLM.PriceOut == 0
+	if free && (c.LLM.Provider != llm.ProviderOpenAICompatible || !llm.IsLoopbackURL(c.LLM.BaseURL)) {
+		return c, fmt.Errorf("prices of 0 are only for a self-hosted model on loopback: %w", errBadData)
 	}
 	return c, nil
 }

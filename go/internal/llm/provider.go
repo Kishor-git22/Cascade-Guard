@@ -3,6 +3,9 @@ package llm
 import (
 	"context"
 	"errors"
+	"fmt"
+
+	"github.com/Kishor-git22/Cascade-Guard/go/internal/metrics"
 )
 
 // Answer is the LLM's validated reply for one ticket. Valid is false when the reply did not
@@ -30,8 +33,42 @@ type Provider interface {
 // Actions are the only actions an answer may carry.
 var Actions = []string{"answer_faq", "ask_details", "handoff_human"}
 
-// ErrNoAPIKey means ANTHROPIC_API_KEY is not set.
-var ErrNoAPIKey = errors.New("ANTHROPIC_API_KEY is not set")
+// ErrNoAPIKey means the environment variable that should hold the provider's API key is
+// not set.
+var ErrNoAPIKey = errors.New("llm api key environment variable is not set")
 
 // ErrNoIntents means the provider was given an empty intent list.
 var ErrNoIntents = errors.New("intent list is empty")
+
+// Provider names accepted in config.
+const (
+	ProviderOpenAICompatible = "openai_compatible"
+	ProviderAnthropic        = "anthropic"
+)
+
+// ErrUnknownProvider means config named a provider this build does not have.
+var ErrUnknownProvider = errors.New("unknown llm provider")
+
+// Config holds the provider's settings, read from config.yaml and policy.yaml by the caller.
+// The API key itself is never in config: APIKeyEnv names the environment variable that
+// holds it.
+type Config struct {
+	Provider      string
+	BaseURL       string
+	APIKeyEnv     string
+	Model         string
+	PromptVersion string
+	Intents       []string
+	Prices        metrics.Prices
+}
+
+// New builds the provider that cfg names.
+func New(cfg Config) (Provider, error) {
+	switch cfg.Provider {
+	case ProviderOpenAICompatible:
+		return NewOpenAI(cfg)
+	case ProviderAnthropic:
+		return NewAnthropic(cfg)
+	}
+	return nil, fmt.Errorf("%q: %w", cfg.Provider, ErrUnknownProvider)
+}

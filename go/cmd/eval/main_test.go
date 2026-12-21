@@ -218,6 +218,34 @@ func TestLargeRunsNeedAnApprovedBudget(t *testing.T) {
 	}
 }
 
+func TestFreeModelNeedsNoApproval(t *testing.T) {
+	e := newEnv(t, 201)
+	free := strings.NewReplacer("4.0", "0", "20.0", "0", "llm:\n", "llm:\n  provider: openai_compatible\n  base_url: http://127.0.0.1:11434/v1\n").Replace(testConfig)
+	if err := os.WriteFile(filepath.Join(e.dir, "config.yaml"), []byte(free), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	var out bytes.Buffer
+	if err := run(t.Context(), e.args(), &out); err != nil {
+		t.Fatalf("free run: %v", err)
+	}
+	if !strings.Contains(out.String(), "$0.00") || e.calls.Load() != 201 {
+		t.Fatalf("output %q after %d calls", out.String(), e.calls.Load())
+	}
+}
+
+func TestBadPricesAreRefused(t *testing.T) {
+	for _, bad := range []string{"-1", ".nan", ".inf", "0"} { // 0 on a non-loopback model
+		e := newEnv(t, 4)
+		cfg := strings.Replace(testConfig, "20.0", bad, 1)
+		if err := os.WriteFile(filepath.Join(e.dir, "config.yaml"), []byte(cfg), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if err := run(t.Context(), e.args(), &bytes.Buffer{}); !errors.Is(err, errBadData) {
+			t.Fatalf("price %s: got %v", bad, err)
+		}
+	}
+}
+
 func TestChangedSplitIsRefused(t *testing.T) {
 	e := newEnv(t, 4)
 	f, err := os.OpenFile(filepath.Join(e.data, "test.jsonl"), os.O_APPEND|os.O_WRONLY, 0)

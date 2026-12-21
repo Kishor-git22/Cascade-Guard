@@ -82,7 +82,7 @@ Modes: `llm_only`, `small_only`, `router`, `random_mix` (cost-matched baseline),
 | Conformal math | Rust, plain `f32` code, `ndarray` if needed | Small and testable |
 | Audit log | Rust `rusqlite` + `sha2` + `serde_json` | Append-only hash chain |
 | Gateway / API | **Go** 1.23+, `net/http` (or `chi`), `grpc-go`, `golang.org/x/time/rate` | Simple, fast network service |
-| LLM client | Go, official `github.com/anthropics/anthropic-sdk-go`, behind an interface so other providers can plug in | Key stays in one place |
+| LLM client | Go, bring your own model: any OpenAI-compatible chat endpoint (Ollama, vLLM, a hosted provider) or Anthropic via `github.com/anthropics/anthropic-sdk-go`, behind one interface | Any organisation uses its own LLM; a local model costs nothing; the key stays in one place |
 | Eval harness | **Go** CLI (`cmd/eval`): calls the gateway end to end, bootstrap CIs, writes Markdown + JSON | Measures the real deployed path |
 | Training (offline only) | Python 3.12 with `uv`, PyTorch, `transformers`, `optimum` for ONNX export; run on Colab/Kaggle GPU | Training stays where the ML ecosystem is |
 | Dashboard | TypeScript, React, Vite, served as static files by the Go gateway | |
@@ -120,7 +120,7 @@ cascadeguard/
 │   ├── cmd/eval/               # eval harness CLI
 │   ├── cmd/replay/             # rebuild a past decision from the audit log
 │   └── internal/
-│       ├── llm/                # Provider interface, Anthropic impl, disk cache, cost
+│       ├── llm/                # Provider interface, OpenAI-compatible and Anthropic impls, disk cache, cost
 │       ├── limits/             # rate limit, daily USD cap
 │       ├── modes/              # llm_only, router, random_mix, shadow, replay
 │       ├── metrics/            # accuracy, F1, critical recall, cost, latency, bootstrap
@@ -235,7 +235,7 @@ message Decision {
 
 **Rust `audit` crate:** row = `{seq, ts, ticket_pseudo_id, redacted_text_sha256, decision_json, prev_hash, hash}` with `hash = sha256(prev_hash || canonical_json(row_without_hash))`. The redacted text is stored only as its SHA-256; SQLite triggers reject `UPDATE` and `DELETE`. `verify_chain()` reports the first broken row (#17). `replay(seq)` re-runs a decision with the stored model and threshold versions and compares; it needs the redacted text kept somewhere, which #33 decides.
 
-**Go `internal/llm`:** `type Provider interface { Classify(ctx, redactedText string) (LlmAnswer, error) }`. Anthropic implementation with the official Go SDK; prompt lists the 77 intents and asks for JSON `{intent, action, reason}`; validate against the fixed list. Disk cache keyed by sha256(model + prompt_version + redacted text) so evals cost money once. Cost = tokens × prices from `config.yaml`.
+**Go `internal/llm`:** `type Provider interface { Classify(ctx, redactedText string) (LlmAnswer, error) }`. Two implementations, picked by `llm.provider`: any OpenAI-compatible chat endpoint (Ollama, vLLM, hosted), and Anthropic with the official Go SDK; prompt lists the 77 intents and asks for JSON `{intent, action, reason}`; validate against the fixed list. Disk cache keyed by sha256(provider, base_url and model + prompt_version + prompt fingerprint + redacted text) so evals cost money once. Cost = tokens × prices from `config.yaml`.
 
 **Go `internal/modes`:** `random_mix` sends a random share p of tickets to the LLM, where p = the router's measured fallback rate; the rest use the small model's top-1. `shadow` runs the router but returns the LLM's answer, logging both.
 
@@ -274,7 +274,7 @@ Metrics per system per test set, with 95% paired bootstrap CIs (1,000 resamples)
 Stop after each phase, show the checks, wait for my review.
 
 **Phase 0 — Scaffold**
-- Rust workspace with the 6 crates (empty but compiling), Go module with `cmd/gateway`, `cmd/eval`, `training/` uv project, `proto/` with `buf` config, Makefile, `config.yaml`, `.env.example` (`ANTHROPIC_API_KEY=`), `.gitignore`.
+- Rust workspace with the 6 crates (empty but compiling), Go module with `cmd/gateway`, `cmd/eval`, `training/` uv project, `proto/` with `buf` config, Makefile, `config.yaml`, `.env.example` (the key variable, if any), `.gitignore`.
 - CI: `cargo fmt --check`, `cargo clippy -D warnings`, `cargo test`, `go vet`, `golangci-lint`, `go test`, `buf lint`, `ruff`, `pytest`, `gitleaks`.
 - Check: `make test` passes locally; CI green.
 
@@ -335,9 +335,11 @@ Stop after each phase, show the checks, wait for my review.
 
 ```yaml
 llm:
-  provider: anthropic
+  provider: openai_compatible    # or anthropic
+  base_url: http://127.0.0.1:11434/v1   # https, or http on loopback only
+  api_key_env: ""                # name of the env var holding the key; empty sends none
   model: "<set me>"              # the big model used as baseline
-  price_per_mtok_in: 0.0         # fill from provider pricing page on the day
+  price_per_mtok_in: 0.0         # 0 for self-hosted; else from the provider pricing page on the day
   price_per_mtok_out: 0.0
   prompt_version: v1
 small_model:
@@ -381,6 +383,8 @@ serving:
 - ONNX Runtime Rust bindings (ort): https://ort.pyke.io/
 - Hugging Face tokenizers (Rust): https://github.com/huggingface/tokenizers
 - Anthropic Go SDK: https://github.com/anthropics/anthropic-sdk-go
+- OpenAI chat completions (structured outputs): https://platform.openai.com/docs/api-reference/chat
+- Ollama OpenAI compatibility: https://docs.ollama.com/api/openai-compatibility
 - Banking77: https://huggingface.co/datasets/PolyAI/banking77
 - MASSIVE: https://huggingface.co/datasets/AmazonScience/massive
 - RBI FREE-AI report: https://rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1306

@@ -2,7 +2,7 @@
 // table with 95% bootstrap confidence intervals to results/.
 //
 // A run of more than 200 tickets refuses to start unless -approve-usd is at least the
-// printed estimate. Use -estimate to see the estimate without calling anything.
+// printed estimate. A model priced at 0 (self-hosted) has a $0 estimate and needs none. Use -estimate to see the estimate without calling anything.
 package main
 
 import (

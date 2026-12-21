@@ -301,3 +301,36 @@ func TestFirstCallerLeavingDoesNotFailOthers(t *testing.T) {
 		t.Fatalf("provider calls %d, want 1", got)
 	}
 }
+
+func TestCacheIdentitySeparatesEndpoints(t *testing.T) {
+	local := CacheIdentity(ProviderOpenAICompatible, "http://127.0.0.1:11434/v1", "llama3")
+	hosted := CacheIdentity(ProviderOpenAICompatible, "https://api.example.com/v1", "llama3")
+	claude := CacheIdentity(ProviderAnthropic, "http://127.0.0.1:11434/v1", "llama3")
+	if local == hosted || local == claude || hosted == claude {
+		t.Fatalf("identities collide: %s %s %s", local, hosted, claude)
+	}
+	if local != CacheIdentity(ProviderOpenAICompatible, "http://127.0.0.1:11434/v1", "llama3") {
+		t.Fatal("identity is not stable")
+	}
+	dir := filepath.Join(t.TempDir(), "llm-cache")
+	inner := &countingProvider{}
+	a, err := NewCache(dir, inner, local, "v1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := a.Classify(context.Background(), "where is my card"); err != nil {
+		t.Fatal(err)
+	}
+	_ = a.Close()
+	b, err := NewCache(dir, inner, hosted, "v1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = b.Close() }()
+	if _, err := b.Classify(context.Background(), "where is my card"); err != nil {
+		t.Fatal(err)
+	}
+	if inner.calls.Load() != 2 {
+		t.Fatalf("another endpoint's answer was reused: %d calls", inner.calls.Load())
+	}
+}
