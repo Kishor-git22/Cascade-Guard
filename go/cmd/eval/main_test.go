@@ -379,3 +379,26 @@ func TestBlankCommitNameFallsBack(t *testing.T) {
 		t.Fatalf("files %v", files)
 	}
 }
+
+func TestUnreachableCoreStillWritesTheReport(t *testing.T) {
+	e := newEnv(t, 3)
+	ln, err := (&net.ListenConfig{}).Listen(t.Context(), "tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	e.core = ln.Addr().String()
+	_ = ln.Close() // nothing listens here now
+	if err := run(t.Context(), e.args(), &bytes.Buffer{}); err == nil {
+		t.Fatal("run passed without an audit check")
+	}
+	r, md := e.readReport(t)
+	if !r.Audit.Unchecked || r.Audit.OK || !r.Partial || r.Tickets != 3 {
+		t.Fatalf("report %+v", r)
+	}
+	if !strings.Contains(md, "not checked (core unreachable)") {
+		t.Fatalf("markdown:\n%s", md)
+	}
+	if files, _ := filepath.Glob(filepath.Join(e.dir, "results", "*_partial.json")); len(files) != 1 {
+		t.Fatalf("not marked partial: %v", files)
+	}
+}

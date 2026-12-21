@@ -120,9 +120,11 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	}
 
 	outcomes, st := score(ctx, o, tickets, pol)
-	audit, err := verifyAudit(ctx, o.core)
-	if err != nil {
-		return err
+	// An unreachable core must not throw away a scored run: record the audit as
+	// unchecked, write the report, then fail.
+	audit, auditErr := verifyAudit(ctx, o.core)
+	if auditErr != nil {
+		audit = auditResult{Unchecked: true}
 	}
 	rep := buildReport(o, cfg, man, sum, outcomes, st, audit, prices)
 	paths, err := writeReport(o.out, rep)
@@ -130,6 +132,9 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 		return err
 	}
 	_, _ = fmt.Fprintf(w, "wrote %s and %s\n", paths[0], paths[1])
+	if auditErr != nil {
+		return auditErr
+	}
 	if !audit.OK {
 		return errAuditBroken
 	}
@@ -271,8 +276,9 @@ func classify(ctx context.Context, c *http.Client, base, text string, retries in
 }
 
 type auditResult struct {
-	OK   bool   `json:"ok"`
-	Rows uint64 `json:"rows"`
+	OK        bool   `json:"ok"`
+	Rows      uint64 `json:"rows"`
+	Unchecked bool   `json:"unchecked"` // the core could not be reached
 }
 
 func verifyAudit(ctx context.Context, addr string) (auditResult, error) {

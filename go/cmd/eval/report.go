@@ -59,7 +59,7 @@ func buildReport(o options, cfg evalConfig, m manifest, sum string, out []metric
 		Model: cfg.LLM.Model, PromptVersion: cfg.LLM.PromptVersion,
 		Dataset: m.Dataset + " test", Revision: m.Revision, SplitSHA256: sum,
 		Tickets: len(out), Errors: st.errors, CacheHits: st.cacheHits, StoppedByCap: st.stoppedByCap,
-		Partial:   st.stoppedByCap || st.interrupted,
+		Partial:   st.stoppedByCap || st.interrupted || audit.Unchecked,
 		Resamples: o.resamples, Seed: o.seed, Metrics: map[string]metrics.Interval{}, Audit: audit,
 	}
 	for i, k := range measures {
@@ -133,7 +133,14 @@ func markdown(r report) string {
 	} else if r.Partial {
 		b.WriteString(", **interrupted: partial run**")
 	}
-	fmt.Fprintf(&b, "\n- Audit chain: %s, %d rows\n\n", map[bool]string{true: "verifies", false: "**broken**"}[r.Audit.OK], r.Audit.Rows)
+	switch {
+	case r.Audit.Unchecked:
+		b.WriteString("\n- Audit chain: **not checked (core unreachable)**\n\n")
+	case r.Audit.OK:
+		fmt.Fprintf(&b, "\n- Audit chain: verifies, %d rows\n\n", r.Audit.Rows)
+	default:
+		fmt.Fprintf(&b, "\n- Audit chain: **broken**, %d rows\n\n", r.Audit.Rows)
+	}
 	fmt.Fprintf(&b, "| Measure | Value | 95%% CI |\n|---|---|---|\n")
 	for _, m := range measures {
 		iv := r.Metrics[m.key]
