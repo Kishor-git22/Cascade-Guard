@@ -106,8 +106,9 @@ train: ## Fine-tune the small model (#22)
 export: ## Export the model to ONNX (#24)
 	@echo "make export: not implemented yet, see issue #24" >&2; exit 1
 
-eval: ## Run the eval harness (#21)
-	@echo "make eval: not implemented yet, see issue #21" >&2; exit 1
+eval: ## Run the eval against the running gateway; flags in EVAL_ARGS (e.g. EVAL_ARGS=-estimate)
+	cd go && go run ./cmd/eval -data ../data/splits -config ../config.yaml -policy ../policy/policy.yaml \
+		-out ../results -commit "$$(git rev-parse --short HEAD)" $(EVAL_ARGS)
 
 serve: ## Run the gateway and core (#20)
 	@echo "make serve: not implemented yet, see issue #20" >&2; exit 1
