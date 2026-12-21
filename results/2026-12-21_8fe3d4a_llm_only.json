@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-21",
+  "commit": "8fe3d4a",
+  "mode": "llm_only",
+  "model": "qwen2.5:3b",
+  "prompt_version": "v1",
+  "dataset": "PolyAI/banking77 test",
+  "revision": "1846984189f2bc0ac51c6fc3a600fa9e1714e0c6",
+  "split_sha256": "1df800d558a3b1b701bf414006c4ebf15ee3f91fb68770d1d0683546012334b7",
+  "tickets": 3080,
+  "errors": 2,
+  "cache_hits": 0,
+  "stopped_by_cap": false,
+  "partial": false,
+  "resamples": 1000,
+  "seed": 42,
+  "metrics": {
+    "accuracy": {
+      "value": 0.462012987012987,
+      "lo": 0.44383116883116885,
+      "hi": 0.4798701298701299,
+      "defined": true
+    },
+    "action_accuracy": {
+      "value": 0.836038961038961,
+      "lo": 0.8220779220779221,
+      "hi": 0.8493506493506493,
+      "defined": true
+    },
+    "cost_per_1k_usd": {
+      "value": 0,
+      "lo": 0,
+      "hi": 0,
+      "defined": true
+    },
+    "critical_recall": {
+      "value": 0.665625,
+      "lo": 0.6123595505617978,
+      "hi": 0.7142857142857143,
+      "defined": true
+    },
+    "latency_p50_ms": {
+      "value": 1910.592,
+      "lo": 1892.589,
+      "hi": 1927.82,
+      "defined": true
+    },
+    "latency_p95_ms": {
+      "value": 2934.877,
+      "lo": 2865.388,
+      "hi": 3005.507,
+      "defined": true
+    },
+    "macro_f1": {
+      "value": 0.44844214735006,
+      "lo": 0.43103594520487315,
+      "hi": 0.4614522282035664,
+      "defined": true
+    }
+  },
+  "audit": {
+    "ok": true,
+    "rows": 3079,
+    "unchecked": false
+  }
+}
