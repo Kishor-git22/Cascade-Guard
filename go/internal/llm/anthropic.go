@@ -20,7 +20,8 @@ import (
 )
 
 const (
-	maxOutputTokens = 1024
+	// MaxOutputTokens caps each reply; the gateway uses it to bound a call's cost.
+	MaxOutputTokens = 1024
 	maxReasonChars  = 300
 	requestTimeout  = 30 * time.Second
 	maxRetries      = 2
@@ -124,7 +125,7 @@ func (a *Anthropic) Classify(ctx context.Context, redactedText string) (Answer, 
 	start := time.Now()
 	msg, err := a.client.Messages.New(ctx, anthropic.MessageNewParams{
 		Model:     a.cfg.Model,
-		MaxTokens: maxOutputTokens,
+		MaxTokens: MaxOutputTokens,
 		System:    []anthropic.TextBlockParam{{Text: a.system}},
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock(redactedText)),

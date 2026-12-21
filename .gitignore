@@ -28,3 +28,6 @@ models/**
 # Coverage reports
 coverage/
 .coverage
+
+# Local gateway build output
+/go/gateway

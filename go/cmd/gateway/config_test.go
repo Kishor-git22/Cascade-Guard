@@ -1,0 +1,90 @@
+package main
+
+import (
+	"errors"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+const goodConfig = `llm:
+  model: claude-opus-5-5
+  price_per_mtok_in: 4.0
+  price_per_mtok_out: 20.0
+  prompt_version: v1
+serving:
+  daily_usd_cap: 1.0
+  per_ip_per_min: 10
+`
+
+const goodPolicy = `intent_actions:
+  "card_arrival": answer_faq
+  "lost_or_stolen_card": handoff_human
+`
+
+func writeFiles(t *testing.T, cfg, pol string) (string, string) {
+	t.Helper()
+	dir := t.TempDir()
+	c, p := filepath.Join(dir, "config.yaml"), filepath.Join(dir, "policy.yaml")
+	if err := os.WriteFile(c, []byte(cfg), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(p, []byte(pol), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	return c, p
+}
+
+func TestLoadConfig(t *testing.T) {
+	c, p := writeFiles(t, goodConfig, goodPolicy)
+	cfg, err := loadConfig(c, p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.Model != "claude-opus-5-5" || cfg.DailyUSDCap != 1.0 || cfg.PerIPPerMin != 10 || cfg.Prices.OutPerMTok != 20 {
+		t.Fatalf("got %+v", cfg)
+	}
+	if strings.Join(cfg.Intents, ",") != "card_arrival,lost_or_stolen_card" {
+		t.Fatalf("intents %v", cfg.Intents)
+	}
+}
+
+func TestRepoConfigLoads(t *testing.T) {
+	cfg, err := loadConfig("../../../config.yaml", "../../../policy/policy.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(cfg.Intents) != 77 {
+		t.Fatalf("policy has %d intents, want 77", len(cfg.Intents))
+	}
+}
+
+func TestBadConfigIsRefused(t *testing.T) {
+	cases := map[string]string{
+		"no model":     strings.Replace(goodConfig, "claude-opus-5-5", `""`, 1),
+		"zero price":   strings.Replace(goodConfig, "price_per_mtok_in: 4.0", "price_per_mtok_in: 0", 1),
+		"negative cap": strings.Replace(goodConfig, "daily_usd_cap: 1.0", "daily_usd_cap: -1", 1),
+		"infinite cap": strings.Replace(goodConfig, "daily_usd_cap: 1.0", "daily_usd_cap: .inf", 1),
+		"zero rate":    strings.Replace(goodConfig, "per_ip_per_min: 10", "per_ip_per_min: 0", 1),
+		"huge rate":    strings.Replace(goodConfig, "per_ip_per_min: 10", "per_ip_per_min: 100000", 1),
+	}
+	for name, cfg := range cases {
+		c, p := writeFiles(t, cfg, goodPolicy)
+		if _, err := loadConfig(c, p); !errors.Is(err, errBadConfig) {
+			t.Errorf("%s: got %v", name, err)
+		}
+	}
+	c, p := writeFiles(t, goodConfig, "intent_actions: {}\n")
+	if _, err := loadConfig(c, p); !errors.Is(err, errBadConfig) {
+		t.Errorf("empty policy: got %v", err)
+	}
+	c, p = writeFiles(t, "llm: [unclosed", goodPolicy)
+	if _, err := loadConfig(c, p); err == nil {
+		t.Error("malformed yaml accepted")
+	}
+	c, p = writeFiles(t, goodConfig+"#"+strings.Repeat("x", maxConfigBytes), goodPolicy)
+	if _, err := loadConfig(c, p); !errors.Is(err, errBadConfig) {
+		t.Errorf("oversized file: got %v", err)
+	}
+}
