@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.6.0](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.5.0...v1.6.0) (2026-12-21)
+
+
+### Features
+
+* add the gateway classify API with a rate limit and daily USD cap ([f8b8a29](https://github.com/Kishor-git22/Cascade-Guard/commit/f8b8a2946928007dddc7058e9798bb15fa78abf3))
+* add the gateway classify API with a rate limit and daily USD cap ([14f0fc1](https://github.com/Kishor-git22/Cascade-Guard/commit/14f0fc16250ef833c10eef3cfa70aa9734b81a53))
+
 ## [1.5.0](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.4.0...v1.5.0) (2026-12-20)
 
 
