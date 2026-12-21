@@ -10,7 +10,13 @@ import (
 	"fmt"
 	"log/slog"
 	"os"
+	"time"
+
+	"golang.org/x/sync/singleflight"
 )
+
+// SharedCallTimeout bounds a provider call made on behalf of every waiting caller.
+const SharedCallTimeout = 60 * time.Second
 
 // ErrCacheDirTooOpen means the cache directory is readable or writable by other users.
 var ErrCacheDirTooOpen = errors.New("llm cache dir must not be accessible to other users")
@@ -26,6 +32,7 @@ type Cache struct {
 	promptVersion string
 	spec          string
 	check         answerChecker
+	calls         singleflight.Group
 }
 
 // answerChecker is implemented by providers whose prompt and allowed answers can change
@@ -86,21 +93,49 @@ func (c *Cache) Classify(ctx context.Context, redactedText string) (Answer, erro
 	if data, err := c.root.ReadFile(name); err == nil {
 		var ans Answer
 		if json.Unmarshal(data, &ans) == nil && c.usable(ans) {
-			ans.Cached = true
-			// This call was free: drop the original call's spend and timing.
-			ans.CostUSD, ans.TokensIn, ans.TokensOut, ans.LatencyMs = 0, 0, 0, 0
-			return ans, nil
+			return c.free(ans), nil
 		}
 	}
-	ans, err := c.inner.Classify(ctx, redactedText)
-	if err != nil {
-		return Answer{}, fmt.Errorf("llm provider: %w", err)
+	// Identical calls in flight share one paid call; the callers that waited paid nothing.
+	// The shared call runs on its own context, so one caller leaving does not fail the
+	// others; each caller still stops waiting when its own context ends. Only the caller
+	// whose function runs sets paid.
+	paid := false
+	ch := c.calls.DoChan(name, func() (any, error) {
+		paid = true
+		sctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), SharedCallTimeout)
+		defer cancel()
+		ans, err := c.inner.Classify(sctx, redactedText)
+		if err != nil {
+			return Answer{}, fmt.Errorf("llm provider: %w", err)
+		}
+		if err := c.store(name, ans); err != nil {
+			// The error names only the hashed file, never the text.
+			slog.WarnContext(ctx, "llm cache write failed", "err", err)
+		}
+		return ans, nil
+	})
+	var res singleflight.Result
+	select {
+	case res = <-ch:
+	case <-ctx.Done():
+		return Answer{}, fmt.Errorf("llm cache wait: %w", ctx.Err())
 	}
-	if err := c.store(name, ans); err != nil {
-		// The error names only the hashed file, never the text.
-		slog.WarnContext(ctx, "llm cache write failed", "err", err)
+	ans, _ := res.Val.(Answer)
+	if res.Err != nil {
+		return Answer{}, fmt.Errorf("llm cache: %w", res.Err)
+	}
+	if !paid {
+		return c.free(ans), nil
 	}
 	return ans, nil
+}
+
+// free marks an answer this caller did not pay for.
+func (c *Cache) free(ans Answer) Answer {
+	ans.Cached = true
+	ans.CostUSD, ans.TokensIn, ans.TokensOut, ans.LatencyMs = 0, 0, 0, 0
+	return ans
 }
 
 // usable reports whether a cached answer may be served: an invalid answer always may; a

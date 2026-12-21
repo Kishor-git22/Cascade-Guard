@@ -4,11 +4,14 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"testing"
+	"time"
 )
 
 // countingProvider is a fake Provider that counts calls and can fail.
@@ -203,5 +206,95 @@ func TestFailedCacheWriteKeepsThePaidAnswer(t *testing.T) {
 	}
 	if entries, _ := os.ReadDir(dir); len(entries) != 0 {
 		t.Fatalf("unexpected files: %v", entries)
+	}
+}
+
+// blockingProvider holds every call until release is closed.
+type blockingProvider struct {
+	countingProvider
+	release chan struct{}
+}
+
+func (b *blockingProvider) Classify(ctx context.Context, text string) (Answer, error) {
+	<-b.release
+	return b.countingProvider.Classify(ctx, text)
+}
+
+func TestConcurrentIdenticalCallsPayOnce(t *testing.T) {
+	inner := &blockingProvider{release: make(chan struct{})}
+	c, _ := newCache(t, inner)
+	const n = 8
+	results := make(chan Answer, n)
+	var started sync.WaitGroup
+	for range n {
+		started.Add(1)
+		go func() {
+			started.Done()
+			ans, err := c.Classify(context.Background(), "same text")
+			if err != nil {
+				t.Error(err)
+			}
+			results <- ans
+		}()
+	}
+	started.Wait()
+	time.Sleep(50 * time.Millisecond) // let the callers join the in-flight call
+	close(inner.release)
+	paid := 0
+	for range n {
+		if ans := <-results; ans.CostUSD > 0 {
+			paid++
+		}
+	}
+	// Callers that arrived after the first finished read the disk cache; either way only
+	// one call is paid.
+	if got := inner.calls.Load(); got != 1 || paid != 1 {
+		t.Fatalf("provider calls %d, paid answers %d, want 1 and 1", got, paid)
+	}
+}
+
+// ctxProvider blocks until release, then fails if its own context has ended.
+type ctxProvider struct {
+	countingProvider
+	release chan struct{}
+}
+
+func (p *ctxProvider) Classify(ctx context.Context, text string) (Answer, error) {
+	<-p.release
+	if err := ctx.Err(); err != nil {
+		return Answer{}, fmt.Errorf("provider: %w", err)
+	}
+	return p.countingProvider.Classify(ctx, text)
+}
+
+func TestFirstCallerLeavingDoesNotFailOthers(t *testing.T) {
+	inner := &ctxProvider{release: make(chan struct{})}
+	c, _ := newCache(t, inner)
+	firstCtx, cancelFirst := context.WithCancel(context.Background())
+	firstErr := make(chan error, 1)
+	go func() {
+		_, err := c.Classify(firstCtx, "same")
+		firstErr <- err
+	}()
+	time.Sleep(20 * time.Millisecond) // the first caller starts the shared call
+	second := make(chan error, 1)
+	go func() {
+		ans, err := c.Classify(context.Background(), "same")
+		if err == nil && !ans.Valid {
+			err = errors.New("invalid answer")
+		}
+		second <- err
+	}()
+	time.Sleep(20 * time.Millisecond)
+	cancelFirst()
+	if err := <-firstErr; !errors.Is(err, context.Canceled) {
+		t.Fatalf("first caller: %v, want canceled", err)
+	}
+	close(inner.release)
+	if err := <-second; err != nil {
+		t.Fatalf("second caller failed after the first left: %v", err)
+	}
+	if got := inner.calls.Load(); got != 1 {
+		t.Fatalf("provider calls %d, want 1", got)
 	}
 }
