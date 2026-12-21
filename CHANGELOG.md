@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.7.0](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.6.0...v1.7.0) (2026-12-21)
+
+
+### Features
+
+* add the eval CLI with bootstrap metrics and a cost guard ([0fb09f6](https://github.com/Kishor-git22/Cascade-Guard/commit/0fb09f68a6962d90c0d2349f72f2a6252ae42b4e))
+* add the eval CLI with bootstrap metrics and a cost guard ([260241d](https://github.com/Kishor-git22/Cascade-Guard/commit/260241deab6b711d113d9fbe9766e47d53826c3f))
+
+
+### Bug Fixes
+
+* write the eval report even when the audit check cannot reach the core ([64dfd9f](https://github.com/Kishor-git22/Cascade-Guard/commit/64dfd9f65ec05054eafcbee75b9482f476222df8))
+
 ## [1.6.0](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.5.0...v1.6.0) (2026-12-21)
 
 
