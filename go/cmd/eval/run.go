@@ -158,6 +158,7 @@ type decision struct {
 	CostUSD   float64 `json:"cost_usd"`
 	TokensIn  int     `json:"tokens_in"`
 	TokensOut int     `json:"tokens_out"`
+	Cached    bool    `json:"cached"`
 }
 
 var errCap = errors.New("daily cap reached")
@@ -194,7 +195,7 @@ func score(ctx context.Context, o options, tickets []ticket, pol policy) ([]metr
 					out.Pred, out.PredAction, out.OK = d.Intent, d.Action, true
 					out.LatencyMs = float64(took.Microseconds()) / 1000
 					out.TokensIn, out.TokensOut = d.TokensIn, d.TokensOut
-					if d.CostUSD == 0 && d.TokensIn > 0 {
+					if d.Cached {
 						st.cacheHits++
 					}
 				}

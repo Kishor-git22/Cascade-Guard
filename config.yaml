@@ -6,7 +6,7 @@ llm:
   provider: openai_compatible    # or: anthropic (key from ANTHROPIC_API_KEY unless api_key_env is set)
   base_url: http://127.0.0.1:11434/v1   # https, or http on loopback only
   api_key_env: ""                # empty: no key is sent (local Ollama needs none)
-  model: qwen2.5:7b              # override with CG_LLM_MODEL
+  model: qwen2.5:3b              # override with CG_LLM_MODEL (gateway only)
   # USD per million tokens. 0 for a self-hosted model. For a paid provider, copy the
   # prices from its pricing page on the day, so the daily cap and eval guard work.
   price_per_mtok_in: 0

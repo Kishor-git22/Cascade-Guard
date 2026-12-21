@@ -83,6 +83,7 @@ type decisionBody struct {
 	CostUSD          float64  `json:"cost_usd"`
 	TokensIn         int32    `json:"tokens_in"`
 	TokensOut        int32    `json:"tokens_out"`
+	Cached           bool     `json:"cached"` // the LLM answer came from the cache
 }
 
 func writeJSON(w http.ResponseWriter, status int, body any) {
@@ -124,11 +125,13 @@ func (s *server) classify(w http.ResponseWriter, r *http.Request) {
 		s.fail(w, &s.stats.badRequest, http.StatusBadRequest, "invalid_request")
 		return
 	}
-	dec, status, code := s.decide(r.Context(), text)
+	out, status, code := s.decide(r.Context(), text)
 	switch status {
 	case http.StatusOK:
 		s.stats.ok.Add(1)
-		writeJSON(w, http.StatusOK, toBody(dec))
+		body := toBody(out.dec)
+		body.Cached = out.cached
+		writeJSON(w, http.StatusOK, body)
 	case http.StatusServiceUnavailable:
 		s.fail(w, &s.stats.capReached, status, code)
 	default:
@@ -161,23 +164,29 @@ func readText(w http.ResponseWriter, r *http.Request) (string, bool) {
 
 func newTicketID() string { return "t-" + rand.Text() }
 
+// outcome is a decision and whether its LLM answer came from the cache.
+type outcome struct {
+	dec    *pb.Decision
+	cached bool
+}
+
 // decide runs Classify, the LLM call under the daily cap, and Finalize. Errors are logged
 // without the text and answered with a generic code.
-func (s *server) decide(ctx context.Context, text string) (*pb.Decision, int, string) {
+func (s *server) decide(ctx context.Context, text string) (outcome, int, string) {
 	cctx, cancel := context.WithTimeout(ctx, coreTimeout)
 	resp, err := s.core.Classify(cctx, &pb.ClassifyRequest{TicketId: newTicketID(), Text: text, Mode: pb.Mode_MODE_LLM_ONLY})
 	cancel()
 	if err != nil {
 		s.log.ErrorContext(ctx, "core classify failed", "err", err)
-		return nil, http.StatusBadGateway, "core_unavailable"
+		return outcome{}, http.StatusBadGateway, "core_unavailable"
 	}
 	if d := resp.GetDecision(); d != nil {
-		return d, http.StatusOK, ""
+		return outcome{dec: d}, http.StatusOK, ""
 	}
 	need := resp.GetNeedsLlm()
 	if need == nil {
 		s.log.ErrorContext(ctx, "core classify returned no result")
-		return nil, http.StatusBadGateway, "core_unavailable"
+		return outcome{}, http.StatusBadGateway, "core_unavailable"
 	}
 	hold, err := s.budget.Reserve(s.worstCaseUSD(len(need.GetRedactedText())))
 	if err != nil {
@@ -185,7 +194,7 @@ func (s *server) decide(ctx context.Context, text string) (*pb.Decision, int, st
 		if _, ferr := s.finalize(ctx, need.GetTicketId(), llm.Answer{}); ferr != nil {
 			s.log.ErrorContext(ctx, "core finalize after cap failed", "err", ferr)
 		}
-		return nil, http.StatusServiceUnavailable, "daily_cap_reached"
+		return outcome{}, http.StatusServiceUnavailable, "daily_cap_reached"
 	}
 	settled := false
 	defer func() {
@@ -218,9 +227,9 @@ func (s *server) decide(ctx context.Context, text string) (*pb.Decision, int, st
 	dec, err := s.finalize(ctx, need.GetTicketId(), ans)
 	if err != nil {
 		s.log.ErrorContext(ctx, "core finalize failed", "err", err)
-		return nil, http.StatusBadGateway, "core_unavailable"
+		return outcome{}, http.StatusBadGateway, "core_unavailable"
 	}
-	return dec, http.StatusOK, ""
+	return outcome{dec: dec, cached: ans.Cached}, http.StatusOK, ""
 }
 
 // finalize sends the answer to the core. It ignores the client going away, so a paid

@@ -163,7 +163,7 @@ func TestClassifyReturnsTheDecision(t *testing.T) {
 	if err := json.Unmarshal(rec.Body.Bytes(), &d); err != nil {
 		t.Fatal(err)
 	}
-	if d.Intent != "card_arrival" || d.Action != "answer_faq" || d.Route != "llm" || d.CostUSD != 0.001 || !strings.HasPrefix(d.TicketID, "t-") {
+	if d.Intent != "card_arrival" || d.Action != "answer_faq" || d.Route != "llm" || d.CostUSD != 0.001 || d.Cached || !strings.HasPrefix(d.TicketID, "t-") {
 		t.Fatalf("decision %+v", d)
 	}
 	if h.core.gotText != secretText || h.core.gotMode != pb.Mode_MODE_LLM_ONLY {
@@ -280,7 +280,11 @@ func TestClientDisconnectStillFinalizes(t *testing.T) {
 func TestCachedAnswersDoNotSpend(t *testing.T) {
 	h := newHarness(t, 1.0, 100)
 	h.llm.cached, h.llm.cost = true, 0
-	h.post(t, "?mode=llm_only", body("hi"), "7.7.7.7")
+	rec := h.post(t, "?mode=llm_only", body("hi"), "7.7.7.7")
+	var d decisionBody
+	if err := json.Unmarshal(rec.Body.Bytes(), &d); err != nil || !d.Cached {
+		t.Fatalf("response does not say cached: %s, %v", rec.Body, err)
+	}
 	if spent, _ := h.s.budget.Spent(); spent != 0 {
 		t.Fatalf("cache hit spent %v", spent)
 	}
