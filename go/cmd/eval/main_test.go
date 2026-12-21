@@ -41,6 +41,8 @@ type env struct {
 	calls     atomic.Int32
 	status    func(n int32) (int, string) // the gateway's answer to the n-th call
 	auditOK   bool
+	cost      float64 // cost_usd the fake gateway reports
+	cached    bool    // whether it says the answer came from the cache
 	gateway   string
 	core      string
 }
@@ -49,7 +51,7 @@ type env struct {
 // starts a fake gateway and core.
 func newEnv(t *testing.T, n int) *env {
 	t.Helper()
-	e := &env{dir: t.TempDir(), auditOK: true}
+	e := &env{dir: t.TempDir(), auditOK: true, cost: 0.006}
 	e.data = filepath.Join(e.dir, "splits")
 	if err := os.MkdirAll(e.data, 0o750); err != nil {
 		t.Fatal(err)
@@ -86,7 +88,8 @@ func newEnv(t *testing.T, n int) *env {
 		if req.Text == "secret ticket 1" {
 			intent, action = "lost_or_stolen_card", "handoff_human"
 		}
-		_, _ = fmt.Fprintf(w, `{"intent":%q,"action":%q,"cost_usd":0.006,"tokens_in":1000,"tokens_out":100}`, intent, action)
+		_, _ = fmt.Fprintf(w, `{"intent":%q,"action":%q,"cost_usd":%v,"tokens_in":1000,"tokens_out":100,"cached":%t}`,
+			intent, action, e.cost, e.cached)
 	}))
 	t.Cleanup(gw.Close)
 	e.gateway = gw.URL
@@ -230,6 +233,25 @@ func TestFreeModelNeedsNoApproval(t *testing.T) {
 	}
 	if !strings.Contains(out.String(), "$0.00") || e.calls.Load() != 201 {
 		t.Fatalf("output %q after %d calls", out.String(), e.calls.Load())
+	}
+}
+
+func TestCacheHitsComeFromTheGateway(t *testing.T) {
+	e := newEnv(t, 8)
+	e.cost = 0 // a free model: fresh answers cost $0 too, and are not cache hits
+	if err := run(t.Context(), e.args(), &bytes.Buffer{}); err != nil {
+		t.Fatal(err)
+	}
+	if rep, _ := e.readReport(t); rep.CacheHits != 0 {
+		t.Fatalf("fresh $0 answers counted as %d cache hits", rep.CacheHits)
+	}
+	e2 := newEnv(t, 8)
+	e2.cached = true
+	if err := run(t.Context(), e2.args(), &bytes.Buffer{}); err != nil {
+		t.Fatal(err)
+	}
+	if rep, _ := e2.readReport(t); rep.CacheHits != 8 {
+		t.Fatalf("cache hits %d, want 8", rep.CacheHits)
 	}
 }
 

@@ -34,6 +34,9 @@ type fakeCore struct {
 	pb.UnimplementedCoreServiceServer
 	mu          sync.Mutex
 	classifyErr error
+	direct      *pb.Decision // the core decides without the LLM
+	empty       bool         // the core returns no result
+	finalizeErr error
 	ready       bool
 	gotText     string
 	gotMode     pb.Mode
@@ -46,6 +49,12 @@ func (f *fakeCore) Classify(_ context.Context, r *pb.ClassifyRequest) (*pb.Class
 	if f.classifyErr != nil {
 		return nil, f.classifyErr
 	}
+	if f.direct != nil {
+		return &pb.ClassifyResponse{Result: &pb.ClassifyResponse_Decision{Decision: f.direct}}, nil
+	}
+	if f.empty {
+		return &pb.ClassifyResponse{}, nil
+	}
 	f.gotText, f.gotMode = r.GetText(), r.GetMode()
 	return &pb.ClassifyResponse{Result: &pb.ClassifyResponse_NeedsLlm{NeedsLlm: &pb.NeedsLlm{
 		TicketId: r.GetTicketId(), RedactedText: "my card <CARD> never came",
@@ -56,6 +65,9 @@ func (f *fakeCore) Finalize(_ context.Context, r *pb.FinalizeRequest) (*pb.Final
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	f.gotFinalize = r
+	if f.finalizeErr != nil {
+		return nil, f.finalizeErr
+	}
 	return &pb.FinalizeResponse{Decision: &pb.Decision{
 		TicketId: r.GetTicketId(), Intent: r.GetIntent(), Action: r.GetAction(), Route: pb.Route_ROUTE_LLM,
 		Reason: "llm_answer", CostUsd: r.GetCostUsd(), TokensIn: r.GetTokensIn(), TokensOut: r.GetTokensOut(),
@@ -163,7 +175,7 @@ func TestClassifyReturnsTheDecision(t *testing.T) {
 	if err := json.Unmarshal(rec.Body.Bytes(), &d); err != nil {
 		t.Fatal(err)
 	}
-	if d.Intent != "card_arrival" || d.Action != "answer_faq" || d.Route != "llm" || d.CostUSD != 0.001 || !strings.HasPrefix(d.TicketID, "t-") {
+	if d.Intent != "card_arrival" || d.Action != "answer_faq" || d.Route != "llm" || d.CostUSD != 0.001 || d.Cached || !strings.HasPrefix(d.TicketID, "t-") {
 		t.Fatalf("decision %+v", d)
 	}
 	if h.core.gotText != secretText || h.core.gotMode != pb.Mode_MODE_LLM_ONLY {
@@ -280,7 +292,11 @@ func TestClientDisconnectStillFinalizes(t *testing.T) {
 func TestCachedAnswersDoNotSpend(t *testing.T) {
 	h := newHarness(t, 1.0, 100)
 	h.llm.cached, h.llm.cost = true, 0
-	h.post(t, "?mode=llm_only", body("hi"), "7.7.7.7")
+	rec := h.post(t, "?mode=llm_only", body("hi"), "7.7.7.7")
+	var d decisionBody
+	if err := json.Unmarshal(rec.Body.Bytes(), &d); err != nil || !d.Cached {
+		t.Fatalf("response does not say cached: %s, %v", rec.Body, err)
+	}
 	if spent, _ := h.s.budget.Spent(); spent != 0 {
 		t.Fatalf("cache hit spent %v", spent)
 	}
@@ -309,6 +325,30 @@ func TestCoreErrorIs502AndLLMErrorIsAHandoff(t *testing.T) {
 	// The failed call may have been billed, so the full worst case is charged.
 	if spent, _ := h.s.budget.Spent(); spent != h.s.worstCaseUSD(len("my card <CARD> never came")) {
 		t.Fatalf("failed call charged %v", spent)
+	}
+	if strings.Contains(h.logs.String(), "4111") {
+		t.Fatal("logs hold the text")
+	}
+}
+
+func TestCoreOutcomesWithoutAnLLMAnswer(t *testing.T) {
+	h := newHarness(t, 1.0, 100)
+	h.core.direct = &pb.Decision{TicketId: "t-direct", Intent: "lost_or_stolen_card",
+		Action: pb.Action_ACTION_HANDOFF_HUMAN, Route: pb.Route_ROUTE_RULE}
+	rec := h.post(t, "?mode=llm_only", body(secretText), "9.9.9.9")
+	var d decisionBody
+	if err := json.Unmarshal(rec.Body.Bytes(), &d); err != nil || rec.Code != http.StatusOK || d.Cached ||
+		d.Intent != "lost_or_stolen_card" || h.llm.calls.Load() != 0 {
+		t.Fatalf("direct decision: %d %s, %d llm calls", rec.Code, rec.Body, h.llm.calls.Load())
+	}
+	h.core.direct, h.core.empty = nil, true
+	if rec = h.post(t, "?mode=llm_only", body(secretText), "9.9.9.9"); rec.Code != http.StatusBadGateway || errCode(t, rec) != "core_unavailable" {
+		t.Fatalf("empty core reply: %d %s", rec.Code, rec.Body)
+	}
+	h.core.empty, h.core.finalizeErr = false, status.Error(codes.Unavailable, "finalize detail")
+	if rec = h.post(t, "?mode=llm_only", body(secretText), "9.9.9.9"); rec.Code != http.StatusBadGateway ||
+		errCode(t, rec) != "core_unavailable" || strings.Contains(rec.Body.String(), "detail") {
+		t.Fatalf("finalize error: %d %s", rec.Code, rec.Body)
 	}
 	if strings.Contains(h.logs.String(), "4111") {
 		t.Fatal("logs hold the text")
