@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.4.0...v1.5.0) (2026-12-20)
+
+
+### Features
+
+* add the Go LLM client with a disk cache and cost ([82db048](https://github.com/Kishor-git22/Cascade-Guard/commit/82db0489e1b8c3a94bd8261acdbbf5896510ce52))
+
 ## [1.4.0](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.3.0...v1.4.0) (2026-12-20)
 
 
