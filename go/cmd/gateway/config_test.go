@@ -9,6 +9,7 @@ import (
 )
 
 const goodConfig = `llm:
+  provider: anthropic
   model: claude-opus-5-5
   price_per_mtok_in: 4.0
   price_per_mtok_out: 20.0
@@ -62,13 +63,18 @@ func TestRepoConfigLoads(t *testing.T) {
 
 func TestBadConfigIsRefused(t *testing.T) {
 	cases := map[string]string{
-		"no model":     strings.Replace(goodConfig, "claude-opus-5-5", `""`, 1),
-		"zero price":   strings.Replace(goodConfig, "price_per_mtok_in: 4.0", "price_per_mtok_in: 0", 1),
-		"negative cap": strings.Replace(goodConfig, "daily_usd_cap: 1.0", "daily_usd_cap: -1", 1),
-		"infinite cap": strings.Replace(goodConfig, "daily_usd_cap: 1.0", "daily_usd_cap: .inf", 1),
-		"cap too high": strings.Replace(goodConfig, "daily_usd_cap: 1.0", "daily_usd_cap: 500", 1),
-		"zero rate":    strings.Replace(goodConfig, "per_ip_per_min: 10", "per_ip_per_min: 0", 1),
-		"huge rate":    strings.Replace(goodConfig, "per_ip_per_min: 10", "per_ip_per_min: 100000", 1),
+		"no model":       strings.Replace(goodConfig, "claude-opus-5-5", `""`, 1),
+		"negative price": strings.Replace(goodConfig, "price_per_mtok_in: 4.0", "price_per_mtok_in: -1", 1),
+		"no provider":    strings.Replace(goodConfig, "provider: anthropic", "", 1),
+		"bad provider":   strings.Replace(goodConfig, "provider: anthropic", "provider: magic", 1),
+		"free anthropic": strings.Replace(goodConfig, "price_per_mtok_in: 4.0", "price_per_mtok_in: 0", 1),
+		"NaN price":      strings.Replace(goodConfig, "price_per_mtok_out: 20.0", "price_per_mtok_out: .nan", 1),
+		"infinite price": strings.Replace(goodConfig, "price_per_mtok_out: 20.0", "price_per_mtok_out: .inf", 1),
+		"negative cap":   strings.Replace(goodConfig, "daily_usd_cap: 1.0", "daily_usd_cap: -1", 1),
+		"infinite cap":   strings.Replace(goodConfig, "daily_usd_cap: 1.0", "daily_usd_cap: .inf", 1),
+		"cap too high":   strings.Replace(goodConfig, "daily_usd_cap: 1.0", "daily_usd_cap: 500", 1),
+		"zero rate":      strings.Replace(goodConfig, "per_ip_per_min: 10", "per_ip_per_min: 0", 1),
+		"huge rate":      strings.Replace(goodConfig, "per_ip_per_min: 10", "per_ip_per_min: 100000", 1),
 	}
 	for name, cfg := range cases {
 		c, p := writeFiles(t, cfg, goodPolicy)
@@ -87,6 +93,39 @@ func TestBadConfigIsRefused(t *testing.T) {
 	c, p = writeFiles(t, goodConfig+"#"+strings.Repeat("x", maxConfigBytes), goodPolicy)
 	if _, err := loadConfig(c, p); !errors.Is(err, errBadConfig) {
 		t.Errorf("oversized file: got %v", err)
+	}
+}
+
+func TestSelfHostedProviderLoads(t *testing.T) {
+	self := `llm:
+  provider: openai_compatible
+  base_url: http://127.0.0.1:11434/v1
+  api_key_env: ORG_LLM_KEY
+  model: qwen2.5:7b
+  price_per_mtok_in: 0
+  price_per_mtok_out: 0
+  prompt_version: v1
+serving:
+  daily_usd_cap: 1.0
+  per_ip_per_min: 10
+`
+	c, p := writeFiles(t, self, goodPolicy)
+	cfg, err := loadConfig(c, p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.Provider != "openai_compatible" || cfg.BaseURL != "http://127.0.0.1:11434/v1" || cfg.APIKeyEnv != "ORG_LLM_KEY" ||
+		cfg.Prices.InPerMTok != 0 || cfg.Prices.OutPerMTok != 0 {
+		t.Fatalf("got %+v", cfg)
+	}
+	remote := strings.Replace(self, "http://127.0.0.1:11434/v1", "https://api.example.com/v1", 1)
+	c2, p2 := writeFiles(t, remote, goodPolicy)
+	if _, err := loadConfig(c2, p2); !errors.Is(err, errBadConfig) {
+		t.Fatalf("free remote endpoint: got %v", err)
+	}
+	t.Setenv("CG_LLM_MODEL", "llama3.2:3b")
+	if cfg, err = loadConfig(c, p); err != nil || cfg.Model != "llama3.2:3b" {
+		t.Fatalf("model override: %+v, %v", cfg, err)
 	}
 }
 

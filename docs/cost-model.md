@@ -13,9 +13,9 @@ The formulas are implemented and tested in [`go/internal/metrics/cost.go`](../go
 
 | Input | Symbol | Source | Value |
 |---|---|---|---|
-| Baseline LLM | | `config.yaml` → `llm.model` | `claude-opus-5-5` |
-| LLM input price | `P_in` | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing), as of 2026-12-19 | $4.00 per million tokens |
-| LLM output price | `P_out` | same | $20.00 per million tokens |
+| Baseline LLM (Anthropic reference case) | | `config.yaml` → `llm.model` when `provider: anthropic`; the repo default is a self-hosted model at $0 (BYOK) | `claude-opus-5-5` |
+| LLM input price (reference case) | `P_in` | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing), as of 2026-12-19 | $4.00 per million tokens |
+| LLM output price (reference case) | `P_out` | same | $20.00 per million tokens |
 | Input tokens per ticket (prompt + redacted ticket) | `T_in` | measured on 200 Banking77 tickets (#21) | pending |
 | Output tokens per ticket (JSON `{intent, action, reason}`) | `T_out` | same run | pending |
 | Small-model server cost per 1,000 tickets | `C_small` | instance price per hour ÷ tickets per hour at measured throughput (Phase 3) | pending |

@@ -42,11 +42,11 @@ The full design is in `docs/design.md` and the engineering rules are in `CONTRIB
 
 ## Project rules (from the spec)
 - Never put a number in the README or docs that did not come from a run in `results/`.
-- Never commit secrets, `.env`, `data/raw` or model weights. The LLM API key is read from the environment, and only in the Go gateway.
+- Never commit secrets, `.env`, `data/raw` or model weights. The LLM API key (if the configured provider needs one) is read from the environment variable named in `llm.api_key_env`, and only in the Go gateway. The project must cost nothing to run: default to a local or free model (BYOK).
 - Raw (unredacted) customer text never leaves the Rust core and is never logged or stored.
 - Critical intents are routed by a fixed rule, never by a confidence score.
 - Cache every LLM call. Print the estimated cost and wait for approval before any run with more than 200 LLM calls.
-- Verify `ort`, `tokenizers`, `tonic`, `anthropic-sdk-go` and the mmBERT ONNX export from current docs (Context7) before writing code against them; pin versions.
+- Verify `ort`, `tokenizers`, `tonic`, `anthropic-sdk-go`, the OpenAI-compatible chat API and the mmBERT ONNX export from current docs (Context7) before writing code against them; pin versions.
 - Rust: no `unwrap()`/`expect()` in server code paths; clippy clean. Go: wrap errors with context; golangci-lint clean.
 - Rust and Python must agree on shared test vectors (model outputs, conformal sets).
 - Never train or calibrate on the frozen test split.

@@ -115,7 +115,7 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	if err := pol.covers(tickets); err != nil {
 		return err
 	}
-	if len(tickets) > approvalFreeCalls && (o.approveUSD <= 0 || o.approveUSD < est) {
+	if len(tickets) > approvalFreeCalls && est > 0 && o.approveUSD < est {
 		return fmt.Errorf("%d tickets, estimate $%.2f, approved $%.2f: %w", len(tickets), est, o.approveUSD, errNeedApproval)
 	}
 

@@ -1,12 +1,16 @@
 # CascadeGuard runtime config, read by the Go gateway and the Rust core.
-# No secrets here: the LLM API key comes only from the ANTHROPIC_API_KEY environment variable.
+# No secrets here. Bring your own model: any OpenAI-compatible endpoint (Ollama, vLLM,
+# llama.cpp, LM Studio, a hosted provider) or Anthropic. A key, if the endpoint needs one,
+# is read from the environment variable named in api_key_env, and only by the Go gateway.
 llm:
-  provider: anthropic
-  model: claude-opus-5-5         # the big model used as baseline (see docs/cost-model.md)
-  # USD per million tokens, standard tier, from platform.claude.com/docs/en/about-claude/pricing
-  # as of 2026-12-19. Sensitivity case in the cost model: claude-haiku-5-5 at 0.10 / 0.50.
-  price_per_mtok_in: 4.00
-  price_per_mtok_out: 20.00
+  provider: openai_compatible    # or: anthropic (key from ANTHROPIC_API_KEY unless api_key_env is set)
+  base_url: http://127.0.0.1:11434/v1   # https, or http on loopback only
+  api_key_env: ""                # empty: no key is sent (local Ollama needs none)
+  model: qwen2.5:7b              # override with CG_LLM_MODEL
+  # USD per million tokens. 0 for a self-hosted model. For a paid provider, copy the
+  # prices from its pricing page on the day, so the daily cap and eval guard work.
+  price_per_mtok_in: 0
+  price_per_mtok_out: 0
   prompt_version: v1
 small_model:
   name: jhu-clsp/mmBERT-small

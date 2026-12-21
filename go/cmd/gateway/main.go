@@ -7,7 +7,9 @@
 //   - CG_CORE_ADDR: the Rust core, default 127.0.0.1:50051 (plain gRPC on loopback).
 //   - CG_CONFIG and CG_POLICY_PATH: default config.yaml and policy/policy.yaml.
 //   - CG_LLM_CACHE: the LLM answer cache, default data/llm-cache.
-//   - ANTHROPIC_API_KEY: read only by the LLM client.
+//   - CG_LLM_MODEL: overrides llm.model from config.yaml (the eval CLI does not read it).
+//   - The LLM key, if the provider needs one: read only by the LLM client, from the
+//     variable llm.api_key_env names (ANTHROPIC_API_KEY by default for provider anthropic).
 package main
 
 import (
@@ -56,11 +58,15 @@ func run(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	provider, err := llm.NewAnthropic(llm.Config{Model: cfg.Model, PromptVersion: cfg.PromptVersion, Intents: cfg.Intents, Prices: cfg.Prices})
+	provider, err := llm.New(llm.Config{
+		Provider: cfg.Provider, BaseURL: cfg.BaseURL, APIKeyEnv: cfg.APIKeyEnv,
+		Model: cfg.Model, PromptVersion: cfg.PromptVersion, Intents: cfg.Intents, Prices: cfg.Prices,
+	})
 	if err != nil {
 		return fmt.Errorf("llm client: %w", err)
 	}
-	cache, err := llm.NewCache(setting("CG_LLM_CACHE", "data/llm-cache"), provider, cfg.Model, cfg.PromptVersion)
+	cache, err := llm.NewCache(setting("CG_LLM_CACHE", "data/llm-cache"), provider,
+		llm.CacheIdentity(cfg.Provider, cfg.BaseURL, cfg.Model), cfg.PromptVersion)
 	if err != nil {
 		return fmt.Errorf("llm cache: %w", err)
 	}
