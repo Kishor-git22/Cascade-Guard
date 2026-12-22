@@ -206,12 +206,45 @@ def test_download_rejects_tampered_file_and_writes_nothing(
     assert not (tmp_path / "raw" / "train.parquet").exists()
 
 
+def row(i: int, text: str) -> Row:
+    return Row(id=f"r-{i}", text=text, label="a", label_id=0)
+
+
+def test_drop_test_duplicates_folds_case_and_space() -> None:
+    train = [row(0, "Where is my CARD?"), row(1, "card  arrival   please"), row(2, "keep me")]
+    test = [row(9, "where is my card?"), row(8, "Card arrival please")]
+    kept, dropped = pd.drop_test_duplicates(train, test)
+    assert [r.id for r in kept] == ["r-2"]
+    assert dropped == 2
+
+
+def test_drop_test_duplicates_keeps_everything_without_overlap() -> None:
+    train = [row(0, "one"), row(1, "two")]
+    kept, dropped = pd.drop_test_duplicates(train, [row(9, "three")])
+    assert kept == train
+    assert dropped == 0
+
+
+@pytest.mark.parametrize("where", ["train", "calib"])
+def test_check_no_leakage_rejects_a_shared_text(where: str) -> None:
+    test = [row(9, "Lost my card")]
+    leaked = [row(0, "lost  my CARD")]
+    clean = [row(1, "other")]
+    train, calib = (leaked, clean) if where == "train" else (clean, leaked)
+    with pytest.raises(pd.LeakageError, match=where):
+        pd.check_no_leakage(train, calib, test)
+    pd.check_no_leakage(clean, clean, test)
+
+
 def test_main_writes_splits_and_manifest(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     names = ["a", "b"]
     raw = {}
     for split, n in (("train", 40), ("test", 6)):
         path = tmp_path / f"{split}.parquet"
-        write_parquet(path, [f"{split} {i}" for i in range(n)], [i % 2 for i in range(n)], names)
+        texts = [f"{split} {i}" for i in range(n)]
+        if split == "train":
+            texts[0] = "TEST  0"  # the same text as test row 0, folded: must be dropped
+        write_parquet(path, texts, [i % 2 for i in range(n)], names)
         raw[split] = path
     monkeypatch.setattr(pd, "download", lambda split: raw[split])
     monkeypatch.setattr(pd, "SPLITS_DIR", tmp_path / "splits")
@@ -224,10 +257,40 @@ def test_main_writes_splits_and_manifest(monkeypatch: pytest.MonkeyPatch, tmp_pa
         "calib": 4,
         "labels": 2,
         "test": 6,
-        "train": 36,
+        "train": 35,
     }
+    assert manifest["dropped_test_duplicates"] == 1
+    test_rows = pd.read_jsonl(out / "test.jsonl")
+    assert len(test_rows) == 6
+    pd.check_no_leakage(
+        pd.read_jsonl(out / "train.jsonl"), pd.read_jsonl(out / "calib.jsonl"), test_rows
+    )
     for entry in manifest["files"].values():
         assert pd.sha256_file(out / entry["path"]) == entry["sha256"]
+    kept_ids = {r.id for r in pd.read_jsonl(out / "train.jsonl")}
+    kept_ids |= {r.id for r in pd.read_jsonl(out / "calib.jsonl")}
+    assert "train-00000" not in kept_ids  # the duplicate of a test text
+
+
+def test_main_writes_nothing_when_a_test_text_leaks(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    names = ["a", "b"]
+    raw = {}
+    for split, n in (("train", 40), ("test", 6)):
+        path = tmp_path / f"{split}.parquet"
+        texts = [f"{split} {i}" for i in range(n)]
+        if split == "train":
+            texts[0] = "test 0"
+        write_parquet(path, texts, [i % 2 for i in range(n)], names)
+        raw[split] = path
+    monkeypatch.setattr(pd, "download", lambda split: raw[split])
+    monkeypatch.setattr(pd, "SPLITS_DIR", tmp_path / "splits")
+    monkeypatch.setattr(pd, "drop_test_duplicates", lambda rows, _test: (list(rows), 0))
+
+    with pytest.raises(pd.LeakageError, match="test texts"):
+        pd.main()
+    assert not (tmp_path / "splits").exists()
 
 
 def test_main_rejects_mismatched_label_names(

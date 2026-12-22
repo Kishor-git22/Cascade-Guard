@@ -4,6 +4,7 @@
   "license": "CC-BY-4.0",
   "seed": 42,
   "calib_fraction": 0.1,
+  "dropped_test_duplicates": 7,
   "raw_sha256": {
     "train": "8dc89b87a188509c42cce5a086e8f7c1ff4a225bdd9ae3f23e6cdfa5806e363a",
     "test": "1f40f777c33f0edfa6c530ff84fe2878db6490838c12d22d036f626948905341"
@@ -11,8 +12,8 @@
   "files": {
     "calib": {
       "path": "calib.jsonl",
-      "rows": 1003,
-      "sha256": "77d8bf9751033f604c1830344d6e0466f10c82bc45340a9f001549dfb3dbf647"
+      "rows": 1001,
+      "sha256": "b023c59570939398a896e6bcdadbc84742a62be57efa07721dd8ffd498d7fbfd"
     },
     "labels": {
       "path": "labels.json",
@@ -26,8 +27,8 @@
     },
     "train": {
       "path": "train.jsonl",
-      "rows": 9000,
-      "sha256": "378dad1011355b597b2abe884bebef66581dc49514ad048ddb52290477735355"
+      "rows": 8995,
+      "sha256": "0c72770e7192e4bb327b6a9961e235decfa960e119696200bd755b897311bfbe"
     }
   }
 }

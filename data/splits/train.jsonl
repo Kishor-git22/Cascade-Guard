@@ -276,7 +276,6 @@
 {"id": "train-00304", "text": "Do you have the best exchange rate?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00305", "text": "Where can I find your exchange rates?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00306", "text": "Your exchange rates come from where?", "label": "exchange_rate", "label_id": 32}
-{"id": "train-00307", "text": "I need to know what your exchange rates are.", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00308", "text": "What's the process for exchanges?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00309", "text": "What do you think of the exchange rate?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00310", "text": "How are exchange rates calculated at this bank?", "label": "exchange_rate", "label_id": 32}
@@ -297,7 +296,6 @@
 {"id": "train-00326", "text": "What method do you use for the exchange rate?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00327", "text": "What are Interbanks current exchange rates?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00328", "text": "from where are coming your exchange rates?", "label": "exchange_rate", "label_id": 32}
-{"id": "train-00329", "text": "How do you calculate exchange rates?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00330", "text": "Why is your exchange rate different on different days?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00331", "text": "Where can I find the exchange rate for my transfer?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00333", "text": "How do you find the exchange rate?", "label": "exchange_rate", "label_id": 32}
@@ -307,25 +305,24 @@
 {"id": "train-00337", "text": "What are your exchange rates calculated from?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00338", "text": "What is an exchange rate?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00339", "text": "What is your opinion on the exchange rate?", "label": "exchange_rate", "label_id": 32}
-{"id": "train-00340", "text": "What are the exchange rates you assign?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00341", "text": "How do you determine exchange rates?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00342", "text": "How are your exchange rates calculated?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00343", "text": "How is an exchange rate calculated?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00344", "text": "When exchanging, how much are the rates?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00345", "text": "What is the exchange rate for EUR?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00346", "text": "How can I find your exchange rates?", "label": "exchange_rate", "label_id": 32}
-{"id": "train-00348", "text": "Is there an exchange rate?", "label": "exchange_rate", "label_id": 32}
-{"id": "train-00349", "text": "How does the exchange rate work?", "label": "exchange_rate", "label_id": 32}
-{"id": "train-00350", "text": "What is the present state of the exchange rate?", "label": "exchange_rate", "label_id": 32}
+{"id": "train-00347", "text": "Could you please tell me your exchange rates?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00351", "text": "How are foreign exchange rates determined?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00352", "text": "How's the exchange rate looking right now?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00353", "text": "Please explain the exchange rates.", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00354", "text": "What is the foreign exchange rate you will apply?", "label": "exchange_rate", "label_id": 32}
+{"id": "train-00355", "text": "explain the interbank exchange rate", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00356", "text": "What will my exchange rate be?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00357", "text": "how do you get exchange rates", "label": "exchange_rate", "label_id": 32}
+{"id": "train-00358", "text": "What exchange rates do you use?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00359", "text": "How will I know what the exchange rate is?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00360", "text": "What factors effect the exchange rate?", "label": "exchange_rate", "label_id": 32}
-{"id": "train-00361", "text": "Where does the exchange rate stand right now?", "label": "exchange_rate", "label_id": 32}
+{"id": "train-00362", "text": "I'd like to know what the foreign exchange rate will be.", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00363", "text": "Does the exchange rate change?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00364", "text": "How do your exchange rates factor in?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00365", "text": "Will I know which exchange rate I will get?", "label": "exchange_rate", "label_id": 32}
@@ -339,12 +336,14 @@
 {"id": "train-00373", "text": "I would like to know what your exchange rates are.", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00374", "text": "Is the exchange rate current?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00375", "text": "What are the exchange rates?", "label": "exchange_rate", "label_id": 32}
+{"id": "train-00376", "text": "How much are the rates of exchange?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00377", "text": "How do you decide what your exchange rates are?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00378", "text": "Your exchange rates are coming from where?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00379", "text": "Is there a specific source that the exchange rate for the transfer I'm planning on making is pulled from?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00380", "text": "How are the exchange rates for transfers calculated?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00381", "text": "How do I know how much money I will have when I travel abroad?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00382", "text": "How do you do currency exchanges?", "label": "exchange_rate", "label_id": 32}
+{"id": "train-00383", "text": "Can you explain your exchange rates basis?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00384", "text": "How did you guys get your exchange rate?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00385", "text": "Can you tell me your exchange rates?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00386", "text": "Could you tell me what your exchange rates are?", "label": "exchange_rate", "label_id": 32}
@@ -354,10 +353,11 @@
 {"id": "train-00390", "text": "What is the system for determining the exchange rate?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00391", "text": "I am travelling and I was wondering what your exchange rates are", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00392", "text": "How can I tell what foreign exchange rate I will get?", "label": "exchange_rate", "label_id": 32}
+{"id": "train-00393", "text": "Tell me your opinion on the exchange rate.", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00394", "text": "I'd like to know what you guys look at to decide an exchange rate", "label": "exchange_rate", "label_id": 32}
-{"id": "train-00395", "text": "How does the exchange rate work on this app?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00396", "text": "where do you find your exchange rates?", "label": "exchange_rate", "label_id": 32}
-{"id": "train-00398", "text": "What exchange rate is it?", "label": "exchange_rate", "label_id": 32}
+{"id": "train-00397", "text": "I want to know your exchange rates.", "label": "exchange_rate", "label_id": 32}
+{"id": "train-00399", "text": "What is the source of your exchange rates?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00400", "text": "i need to know about exchange rates", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00401", "text": "Where do you get those exchange rates?", "label": "exchange_rate", "label_id": 32}
 {"id": "train-00402", "text": "How do you determine the exchange rate?", "label": "exchange_rate", "label_id": 32}
@@ -1297,24 +1297,24 @@
 {"id": "train-01438", "text": "How do I switch to a different currency?", "label": "exchange_via_app", "label_id": 33}
 {"id": "train-01439", "text": "What's the procedure with currency exchange?", "label": "exchange_via_app", "label_id": 33}
 {"id": "train-01440", "text": "How to I switch my money for the money used in another country?", "label": "exchange_via_app", "label_id": 33}
+{"id": "train-01441", "text": "Will it be possible to change from USD to GBP with this App?", "label": "exchange_via_app", "label_id": 33}
 {"id": "train-01442", "text": "I would like to change currency", "label": "exchange_via_app", "label_id": 33}
 {"id": "train-01443", "text": "How do I make a currency exchange?", "label": "exchange_via_app", "label_id": 33}
 {"id": "train-01444", "text": "I can't figure out how to change GBP to AUD, what do I do?", "label": "exchange_via_app", "label_id": 33}
 {"id": "train-01445", "text": "I accidentally chose to exchange GBP, but I need to pick AUD. How can I change it?", "label": "exchange_via_app", "label_id": 33}
-{"id": "train-01446", "text": "How can I exchange USD and GBP in the app?", "label": "exchange_via_app", "label_id": 33}
+{"id": "train-01447", "text": "How can I exchange currencies in the app?", "label": "exchange_via_app", "label_id": 33}
 {"id": "train-01448", "text": "I need to exchange a currency - can I do that here?", "label": "exchange_via_app", "label_id": 33}
 {"id": "train-01449", "text": "How can I change the currency I'm exchanging from AUD to GBP?", "label": "exchange_via_app", "label_id": 33}
 {"id": "train-01450", "text": "What do I need to do to exchange my money?", "label": "exchange_via_app", "label_id": 33}
 {"id": "train-01451", "text": "I would like to exchange currencies, how do I go upon it?", "label": "exchange_via_app", "label_id": 33}
-{"id": "train-01452", "text": "What different currencies can I get?", "label": "exchange_via_app", "label_id": 33}
+{"id": "train-01453", "text": "I would like to exchange currency  What types are there?", "label": "exchange_via_app", "label_id": 33}
 {"id": "train-01454", "text": "how to exchange currencies", "label": "exchange_via_app", "label_id": 33}
 {"id": "train-01455", "text": "Can I use your app to exchange USD for GBP?", "label": "exchange_via_app", "label_id": 33}
 {"id": "train-01456", "text": "Can this convert money?", "label": "exchange_via_app", "label_id": 33}
+{"id": "train-01457", "text": "Can you  tell me how to get AUD not GBP?", "label": "exchange_via_app", "label_id": 33}
 {"id": "train-01458", "text": "How can I trade currencies with this app?", "label": "exchange_via_app", "label_id": 33}
 {"id": "train-01459", "text": "Can I exchange currencies usign this app?", "label": "exchange_via_app", "label_id": 33}
-{"id": "train-01460", "text": "Can this app be used to exchange currencies?", "label": "exchange_via_app", "label_id": 33}
-{"id": "train-01461", "text": "need to exchange currencies", "label": "exchange_via_app", "label_id": 33}
-{"id": "train-01463", "text": "How do I start an exchange between GBP and AUD?", "label": "exchange_via_app", "label_id": 33}
+{"id": "train-01462", "text": "How do I change to AUD from GBP?", "label": "exchange_via_app", "label_id": 33}
 {"id": "train-01464", "text": "Whats types of currency can I exchange?", "label": "exchange_via_app", "label_id": 33}
 {"id": "train-01465", "text": "how can i exchange currencies", "label": "exchange_via_app", "label_id": 33}
 {"id": "train-01466", "text": "Can I exchange USD and GBP from the app?", "label": "exchange_via_app", "label_id": 33}
@@ -1324,7 +1324,7 @@
 {"id": "train-01470", "text": "Can this app exchange American and English currency?", "label": "exchange_via_app", "label_id": 33}
 {"id": "train-01471", "text": "My plans may change so I may need to change from GBP to AUD.", "label": "exchange_via_app", "label_id": 33}
 {"id": "train-01472", "text": "Does the app allow for exchanges between currencies?", "label": "exchange_via_app", "label_id": 33}
-{"id": "train-01473", "text": "I may no longer need GBP, but instead I will need AUD, how can I go about making this change?", "label": "exchange_via_app", "label_id": 33}
+{"id": "train-01474", "text": "Can I use this app to change money?", "label": "exchange_via_app", "label_id": 33}
 {"id": "train-01475", "text": "Has there been any activity on my card today?", "label": "lost_or_stolen_card", "label_id": 41}
 {"id": "train-01476", "text": "I lost my wallet and all my cards were in it.", "label": "lost_or_stolen_card", "label_id": 41}
 {"id": "train-01479", "text": "How do I replace a stolen card?", "label": "lost_or_stolen_card", "label_id": 41}
@@ -1550,15 +1550,15 @@
 {"id": "train-01717", "text": "How can I reset my darned PIN number?", "label": "pin_blocked", "label_id": 49}
 {"id": "train-01718", "text": "My PIN is unlocked, what do I do?", "label": "pin_blocked", "label_id": 49}
 {"id": "train-01719", "text": "My account is locked because I used the wrong pin too many times.  Please help.p", "label": "pin_blocked", "label_id": 49}
-{"id": "train-01722", "text": "\nHow do I unblock my PIN?", "label": "pin_blocked", "label_id": 49}
 {"id": "train-01723", "text": "What happens if I forget my PIN?", "label": "pin_blocked", "label_id": 49}
 {"id": "train-01724", "text": "I put the wrong pin too many times and now it is blocked. Can you help me unblock it?", "label": "pin_blocked", "label_id": 49}
-{"id": "train-01726", "text": "Why is my PIN blocked?", "label": "pin_blocked", "label_id": 49}
+{"id": "train-01725", "text": "I managed to drunken block my card :(( Help!", "label": "pin_blocked", "label_id": 49}
 {"id": "train-01727", "text": "I used my pin too many times.", "label": "pin_blocked", "label_id": 49}
 {"id": "train-01728", "text": "My PIN has been blocked.", "label": "pin_blocked", "label_id": 49}
 {"id": "train-01729", "text": "My card got blocked, how do I reset?", "label": "pin_blocked", "label_id": 49}
+{"id": "train-01730", "text": "My PIN number was incorrect, and I can't access it.", "label": "pin_blocked", "label_id": 49}
 {"id": "train-01731", "text": "Is there a way to reset my PIN?", "label": "pin_blocked", "label_id": 49}
-{"id": "train-01733", "text": "How do I get unblocked?", "label": "pin_blocked", "label_id": 49}
+{"id": "train-01732", "text": "What do I do if I have exceeded all my PIN tries?", "label": "pin_blocked", "label_id": 49}
 {"id": "train-01734", "text": "I blocked my card by mistake, how do I unblock it?", "label": "pin_blocked", "label_id": 49}
 {"id": "train-01735", "text": "What should I do if I exceed my PIN tries?", "label": "pin_blocked", "label_id": 49}
 {"id": "train-01736", "text": "How come I got blocked for entering wrong pins?", "label": "pin_blocked", "label_id": 49}
@@ -1574,11 +1574,11 @@
 {"id": "train-01746", "text": "I have used all my PIN tries, what now?", "label": "pin_blocked", "label_id": 49}
 {"id": "train-01747", "text": "Where do I go to unblock my PIN?", "label": "pin_blocked", "label_id": 49}
 {"id": "train-01748", "text": "What if I type in the wrong PIN too many times?", "label": "pin_blocked", "label_id": 49}
-{"id": "train-01750", "text": "Can I unblock my pin using the app?", "label": "pin_blocked", "label_id": 49}
+{"id": "train-01749", "text": "What do I do if my PIN was blocked?", "label": "pin_blocked", "label_id": 49}
 {"id": "train-01751", "text": "How many times can I enter a wrong PIN before it is blocked?", "label": "pin_blocked", "label_id": 49}
 {"id": "train-01752", "text": "My PIN was blocked.", "label": "pin_blocked", "label_id": 49}
 {"id": "train-01753", "text": "I accidentally put in the wrong pin too many times and now I need to unblock it. Can you assist with this?", "label": "pin_blocked", "label_id": 49}
-{"id": "train-01755", "text": "How to unblock my PIN?", "label": "pin_blocked", "label_id": 49}
+{"id": "train-01754", "text": "I have exceeded all my PIN tries", "label": "pin_blocked", "label_id": 49}
 {"id": "train-01756", "text": "How many incorrect attempts cause card to be blocked?", "label": "pin_blocked", "label_id": 49}
 {"id": "train-01757", "text": "Guide me on how to unblock my PIN", "label": "pin_blocked", "label_id": 49}
 {"id": "train-01758", "text": "Would you please unblock my pin? I don't know why, but it's blocked.", "label": "pin_blocked", "label_id": 49}
@@ -2787,11 +2787,11 @@
 {"id": "train-03099", "text": "Can I tell what business will take this card?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03100", "text": "Are there businesses that don't accept this card?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03102", "text": "Do you have a list of businesses that accept this card?", "label": "card_acceptance", "label_id": 10}
-{"id": "train-03103", "text": "What businesses accept this card?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03104", "text": "What retailers accept my card?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03105", "text": "This card is accepted by what businesses?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03106", "text": "Will this card work all over the world?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03107", "text": "WHAT IS THE ATMOSPHERE OF IT", "label": "card_acceptance", "label_id": 10}
+{"id": "train-03108", "text": "What kind of businesses will take my card?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03109", "text": "Where do I pay with my debit or credit card?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03110", "text": "Can I pay online with my card?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03111", "text": "Do you know which businesses will accept my card?", "label": "card_acceptance", "label_id": 10}
@@ -2799,27 +2799,25 @@
 {"id": "train-03113", "text": "You accepts my card?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03114", "text": "Is my card accepted anywhere?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03115", "text": "Is my card denied anywhere?", "label": "card_acceptance", "label_id": 10}
-{"id": "train-03116", "text": "\nWhere can I use my card?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03117", "text": "Where can I use my Mastercard?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03118", "text": "where is card accepted", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03119", "text": "Where can I pay with my card?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03120", "text": "Where can my card be used?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03121", "text": "Is my card valid everywhere?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03122", "text": "Which establishments will accept my card?", "label": "card_acceptance", "label_id": 10}
-{"id": "train-03123", "text": "Are there limits to businesses that will accept this card?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03124", "text": "Any place that takes Mastercard would be fine.", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03125", "text": "Is there a list of where I can use my card?", "label": "card_acceptance", "label_id": 10}
-{"id": "train-03126", "text": "What are the limits to where my card will be accepted?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03127", "text": "Can I use my card wherever I want?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03128", "text": "Where can I use my card to pay?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03129", "text": "Are there any limits to were my card is accepted?", "label": "card_acceptance", "label_id": 10}
-{"id": "train-03130", "text": "Can I use my card while on vacation overseas?", "label": "card_acceptance", "label_id": 10}
-{"id": "train-03133", "text": "You can use it anywhere that accepts Mastercard.", "label": "card_acceptance", "label_id": 10}
+{"id": "train-03131", "text": "Are there any places that won't take my card?", "label": "card_acceptance", "label_id": 10}
+{"id": "train-03132", "text": "Which merchants accept my card?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03134", "text": "Is there restrictions on where I can use my card?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03135", "text": "Can I use my card for online payments?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03136", "text": "Are there limits as to where my card will be accepted?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03137", "text": "Where do I pay with my card?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03138", "text": "Which merchants accept this card?", "label": "card_acceptance", "label_id": 10}
+{"id": "train-03139", "text": "Are there any restrictions to where I can use my card?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03140", "text": "At what places accept my card?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03141", "text": "In what places can I use my card?", "label": "card_acceptance", "label_id": 10}
 {"id": "train-03142", "text": "What places accept my card?", "label": "card_acceptance", "label_id": 10}
@@ -3298,7 +3296,6 @@
 {"id": "train-03666", "text": "How can I change my name because I just got married?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03667", "text": "Where can I find how to change my name?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03668", "text": "I just moved. How do I give you my new address?", "label": "edit_personal_details", "label_id": 30}
-{"id": "train-03669", "text": "I need to change my address in the personal details.", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03670", "text": "Why can't I edit my personal details?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03671", "text": "I need to change details about my personal account.", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03672", "text": "I need to change my phone number.", "label": "edit_personal_details", "label_id": 30}
@@ -3306,10 +3303,10 @@
 {"id": "train-03674", "text": "I have a new phone number and need to edit my contact information.", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03675", "text": "How do I go about changing my address?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03676", "text": "I need to change my personal details in my account.", "label": "edit_personal_details", "label_id": 30}
+{"id": "train-03677", "text": "My billing address changed and I need to update my information.", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03678", "text": "Tell me how to change my details.", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03680", "text": "How do I change the details in my account?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03681", "text": "I would like to change my address.", "label": "edit_personal_details", "label_id": 30}
-{"id": "train-03682", "text": "I just had a wedding and I want to take my spouses name.", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03683", "text": "I got married and need to change my name.", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03684", "text": "need my details changed", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03686", "text": "How do I edit my details?", "label": "edit_personal_details", "label_id": 30}
@@ -3325,6 +3322,7 @@
 {"id": "train-03696", "text": "How would I change my details?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03697", "text": "How can I change my information?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03698", "text": "I need to add my new address now that I've moved.", "label": "edit_personal_details", "label_id": 30}
+{"id": "train-03699", "text": "I moved, can I edit my personal details?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03700", "text": "How do I change my details?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03701", "text": "my identity hasn't been verified and i can't edit my details, what's next", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03702", "text": "I need to change my home address.", "label": "edit_personal_details", "label_id": 30}
@@ -3335,12 +3333,12 @@
 {"id": "train-03707", "text": "how to change name on account", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03708", "text": "I need to update my demographics.", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03709", "text": "Change of location, need to change details", "label": "edit_personal_details", "label_id": 30}
+{"id": "train-03710", "text": "How can I edit my personal details in the app?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03711", "text": "I would like to change my personal details.", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03712", "text": "Can you walk me through how I can edit some of my personal information?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03713", "text": "How do I change my address ?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03714", "text": "Can I change my name?  I am not married.", "label": "edit_personal_details", "label_id": 30}
-{"id": "train-03717", "text": "I need to modify my details.", "label": "edit_personal_details", "label_id": 30}
-{"id": "train-03718", "text": "Is there a way to modify my details?", "label": "edit_personal_details", "label_id": 30}
+{"id": "train-03719", "text": "Where can I modify my details?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03720", "text": "I got a new address and need to change my old one.", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03721", "text": "How to modify my details.", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03722", "text": "My marital status has change, I got to correct my name to reflect that.", "label": "edit_personal_details", "label_id": 30}
@@ -3357,20 +3355,21 @@
 {"id": "train-03733", "text": "Can I update my details?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03734", "text": "I need to update my address.", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03735", "text": "is there a way to change name?", "label": "edit_personal_details", "label_id": 30}
+{"id": "train-03736", "text": "I must change my address.", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03737", "text": "How do I modify my details?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03738", "text": "My address needs to be changed.", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03739", "text": "How do I input a new address?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03740", "text": "Can someone assist me with updating my account details with changing my last name?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03741", "text": "How would I be able to make changes to my personal details?", "label": "edit_personal_details", "label_id": 30}
+{"id": "train-03742", "text": "How do I edit my personal details?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03743", "text": "Not living in same place, need to change details", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03744", "text": "How can I update my personal information after moving?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03745", "text": "I moved and need to change my address.", "label": "edit_personal_details", "label_id": 30}
+{"id": "train-03746", "text": "I moved and need to change my personal information.", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03747", "text": "Where do I go to change my account details?", "label": "edit_personal_details", "label_id": 30}
-{"id": "train-03748", "text": "went somewhere else, need to change details", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03749", "text": "My details need to be changed, how can I do so?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03750", "text": "How can I change to my married name?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03751", "text": "how do i get into my account and edit my details", "label": "edit_personal_details", "label_id": 30}
-{"id": "train-03752", "text": "I would like to edit my personal information .", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03753", "text": "How do I modify my account details?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03754", "text": "How do I change my name?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03755", "text": "Can I edit my personal details?", "label": "edit_personal_details", "label_id": 30}
@@ -3381,7 +3380,6 @@
 {"id": "train-03760", "text": "I need to change my data.", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03761", "text": "What should I do after I've moved and need to update my personal details?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03762", "text": "Editing my personal details", "label": "edit_personal_details", "label_id": 30}
-{"id": "train-03763", "text": "Where can I edit personal details?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03764", "text": "How can I change my account details?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03765", "text": "Where do I go to update details?", "label": "edit_personal_details", "label_id": 30}
 {"id": "train-03766", "text": "I need to change my address", "label": "edit_personal_details", "label_id": 30}
@@ -3913,15 +3911,15 @@
 {"id": "train-04350", "text": "Can I get a disposable card?  How many can I have?  How often can I use them?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04352", "text": "Whats the maximum disposable virtual cards?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04353", "text": "How limited is a virtual card?", "label": "disposable_card_limits", "label_id": 29}
+{"id": "train-04354", "text": "What are the disposable cards restrictions?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04355", "text": "I need multiple cards per day, and they all have to be disposable.", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04356", "text": "Is there a limit to the number of disposable cards I can have?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04357", "text": "Can I have more than 2 disposable cards?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04358", "text": "What sort of restrictions are there for the disposable cards?", "label": "disposable_card_limits", "label_id": 29}
-{"id": "train-04359", "text": "What is the limit on disposable cards?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04360", "text": "Help me create several temp cards every day.", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04361", "text": "Are there any limits to using disposable virtual cards?", "label": "disposable_card_limits", "label_id": 29}
+{"id": "train-04362", "text": "Are there a certain amount of transactions i can do with one disposable card?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04363", "text": "What are the limitations on the disposable cards?", "label": "disposable_card_limits", "label_id": 29}
-{"id": "train-04364", "text": "I have a disposable card, how many transactions can I make?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04365", "text": "What are the policies of disposable cards?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04366", "text": "Is there a limit on how many times I can use a disposable card?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04367", "text": "I need to make several disposable cards per day.", "label": "disposable_card_limits", "label_id": 29}
@@ -3933,7 +3931,6 @@
 {"id": "train-04373", "text": "Do the disposable cards have any restrictions?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04374", "text": "I need several cards per day. And I need to be able to throw away all of the cards I make.", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04375", "text": "How many times can I use my disposable card?", "label": "disposable_card_limits", "label_id": 29}
-{"id": "train-04376", "text": "With one disposable card how many transactions can i do?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04377", "text": "Is there any limits I should know about if I'm going to use a disposable virtual card?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04378", "text": "I need a number of disposable cards everyday.", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04379", "text": "Are there restrictions on disposable virtual cards?", "label": "disposable_card_limits", "label_id": 29}
@@ -3968,14 +3965,14 @@
 {"id": "train-04410", "text": "how many transactions can go on a disposable card?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04411", "text": "Is there a transaction limit for a disposable card?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04412", "text": "I need more than one disposable card", "label": "disposable_card_limits", "label_id": 29}
-{"id": "train-04413", "text": "What is the maximum number of transactions that I can put on a disposable card?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04414", "text": "I am required to make several disposable cards every day.", "label": "disposable_card_limits", "label_id": 29}
-{"id": "train-04415", "text": "I must make several disposable cards every day.", "label": "disposable_card_limits", "label_id": 29}
+{"id": "train-04416", "text": "Where can I use a disposable card?", "label": "disposable_card_limits", "label_id": 29}
+{"id": "train-04417", "text": "Are there limits on the virtual cards?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04418", "text": "How many disposable cards can you own?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04419", "text": "Can you tell me more about limits to disposable virtual cards?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04420", "text": "How many transactions can I do with a disposable card?", "label": "disposable_card_limits", "label_id": 29}
-{"id": "train-04421", "text": "How many payments can I make using a virtual card?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04422", "text": "What is the maximum number of transactions I can do with a disposable card?", "label": "disposable_card_limits", "label_id": 29}
+{"id": "train-04423", "text": "Can you tell me if there are limits to disposable virtual cards?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04424", "text": "What are the rules for using disposable virtual cards?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04425", "text": "What are the disposable virtual card limits?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04426", "text": "How many disposable cards can I have at one time?", "label": "disposable_card_limits", "label_id": 29}
@@ -3985,11 +3982,12 @@
 {"id": "train-04430", "text": "What is the maximum transactions for one disposable card?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04431", "text": "For the disposable cards, what are the restrictions?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04432", "text": "Are there any restrictions for the disposable cards?", "label": "disposable_card_limits", "label_id": 29}
+{"id": "train-04433", "text": "Is there a limit on making disposable cards?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04434", "text": "Do the disposable cards have restrictions?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04435", "text": "Can I do more than 10 transactions with a disposable card?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04436", "text": "What are the disposable card limits?", "label": "disposable_card_limits", "label_id": 29}
+{"id": "train-04437", "text": "Is there a limit to using a disposable virtual card?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04438", "text": "I have a disposable virtual card. Is there a limit to how many times I can use it?", "label": "disposable_card_limits", "label_id": 29}
-{"id": "train-04439", "text": "Are there any places that I can't use the disposable cards at?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04440", "text": "Is there a limit to the number of disposable cards per day?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04441", "text": "How many disposable cards can I make in a day?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04442", "text": "let me know how many disposable cards I can have?", "label": "disposable_card_limits", "label_id": 29}
@@ -3997,6 +3995,7 @@
 {"id": "train-04444", "text": "Can you please inform me of the restrictions for the disposable cards.", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04445", "text": "Is there a limit on disposable cards?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04446", "text": "I have to make more then a few disposable cards per day.", "label": "disposable_card_limits", "label_id": 29}
+{"id": "train-04447", "text": "Are there any restrictions on the disposable cards?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04448", "text": "What are my limits on disposable cards?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04449", "text": "I would like to know what the restrictions are for the disposable cards.", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04450", "text": "What is the limits on the number of disposable cards I can have?", "label": "disposable_card_limits", "label_id": 29}
@@ -4005,7 +4004,6 @@
 {"id": "train-04453", "text": "Who can request disposable cards?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04454", "text": "How much transactions do I get with a disposable card?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04455", "text": "What can I and can't do with the disposable cards?", "label": "disposable_card_limits", "label_id": 29}
-{"id": "train-04456", "text": "Is there a transaction limit on a disposable card?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04457", "text": "How many disposable  cards are available per account?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04458", "text": "What is the number of transactions for one disposable card?", "label": "disposable_card_limits", "label_id": 29}
 {"id": "train-04459", "text": "I think someone is using my card without my permission!", "label": "compromised_card", "label_id": 22}
@@ -4025,17 +4023,16 @@
 {"id": "train-04473", "text": "I suspect someone used my card.", "label": "compromised_card", "label_id": 22}
 {"id": "train-04474", "text": "Please tell me how you can stop unauthorized payments from being made on my card since on this bill I see that this has happened. There are transactions that I never made from a place I've never been to.", "label": "compromised_card", "label_id": 22}
 {"id": "train-04475", "text": "I think that somebody is utilizing my card without my authorization!", "label": "compromised_card", "label_id": 22}
-{"id": "train-04476", "text": "There are a few transaction that I don't recognize, I think someone managed to get my card details and use it.\n", "label": "compromised_card", "label_id": 22}
 {"id": "train-04477", "text": "Someone has been using my card. There are unfamiliar transactions on there. Can you freeze the card to keep this from happening?", "label": "compromised_card", "label_id": 22}
 {"id": "train-04478", "text": "What can I do if my card details where stolen from my car? I think they used my card to buy gas.", "label": "compromised_card", "label_id": 22}
 {"id": "train-04479", "text": "I want to cancel my card. I think someone else is using it.", "label": "compromised_card", "label_id": 22}
-{"id": "train-04481", "text": "What should I do if I think someone is using my card without my permission?", "label": "compromised_card", "label_id": 22}
+{"id": "train-04480", "text": "I can't be sure, but I think that someone may be using my card.", "label": "compromised_card", "label_id": 22}
 {"id": "train-04482", "text": "I believe that someone is using my card without my knowledge!", "label": "compromised_card", "label_id": 22}
 {"id": "train-04483", "text": "There is unusual activity on my account and I believe someone took my card.", "label": "compromised_card", "label_id": 22}
 {"id": "train-04484", "text": "Someone must have found my card details as I don't recognize these transactions.", "label": "compromised_card", "label_id": 22}
 {"id": "train-04485", "text": "Should I order a new card before I freeze my original one?", "label": "compromised_card", "label_id": 22}
 {"id": "train-04486", "text": "I think that someone may be using my card, but I'm not sure,.", "label": "compromised_card", "label_id": 22}
-{"id": "train-04488", "text": "My card has been compromised. I see a bunch of online shopping charges that I didn't make. I need to freeze it immediately.", "label": "compromised_card", "label_id": 22}
+{"id": "train-04487", "text": "I think someone has hacked my card!", "label": "compromised_card", "label_id": 22}
 {"id": "train-04489", "text": "I think my card has been used by somebody else since I was never in the little town where some transactions on this bill have come from. Please stop this right away.", "label": "compromised_card", "label_id": 22}
 {"id": "train-04490", "text": "am suspicious of my card's security", "label": "compromised_card", "label_id": 22}
 {"id": "train-04491", "text": "Someone is making transactions on my account, I think they took my card information.", "label": "compromised_card", "label_id": 22}
@@ -4051,7 +4048,7 @@
 {"id": "train-04501", "text": "What should I do if I think someone stole my details and used my information to make some transactions?", "label": "compromised_card", "label_id": 22}
 {"id": "train-04502", "text": "I am not sure but someone else might be using my card", "label": "compromised_card", "label_id": 22}
 {"id": "train-04503", "text": "What to do if my card has been used without my permission?", "label": "compromised_card", "label_id": 22}
-{"id": "train-04505", "text": "think someone is using my card with permission", "label": "compromised_card", "label_id": 22}
+{"id": "train-04504", "text": "Someone used my card without my permission.", "label": "compromised_card", "label_id": 22}
 {"id": "train-04506", "text": "I see some transactions that I don't recognize.  I think someone stole my details.", "label": "compromised_card", "label_id": 22}
 {"id": "train-04507", "text": "How can I tell if someone else is using my card?", "label": "compromised_card", "label_id": 22}
 {"id": "train-04508", "text": "What do I do if I believe to be a victim of credit card fraud?", "label": "compromised_card", "label_id": 22}
@@ -4064,21 +4061,22 @@
 {"id": "train-04515", "text": "Can you check about unauthorized use of my card, I think someone is using mine without my knowledge?", "label": "compromised_card", "label_id": 22}
 {"id": "train-04516", "text": "I noticed my card was used in a small town that I have never been to. Can you stop the card from being used more?", "label": "compromised_card", "label_id": 22}
 {"id": "train-04517", "text": "I froze my account, but how do I order a replacement card?", "label": "compromised_card", "label_id": 22}
-{"id": "train-04519", "text": "My card was stolen and used to make several purchases. Please freeze my card so no one can use it.", "label": "compromised_card", "label_id": 22}
-{"id": "train-04521", "text": "My card information seems to have been stolen! I don't know where these transactions came from and I've never even been to the city where they were made. I need my card blocked ASAP so this person can't keep using my card.", "label": "compromised_card", "label_id": 22}
+{"id": "train-04518", "text": "What do I do if I think someone has used my card?", "label": "compromised_card", "label_id": 22}
+{"id": "train-04520", "text": "There are transactions that I don't remember making, i think someone might have gotten my card details and is now using it.", "label": "compromised_card", "label_id": 22}
 {"id": "train-04522", "text": "My card was used without my permission, what do I do?", "label": "compromised_card", "label_id": 22}
 {"id": "train-04523", "text": "What do I do if I think someone has used my card without permission? I can see a few transactions I don't recognize.", "label": "compromised_card", "label_id": 22}
 {"id": "train-04524", "text": "Questionable transactions on my account.", "label": "compromised_card", "label_id": 22}
+{"id": "train-04525", "text": "I have some transactions on my account I did not make. Can you cancel my card and prevent further use.", "label": "compromised_card", "label_id": 22}
 {"id": "train-04526", "text": "Someone besides me might be using my card.", "label": "compromised_card", "label_id": 22}
-{"id": "train-04528", "text": "How do I report fraud on my card?", "label": "compromised_card", "label_id": 22}
-{"id": "train-04530", "text": "Someone else might be using my card without my permission.", "label": "compromised_card", "label_id": 22}
+{"id": "train-04527", "text": "Someone hacked into my cards account.", "label": "compromised_card", "label_id": 22}
+{"id": "train-04529", "text": "How do I report possible fraudulent activity on my account?", "label": "compromised_card", "label_id": 22}
 {"id": "train-04531", "text": "My card must have used my card as there are some transactions that I haven't done myself..", "label": "compromised_card", "label_id": 22}
 {"id": "train-04532", "text": "How do I order a replacement for stolen card?", "label": "compromised_card", "label_id": 22}
 {"id": "train-04533", "text": "i dont recognise some of these transactions, i think someone has my card details", "label": "compromised_card", "label_id": 22}
 {"id": "train-04534", "text": "Somebody used my card without my knowledge!", "label": "compromised_card", "label_id": 22}
 {"id": "train-04535", "text": "I think my card has been compromised in some way.", "label": "compromised_card", "label_id": 22}
 {"id": "train-04536", "text": "What should I do if I think that someone might be using me card?", "label": "compromised_card", "label_id": 22}
-{"id": "train-04538", "text": "My wallet was stolen and all my credit cards were in there.  HELP?!!?", "label": "compromised_card", "label_id": 22}
+{"id": "train-04537", "text": "I might be paranoid, but someone may be using my card.", "label": "compromised_card", "label_id": 22}
 {"id": "train-04539", "text": "There are fraudulent charges that I didn't make on my card. Can you please put in the safeguards necessary to stop this from happening anymore?", "label": "compromised_card", "label_id": 22}
 {"id": "train-04540", "text": "The card has suffered a security breach.", "label": "compromised_card", "label_id": 22}
 {"id": "train-04541", "text": "My card data has been exposed.", "label": "compromised_card", "label_id": 22}
@@ -4115,12 +4113,11 @@
 {"id": "train-04573", "text": "Will any ATM's decline my card?", "label": "atm_support", "label_id": 3}
 {"id": "train-04574", "text": "What ATMs can I use my card?", "label": "atm_support", "label_id": 3}
 {"id": "train-04575", "text": "What cash stations take this card?", "label": "atm_support", "label_id": 3}
-{"id": "train-04576", "text": "\nAt which ATMs can I use this card?", "label": "atm_support", "label_id": 3}
 {"id": "train-04577", "text": "Please provide me a list of ATMs that accept my card.", "label": "atm_support", "label_id": 3}
 {"id": "train-04578", "text": "Can I use my card at an ATM?", "label": "atm_support", "label_id": 3}
 {"id": "train-04579", "text": "Where is the closest ATM I can use?", "label": "atm_support", "label_id": 3}
 {"id": "train-04580", "text": "Where is the nearest Mastercard ATM?", "label": "atm_support", "label_id": 3}
-{"id": "train-04582", "text": "How can I find an ATM that accepts this card?", "label": "atm_support", "label_id": 3}
+{"id": "train-04581", "text": "Where can I get money from my card?", "label": "atm_support", "label_id": 3}
 {"id": "train-04583", "text": "I need an ATM right now!", "label": "atm_support", "label_id": 3}
 {"id": "train-04584", "text": "Which ATMs accept Mastercard?", "label": "atm_support", "label_id": 3}
 {"id": "train-04585", "text": "What is the closest ATM?", "label": "atm_support", "label_id": 3}
@@ -4129,7 +4126,7 @@
 {"id": "train-04588", "text": "Can I get money out of any machine?", "label": "atm_support", "label_id": 3}
 {"id": "train-04589", "text": "Is the closest ATM to me within 2 miles?", "label": "atm_support", "label_id": 3}
 {"id": "train-04590", "text": "I need to withdraw money. Where can I do that?", "label": "atm_support", "label_id": 3}
-{"id": "train-04592", "text": "Where is a ATM that accepts Mastercard?", "label": "atm_support", "label_id": 3}
+{"id": "train-04591", "text": "Can I use my card in another institutions ATM?", "label": "atm_support", "label_id": 3}
 {"id": "train-04593", "text": "Where are the Mastercard ATMs?", "label": "atm_support", "label_id": 3}
 {"id": "train-04594", "text": "Where can I withdraw money from?", "label": "atm_support", "label_id": 3}
 {"id": "train-04595", "text": "\nWhere can I withdraw money from?", "label": "atm_support", "label_id": 3}
@@ -4141,19 +4138,19 @@
 {"id": "train-04601", "text": "Is there a Mastercard ATM nearby?", "label": "atm_support", "label_id": 3}
 {"id": "train-04602", "text": "Am I limited to what ATM I can use my card?", "label": "atm_support", "label_id": 3}
 {"id": "train-04603", "text": "how do I know where I can get money withdrawn?", "label": "atm_support", "label_id": 3}
-{"id": "train-04605", "text": "Where are the ATMs that I can use Mastercard?", "label": "atm_support", "label_id": 3}
+{"id": "train-04604", "text": "Tell me what ATMs take this card.", "label": "atm_support", "label_id": 3}
 {"id": "train-04606", "text": "Where is an ATM?", "label": "atm_support", "label_id": 3}
 {"id": "train-04607", "text": "Which locations can I withdraw money from?", "label": "atm_support", "label_id": 3}
-{"id": "train-04609", "text": "Are there any ATM's near me that accept this card?", "label": "atm_support", "label_id": 3}
+{"id": "train-04608", "text": "Can this card be used at all ATMs?", "label": "atm_support", "label_id": 3}
 {"id": "train-04610", "text": "I need help from someone in your department with finding my nearest ATM.", "label": "atm_support", "label_id": 3}
 {"id": "train-04611", "text": "what are the locations i can withdraw money", "label": "atm_support", "label_id": 3}
 {"id": "train-04612", "text": "Which ATMs accept this circuit board ?", "label": "atm_support", "label_id": 3}
 {"id": "train-04613", "text": "How many ATMs will take this card?", "label": "atm_support", "label_id": 3}
 {"id": "train-04614", "text": "What ATMs can I use this card at?", "label": "atm_support", "label_id": 3}
 {"id": "train-04615", "text": "Is this card accepted by ATMs?", "label": "atm_support", "label_id": 3}
-{"id": "train-04617", "text": "Where can I find a Mastercard ATM?", "label": "atm_support", "label_id": 3}
+{"id": "train-04616", "text": "Are there only certain ATM machines where I can use this card?", "label": "atm_support", "label_id": 3}
 {"id": "train-04618", "text": "Tell me what ATMs use this card.", "label": "atm_support", "label_id": 3}
-{"id": "train-04621", "text": "Can you tell me the ATMs I can use with my card?", "label": "atm_support", "label_id": 3}
+{"id": "train-04619", "text": "Which ATMs take the card?", "label": "atm_support", "label_id": 3}
 {"id": "train-04622", "text": "Where is a Mastercard ATM?", "label": "atm_support", "label_id": 3}
 {"id": "train-04623", "text": "I need to know where I can withdraw money.", "label": "atm_support", "label_id": 3}
 {"id": "train-04624", "text": "Are there specific ATM's I can use with this card?", "label": "atm_support", "label_id": 3}
@@ -4171,30 +4168,26 @@
 {"id": "train-04637", "text": "There is a strange charge on my debit statement", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04638", "text": "There is a Direct Debit that looks suspicious.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04639", "text": "Is there a way for you to find out why my account was deducted from a seller when I didn't approve of it?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
-{"id": "train-04640", "text": "Why is there a direct debit payment on my statement that I didn't do?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04641", "text": "A direct debit payment that I didn't authorise shows up in my app.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04642", "text": "My app is showing a payment that I know I did not do. Can you please cancel that transaction and credit my account please?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04643", "text": "i would like to dispute a direct debit payment", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04644", "text": "Is it possible to dispute a debit payment from a couple of months ago.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04645", "text": "A direct debit payment I didn't do shows in my app", "label": "direct_debit_payment_not_recognised", "label_id": 28}
-{"id": "train-04646", "text": "I see a direct debit transaction in my history that I did not set up.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04647", "text": "A false direct debit payment is showing in my app", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04648", "text": "I do not understand what this particular direct debit is ?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04649", "text": "There was some money taken from my account that I don't remember paying for. Am I able to look up this transaction which was a few weeks ago to see who took out the money? Im not sure I need a refund just want to check to make sure it's legit.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
-{"id": "train-04650", "text": "Please tell me what this direct debit in my statement is", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04651", "text": "what is this charge on my card?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04652", "text": "A few weeks ago, a strange transaction was made on my account by a seller I don't know. I am quite sure I didn't do it and will like for you to check it for me.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04653", "text": "Is there a strict timeline regarding disputing transactions made on my account? I just noticed a fraudulent charge on a statement from a couple months ago.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04654", "text": "There is a mysterious debit transaction on my statement", "label": "direct_debit_payment_not_recognised", "label_id": 28}
-{"id": "train-04655", "text": "what is the matter?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04656", "text": "My account shows I made a debit payment to someone that I can't recall and would like to find out who the payment was made to.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04657", "text": "I don't recognize the direct debit payment from the app.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04658", "text": "I need a refund on a direct debit that shows in the app because I did not make it.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
-{"id": "train-04659", "text": "hey, I think someone stole my card numbers. There is a purchase showing up on my app from a store pretty far away from me.. I really need that money back to pay my rent.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04660", "text": "I was just going over my transactions for the past couple of months and noticed a large type charge that I know I did not make. Even though it's been a while can I please still dispute this?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04661", "text": "There was a charge made on my card from a couple weeks ago and I don't remember making the purchase. Nor do I remember the company itself. Can we trace this at all to confirm if I did it or not?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04662", "text": "There is a direct debit payment I don't recognize.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04663", "text": "What is this direct debit in my statement?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
+{"id": "train-04664", "text": "This debit is not my transcation. How do I get my money out back?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04665", "text": "How can I get my money back for a payment i didnt make", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04666", "text": "I don't recognize the direct debit payment on my account.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04667", "text": "A direct debit appears in the app but I didn't authorize it.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
@@ -4204,16 +4197,16 @@
 {"id": "train-04671", "text": "I don't know where a direct debit payment came from", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04672", "text": "Who do I contact if there is a direct debit that I did not create.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04673", "text": "There was a direct debit from my account and I didn't authorise it", "label": "direct_debit_payment_not_recognised", "label_id": 28}
-{"id": "train-04674", "text": "I'm checking my statements and I saw a purchase from a couple weeks ago that I don't recall at all. Not only that, but I don't even know the business that charged it. I'm not sure if I did it or not, but can we check it and see if we can trace it back to make certain?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04675", "text": "I don't recognise a Direct Debit payment", "label": "direct_debit_payment_not_recognised", "label_id": 28}
+{"id": "train-04676", "text": "There is a direct debit transaction on my statement that I think is not mine. How do I remove?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04677", "text": "there is a debit i dont recognize", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04678", "text": "There are automatic debits on my account that I did not make.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04679", "text": "I may need to dispute a Direct Debit payment.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
-{"id": "train-04681", "text": "There is a direct debit fee in the App that I didn't do.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
+{"id": "train-04680", "text": "There's a weird payment showing in my app that I definitely haven't made myself, as I haven't used the card at all that day. Please cancel that and return my money.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04682", "text": "What do I do about a debit on my account that I didn't make?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04683", "text": "I did not set up a direct debit I have", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04684", "text": "If I found an error in my account for a transaction I didn't make, how long to I have to dispute it?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
-{"id": "train-04686", "text": "Can you help me figure out what is going on with a debit payment that is showing up on my account I am not sure is suppose to be there.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
+{"id": "train-04685", "text": "There is a direct debit transaction that I did not authorize", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04687", "text": "I am seeing a direct debit I wasn't aware of.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04688", "text": "I found a charge on my debit that I did not make.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04689", "text": "How can I dispute a direct debit transaction?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
@@ -4226,10 +4219,8 @@
 {"id": "train-04696", "text": "I see a direct debit that isn't mine? How can I get my money back?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04697", "text": "My account statements show a debit payment that I didn't make it's from some time ago I need to know if it is disputable.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04698", "text": "There is a debit transaction on my statement that I did not make", "label": "direct_debit_payment_not_recognised", "label_id": 28}
-{"id": "train-04699", "text": "There is a direct debit payment on my account that I didn't authorize.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04700", "text": "I didn't set up the direct debit I have", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04701", "text": "What do I do if I find a debit charge that I know I didn't do in my billing statement?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
-{"id": "train-04702", "text": "i do not know what this charge is for", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04703", "text": "What do I do if there is a direct debit on my account that shouldn't be there?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04704", "text": "I think I am a victim of fraud.  I noticed there was a charge on my account that I didn't do because I haven't touched my card today.  Can you please reverse the charge and refund my money?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04705", "text": "There is a direct debit charge on my account that I don't recognize.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
@@ -4246,17 +4237,18 @@
 {"id": "train-04716", "text": "I was checking the app for my account and I noticed there is an authorized charge on it.  I haven't used my card today, so I know I didn't do it.  I would like the transaction reversed and the money replaced.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04717", "text": "I want a refund on a direct debit.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04718", "text": "Hi, i was checking my old statements and found a discrepancy with a large amount transaction. I am sure it was not done by me. Please let me know if i could raise a dispute as its very late.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
-{"id": "train-04719", "text": "There is a debit paymet that I don't recognize.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04720", "text": "What can I do about a direct debit transaction on my card that I didn't make?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04721", "text": "I need assistance addressing a direct debit that I did not do myself.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
-{"id": "train-04722", "text": "I see a direct debit transaction in my app that I didn't make.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04723", "text": "I see a direct debit payment on my statement that wasn't me", "label": "direct_debit_payment_not_recognised", "label_id": 28}
-{"id": "train-04724", "text": "How long after I receive my statement can I dispute payments on it?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
+{"id": "train-04725", "text": "How do I dispute a direct debit transaction?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04726", "text": "I notice a transaction a couple of weeks ago in my account, from a seller that I don't recognize. Is there a way we can trace back the information to make sure it was truly something I did?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04727", "text": "what is this charge i didnt do it what can i do", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04728", "text": "I have a direct debit on my records that is strange and I need help.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
+{"id": "train-04729", "text": "I would like to dispute a payment I didnt make", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04730", "text": "I found a direct debit I would like to dispute", "label": "direct_debit_payment_not_recognised", "label_id": 28}
+{"id": "train-04731", "text": "I saw money was taken out of my account by a seller a while back. I do not recognize the seller, but I'm pretty certain I didn't make that payment. Can you track who the seller is?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04732", "text": "There is a direct debit patentp that I haven't authorized.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
+{"id": "train-04733", "text": "I can't recognise this Direct Debit payment.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04734", "text": "I would like to dispute a direct debit transaction", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04735", "text": "Please help! I was looking at my account and saw a transaction with a seller I don't remember. Is it possible for you to track the sale, because I really don't think I made a payment to them.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04736", "text": "Why is there a direct debit set up in my name?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
@@ -4264,30 +4256,32 @@
 {"id": "train-04738", "text": "I didn't set up a direct debit payment on my account.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04739", "text": "I need to dispute a direct debit.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04740", "text": "My account shows a direct debit charge that I have never seen before", "label": "direct_debit_payment_not_recognised", "label_id": 28}
+{"id": "train-04741", "text": "I might have been charged on my debit statement by fraud.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04742", "text": "I just went through a old statement and noticed that a very large payment went through and i did not make it. It was from a few months ago, can I still dispute the payment?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
-{"id": "train-04743", "text": "I am not recognizing a debit payment from my account.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04744", "text": "I have a direct debit that I did not set up", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04745", "text": "I have gone through my statements and noticed there is a large payment that I did not make. Can i still dispute the payment? its been a while", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04746", "text": "I see a charge for a direct debit that was not me.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
-{"id": "train-04747", "text": "There was a strange transaction made on my account a couple weeks ago by a seller I don't recognize. May you please check on this transaction for me.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04748", "text": "There is a potentially fraudulent direct debit on my account.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04749", "text": "I have a direct debit I didn't set up", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04750", "text": "Help!  In the app there is a direct debit that I don't remember.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04751", "text": "Please help me regarding a direct debit in the app that I don't recognize.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04752", "text": "how do i get a refund for a direct debit payment i didn't make", "label": "direct_debit_payment_not_recognised", "label_id": 28}
+{"id": "train-04753", "text": "I need to cancel a transaction on my debit card.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04754", "text": "I think I was charged by mistake on my debit statement.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04755", "text": "Purchases I did not make are appearing in my bank statement?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04756", "text": "On my app I can see that a direct debit payment that I didn't do, appears.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04757", "text": "There's a payment showing in the app today even though I have not used my card at all. I want a refund.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04758", "text": "Unusual direct deposit", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04759", "text": "I didn't make the direct debit payment on my account.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
+{"id": "train-04760", "text": "People are using my debit card - help!", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04761", "text": "I have an unfamiliar direct debit in my statement.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04762", "text": "How do I dispute a direct debit that I didn't do?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
+{"id": "train-04763", "text": "Weird Direct Debit payment", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04764", "text": "I have an unauthorized direct debit on my account", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04765", "text": "I have an unknown charge.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
-{"id": "train-04766", "text": "What do I do if there is an electronic debit that is not correct?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04767", "text": "There is a payment showing that I know I didn't make. I didn't use my card that day and I'm sure of it. Can you please cancel that transaction and return my money? Thankyou", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04768", "text": "after going over my transactions for the last couple of months I noticed a pretty large charge that I know I did not make. I know it's been a while but can I still dispute this charge?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
+{"id": "train-04769", "text": "Someone else made a Direct Debit transaction on my account", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04770", "text": "How can I dispute a direct debit charge on my account?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04771", "text": "I have a direct debit I didn't make", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04772", "text": "I have an unauthorized charge.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
@@ -4296,11 +4290,13 @@
 {"id": "train-04775", "text": "I don't know what this Direct Debit payment is.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04776", "text": "I see a direct debit payment on my app that I did not do", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04777", "text": "How do I get a refund for an unauthorized direct debit payment?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
+{"id": "train-04778", "text": "There was a direct debit I don't recognize.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04779", "text": "I see an unfamiliar Direct Debit payment.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04780", "text": "In the app I see a direct debit that I don't recognize.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04781", "text": "Why am I seeing a direct debit thats not mine?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04782", "text": "Can I dispute a debit payment that I am seeing that I didn't make from a couple of months ago?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04783", "text": "There is a direct debit set up that I didn't create.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
+{"id": "train-04784", "text": "There is a direct debit charge that I don't recognize, what can I do?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04785", "text": "I have not used my card all day, however, there is an unusual payment showing in my app.  I would like to have that amount reimbursed.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04786", "text": "I don't know what this Direct Debit payment on my account is for.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04787", "text": "There is a direct debit charge on my account that is not mine.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
@@ -4310,8 +4306,8 @@
 {"id": "train-04791", "text": "Why is there a direct debit fee in the App when I didn't do it?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04792", "text": "There is a payment I don't recognise!", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04793", "text": "A couple weeks ago there was a debit taken from my account from a transaction I don't recall. Is it possible to trace this transaction to make sure I'm not being scammed?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
-{"id": "train-04794", "text": "What should I do about a direct debit that I did not set up?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04795", "text": "There was a direct debit transaction I have don't think should be there.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
+{"id": "train-04796", "text": "I just found a payment from a while back in my account that I didn't make.  Can I still dispute it even though it was a couple of months ago?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04797", "text": "I do not recognize a direct debit payment that I see on my app", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04798", "text": "My account was charged a debit payment I don't recognize.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04799", "text": "In my app, a direct debit payment I didn't do shows in my app", "label": "direct_debit_payment_not_recognised", "label_id": 28}
@@ -4321,10 +4317,11 @@
 {"id": "train-04803", "text": "The app shows Direct Debit payments that I didn't make", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04804", "text": "I have an unknown direct debit payment on my account", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04805", "text": "There is a direct debit that I didn't set up, what should I do?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
+{"id": "train-04806", "text": "I see a direct debit that I didn't authorize", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04807", "text": "I know this very late, but I just went through my statements from the last couple months and there's one quite large-ish payment that I definitely haven't made. Is it still possible to dispute it?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04808", "text": "I checked my account and see that funds were deducted from a seller I didn't approve of. Can you help me understand?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
-{"id": "train-04809", "text": "There is a transaction showing in my app that I did not make as I have not used that card all day.  Please reimburse this amount to my account.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04810", "text": "My app shows a direct debit that isn't mine.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
+{"id": "train-04811", "text": "I haven't used my card all day but there is a payment showing in the app. Please cancel it!", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04812", "text": "There is a payment showing on my app that I didn't do. Will you please cancel this payment and refund my money ?", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04813", "text": "Why is there a direct debit to my account? I didn't do that.", "label": "direct_debit_payment_not_recognised", "label_id": 28}
 {"id": "train-04814", "text": "Help me!  I don't know what my password is.", "label": "passcode_forgotten", "label_id": 44}
@@ -4425,7 +4422,6 @@
 {"id": "train-04919", "text": "I tried to withdraw cash and got declined, why is that?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04920", "text": "Why was I declined when I tried to get my money?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04921", "text": "I could not access my money at the ATM", "label": "declined_cash_withdrawal", "label_id": 26}
-{"id": "train-04922", "text": "i needed money for a night out with the girls but i was declined, why?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04923", "text": "Why was I blocked from withdrawing from the ATM?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04924", "text": "I tried to get funds in hard cash but it was rejected!", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04925", "text": "Why won't cash come out of the ATM?", "label": "declined_cash_withdrawal", "label_id": 26}
@@ -4439,7 +4435,6 @@
 {"id": "train-04934", "text": "Why can't I get cash out?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04935", "text": "Why can't I take cash out of the ATM?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04936", "text": "Every ATM I visit is rejecting my card and I don't know why. There should be money on it. Can you check it to see if something is wrong or if I'm doing something wrong?", "label": "declined_cash_withdrawal", "label_id": 26}
-{"id": "train-04937", "text": "I can't get money out of the ATM. Is my card actually working? It's the first time I tried using it", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04938", "text": "The ATM keeps declining my Transaction . I tried two different ATMs already Would you please check if everything is okay with my account?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04939", "text": "Is there a reason my cash withdrawal was declined?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04940", "text": "My card won't let me withdraw money.", "label": "declined_cash_withdrawal", "label_id": 26}
@@ -4457,11 +4452,11 @@
 {"id": "train-04953", "text": "Why is my ATM cash withdrawal not working?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04954", "text": "Is my card broken? I can't get cash out of the ATM", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04955", "text": "I went to the Notting Hill ATM to use my card the first time for a cash withdrawal but it didn't work. Does this mean that my card isn't working yet?", "label": "declined_cash_withdrawal", "label_id": 26}
-{"id": "train-04956", "text": "i tried to withdraw money but was told i didn't have funds", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04957", "text": "The ATM keeps declining my Transaction . I tried two different ATMs already can you please check if everything is okay with my account?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04958", "text": "Please double check my card - withdrawal was working fine so far, but this morning on the way to work it suddenly got declined!", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04959", "text": "I was declined when trying to withdrawal cash!", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04960", "text": "I needed cash from the ATM but I couldn't get it.", "label": "declined_cash_withdrawal", "label_id": 26}
+{"id": "train-04961", "text": "My ATM withdrawal was declined.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04962", "text": "When I went to get cash, it was declined!", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04963", "text": "Is my card working? It's the first time I tried using it I tried to get money out of an ATM, but got nothing.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04964", "text": "The ATM machines keep declining my card and I don't know why. I thought I had money in my account. Why is this happening?", "label": "declined_cash_withdrawal", "label_id": 26}
@@ -4470,17 +4465,16 @@
 {"id": "train-04967", "text": "A withdraw I tried to make at the ATM was declined I don't know why.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04968", "text": "Tried using my ATM card earlier at one of your locations for the first time.  It didn't work.  What is going on?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04969", "text": "Why can't I take money from my account?", "label": "declined_cash_withdrawal", "label_id": 26}
-{"id": "train-04970", "text": "This morning I wanted to make a withdrawal before work, but my card was declined! Please double check it for me as this is the first time it was declined.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04971", "text": "Why was I declined from getting cash?", "label": "declined_cash_withdrawal", "label_id": 26}
+{"id": "train-04972", "text": "I tried to get money out of the Notting Hill ATM earlier, but wasn't able to. Is my card working okay? It's the first time I tried using it.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04973", "text": "My ATM card isn't working for a withdrawl", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04974", "text": "Is my card actually working? It's the first time I tried using it", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04975", "text": "Is there a reason why my card was declined when I attempted to withdraw money?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04976", "text": "Is the ATM broken? I can't get cash from it.", "label": "declined_cash_withdrawal", "label_id": 26}
-{"id": "train-04978", "text": "I can't get cash from the ATM!", "label": "declined_cash_withdrawal", "label_id": 26}
-{"id": "train-04979", "text": "When I tried to access my cash, I wasn't allowed!", "label": "declined_cash_withdrawal", "label_id": 26}
+{"id": "train-04977", "text": "what is my monthly spending limit because i was refused my money at an atm", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04980", "text": "My card has been declined by two separate ATM, and I'm worried something is wrong with my account. Would you please see if my account is okay?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04981", "text": "Has my account been frozen?  I tried to use my card but the ATM would not dispense cash.", "label": "declined_cash_withdrawal", "label_id": 26}
-{"id": "train-04983", "text": "ATM withdrawal not working.", "label": "declined_cash_withdrawal", "label_id": 26}
+{"id": "train-04982", "text": "I tried to withdraw cash from the ATM machine and it did not work. Can you tell me why?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04984", "text": "I tried using my ATM card at your Notting Hill location today.  It did not work.  Am I doing something wrong?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04985", "text": "I tried to get money out of an ATM in Notting Hill earlier, but it didn't work. Is my card actually working? It's the first time I tried using it", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04986", "text": "I cannot withdraw money from the ATM", "label": "declined_cash_withdrawal", "label_id": 26}
@@ -4489,16 +4483,14 @@
 {"id": "train-04990", "text": "My cash withdrawal was declined.  Why?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04991", "text": "Why couldn't I get cash from an ATM?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04992", "text": "I attempted to get cash in the ATM but it was not authorized", "label": "declined_cash_withdrawal", "label_id": 26}
-{"id": "train-04993", "text": "Is there something wrong with my ATM Card?  Tried using it earlier and it did not work.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04994", "text": "The ATM keeps rejecting my Payment. I tried two different ATMs but did not work .Can you please check if everything is okay with my account?", "label": "declined_cash_withdrawal", "label_id": 26}
-{"id": "train-04995", "text": "Why can't I withdraw cash from this ATM?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04996", "text": "I was getting some cash out of the ATM but it cancelled on me without warning.", "label": "declined_cash_withdrawal", "label_id": 26}
-{"id": "train-04997", "text": "I wasn't able to withdraw money at an ATM", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04998", "text": "Why can't I withdraw funds from my account?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-04999", "text": "I tried to get cash in the ATM but it was not approved", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05000", "text": "My card rejected a cash withdrawal. Why?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05001", "text": "Why was my cash withdrawal declined by the ATM?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05002", "text": "I could not get the ATM to work", "label": "declined_cash_withdrawal", "label_id": 26}
+{"id": "train-05003", "text": "totally unacceptable.  I'm stranded with no cash because the ATM wouldn't give me any money!", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05004", "text": "Help! My card isn't working at the ATM and I know I used the right PIN. Trying to get my money.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05005", "text": "I tried to pull cash from an ATM but it wouldn't let me.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05006", "text": "I tried to get money out of the Notting Hill ATM earlier, but I wasn't able to get it to work. Is my card with issue? It's the first time I tried using it.", "label": "declined_cash_withdrawal", "label_id": 26}
@@ -4509,14 +4501,15 @@
 {"id": "train-05011", "text": "Why am I not able to get cash from the ATM?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05012", "text": "my card was frozen due to putting in the wrong pin too much.  how many tries do i have", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05013", "text": "I cant get money out of the ATM with my card.  I just put my card in the ATM but it will not allow me to take any money out.  What do I need to do to fix this?", "label": "declined_cash_withdrawal", "label_id": 26}
-{"id": "train-05014", "text": "Why was I not able to take cash from the ATM?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05015", "text": "Would you please check my Card. As Withdrawal was working fine so far, but this morning suddenly got declined. Can you please check the problem?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05016", "text": "Why would the ATM machine fail to give me the cash withdrawal I requested?", "label": "declined_cash_withdrawal", "label_id": 26}
+{"id": "train-05017", "text": "I am having trouble withdrawing cash.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05018", "text": "Why is the ATM not allowing me to get cash?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05019", "text": "Why can I not take out cash?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05020", "text": "I tried to get cash but it was declined!", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05021", "text": "Hi, I am unable to use my card in ATM. I had tried my card in two ATMs but both ATMs declined it. Could you please check my account?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05022", "text": "The ATM won't let me take out cash", "label": "declined_cash_withdrawal", "label_id": 26}
+{"id": "train-05023", "text": "I'm not able to withdraw money from the ATM but I'm not sure why.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05024", "text": "why wouldnt the atm give me money", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05025", "text": "My cash withdrawal was declined, why?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05026", "text": "I think there may be something wrong with my card. I have never had issues with withdraws before, but this morning on the way to work it was suddenly declined.", "label": "declined_cash_withdrawal", "label_id": 26}
@@ -4526,6 +4519,7 @@
 {"id": "train-05030", "text": "Why am I not able to withdraw cash from this ATM?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05031", "text": "Why can't I withdraw money?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05032", "text": "The atm wouldn't give out cash", "label": "declined_cash_withdrawal", "label_id": 26}
+{"id": "train-05033", "text": "What caused my cash withdrawal to be declined?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05034", "text": "Why wont the ATM give me cash?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05035", "text": "Why do I get declined when I try to withdraw cash?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05036", "text": "What was the cause for my card to be declined?", "label": "declined_cash_withdrawal", "label_id": 26}
@@ -4533,20 +4527,23 @@
 {"id": "train-05038", "text": "Why can't I get cash from the ATM?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05039", "text": "atm refused to give me money", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05040", "text": "I was declined when I tried to withdraw cash!", "label": "declined_cash_withdrawal", "label_id": 26}
-{"id": "train-05041", "text": "I couldn't get money from the ATM", "label": "declined_cash_withdrawal", "label_id": 26}
+{"id": "train-05042", "text": "I tried to use the ATM today but it would not accept my card.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05043", "text": "The ATM wouldn't let me withdraw cash.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05044", "text": "I tried to get money out of the Notting Hill ATM earlier, but I wasn't able to get anything out. Is there a problem with my card? It's the first time I tried using it.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05045", "text": "Please help me with my card. As i have tried to use my card in two different ATMs but repeatedly it was declining by ATM.", "label": "declined_cash_withdrawal", "label_id": 26}
+{"id": "train-05046", "text": "The ATM wouldn't allow me to withdraw money", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05047", "text": "Why am I unable to withdraw my money through this card?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05048", "text": "Is there a problem with my account? When I tried to withdraw cash at an ATM I was denied.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05049", "text": "ATM apparently not working?  Couldn't access funds in my account?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05050", "text": "Why is my card being declined at the ATM? I have tried multiple ATMs and i keep running into the same problem. Could you verify that everything is okay with my account?", "label": "declined_cash_withdrawal", "label_id": 26}
+{"id": "train-05051", "text": "The ATM wouldn't let me have my money.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05052", "text": "I tired to get cash in the ATM but it was cancelled", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05053", "text": "Is there something wrong with the ATM? It would not let me pull cash out of my account.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05054", "text": "Hi, In morning, i was trying to withdraw money from my card, but it got declined. So far it was working fine. Could you please check my card.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05055", "text": "When going to the ATM to take out some cash today my withdrawal was  declined.  I need to fix this problem as soon as possible. whats going on?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05056", "text": "I can't get any money from my account.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05057", "text": "I tried to withdraw cash, but got declined!", "label": "declined_cash_withdrawal", "label_id": 26}
+{"id": "train-05058", "text": "The ATM will not let me get cash, WHY?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05059", "text": "I can't withdraw any money from my account. Ive tried a couple different ATM machines and both of them wouldn't give me my money. What's going on? Is my account frozen or something?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05060", "text": "Why was my atm withdrawl declined", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05061", "text": "why would i be declined if i had money iin my account", "label": "declined_cash_withdrawal", "label_id": 26}
@@ -4556,9 +4553,9 @@
 {"id": "train-05065", "text": "I just had my card get declined at the ATM! I need to get money out but I am unable to.  Why has this happened?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05066", "text": "I entered the correct pin but I still couldnt get funds.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05067", "text": "My card wont work at an ATM", "label": "declined_cash_withdrawal", "label_id": 26}
-{"id": "train-05068", "text": "Why does the ATM continually decline my card? I've tried multiple times on different machines with the same results. I thought I had enough funds for this, so please help me understand why this is happening.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05069", "text": "i entered my pin in wrong and got it frozen. how many tries do i have", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05070", "text": "This is the first time I've tried to get my money out of an ATM and it didn't work. Please give me my money", "label": "declined_cash_withdrawal", "label_id": 26}
+{"id": "train-05071", "text": "Why am I having trouble withdrawing cash?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05072", "text": "I tried to make a withdrawal from the ATM, but it was cancelled.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05073", "text": "I could not get money from an ATM", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05074", "text": "I think I am having an issue with withdraws on my card. It was declined on the way to work this morning. This hasn't happened in the past.", "label": "declined_cash_withdrawal", "label_id": 26}
@@ -4569,13 +4566,13 @@
 {"id": "train-05079", "text": "I tried to withdraw some funds from my card, but was declined. How can I get my money?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05080", "text": "I can't get the ATM to give me any cash", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05081", "text": "I am unable to get cash from the ATM", "label": "declined_cash_withdrawal", "label_id": 26}
-{"id": "train-05082", "text": "How come the ATM won't give me my money?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05083", "text": "I tried to withdraw cash from your ATM but my transaction was cancelled.", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05084", "text": "Why did the ATM cancel my transaction", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05085", "text": "Why wouldn't the ATM give me cash?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05086", "text": "Why wouldn't my withdrawal go through?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05087", "text": "I attempted to get cash in the ATM but I was denied", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05088", "text": "The ATM didnt let me get cash", "label": "declined_cash_withdrawal", "label_id": 26}
+{"id": "train-05089", "text": "Why am I unable to withdraw money even though in the past I've done it just fine?", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05090", "text": "I was declined when I tried to take out cash!", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05091", "text": "how come i was declined", "label": "declined_cash_withdrawal", "label_id": 26}
 {"id": "train-05093", "text": "Could you please tell me why my purchases from this morning say payment is pending?", "label": "pending_card_payment", "label_id": 45}
@@ -4988,17 +4985,16 @@
 {"id": "train-05544", "text": "I tried to buy something online yesterday and got a message saying declined. I tried again today and got the same message. What's the problem?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05545", "text": "I am having trouble doing a transfer. A \"Decline \" message appears after making the transfer.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05546", "text": "the bank transfer was declined", "label": "declined_transfer", "label_id": 27}
-{"id": "train-05547", "text": "Why do you keep declining my transfers? It's been working well so far, but when I just tried to buy something, the card got declined. I tried it a few times, but same thing happened every try.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05548", "text": "why was a transfer declined", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05549", "text": "While doing a transfer, it says declined.", "label": "declined_transfer", "label_id": 27}
+{"id": "train-05550", "text": "I have transfered to my account before but it is being declined now?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05551", "text": "Transfer was declined.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05552", "text": "Please check and let me know why my transfers are getting declined.", "label": "declined_transfer", "label_id": 27}
-{"id": "train-05553", "text": "Tell me why my transfer is declined.", "label": "declined_transfer", "label_id": 27}
-{"id": "train-05554", "text": "I see my transfer was declined.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05555", "text": "Explain to me why a transfer would be declined.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05556", "text": "Why has my transfer been declined?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05557", "text": "Why would my transfer be declined?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05558", "text": "Why did you decline my transfer?", "label": "declined_transfer", "label_id": 27}
+{"id": "train-05559", "text": "Why do you keep declining my transfers? it's always been working really well so far but when I tried to buy something just now the card got declined . I tried couple of times already  but same thing is happening .", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05560", "text": "I have a problem with a transfer. It didn't work. Can you tell me why?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05561", "text": "Transfer declined.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05562", "text": "I am trying to make a transfer to a different account but they keep getting declined. I have double checked all the details and the information is correct.", "label": "declined_transfer", "label_id": 27}
@@ -5007,6 +5003,7 @@
 {"id": "train-05565", "text": "I tried to buy something over the Internet yesterday and got a declined error. I tried again today and got the same message. What is the issue?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05567", "text": "How do I make my transfer go through", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05568", "text": "My transfer was not approved", "label": "declined_transfer", "label_id": 27}
+{"id": "train-05569", "text": "I noticed my transfer was declined.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05570", "text": "I tried to buy something online yesterday but it kept saying declined. Tried another time today but same thing happened. What's Broken?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05571", "text": "Why would I get a decline message in a transfer?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05572", "text": "Why was one of my transfers declined?", "label": "declined_transfer", "label_id": 27}
@@ -5015,11 +5012,12 @@
 {"id": "train-05575", "text": "I tried to buy something and it was declined and my transfers keep getting declined, Why?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05576", "text": "I have been doing some online shopping, but when checking out, it keeps getting declined. I tried a few times and it wouldn't work. What could be wrong?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05577", "text": "It seems you keep declining my transfers. Before, it's always worked very well.Just now when I tried to buy something the card was declined. I tried more than once and it was the same thing each time.", "label": "declined_transfer", "label_id": 27}
-{"id": "train-05578", "text": "I need to make a transfer but it keeps getting declined I need Help!", "label": "declined_transfer", "label_id": 27}
+{"id": "train-05579", "text": "Can you tell me why my transfer declined?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05580", "text": "On my transfer there was a \"decline\" message", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05581", "text": "Hello, my transfers are getting failed continuously, in spite of the fact that all the recipient details are correct. Please advise.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05582", "text": "I get a \"decline\" message when doing a transfer", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05583", "text": "It declined my transfer.", "label": "declined_transfer", "label_id": 27}
+{"id": "train-05584", "text": "My recent transfer didn't go through - why not?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05585", "text": "How do I make sure my transfer isn't goin to an unsupported merchant?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05586", "text": "What went wrong with my transfer?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05587", "text": "I'm having issues with my card. You guys keep declining it for some reason. I haven't had any issues up until this point. What is going on? I've tried a handful of times with the same, unfortunate, result!", "label": "declined_transfer", "label_id": 27}
@@ -5035,8 +5033,8 @@
 {"id": "train-05597", "text": "It appears my transfer was declined.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05598", "text": "Hello. My credit keeps being declined, last night and again today, as I try to buy something. What is the status of my card?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05599", "text": "I have a transfer that was declined.", "label": "declined_transfer", "label_id": 27}
+{"id": "train-05600", "text": "I don't have any idea what's going on but all of my transfers keep getting declined. I have double-checked over all of my recipient names and they are correct.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05601", "text": "What would be a reason my transfer got declined?", "label": "declined_transfer", "label_id": 27}
-{"id": "train-05602", "text": "I was declined a transfer", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05603", "text": "Why did my transfer get declined?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05604", "text": "I am unable to transfer money. I believe it is not working because it states it was declined.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05605", "text": "I was making a purchase and it was declined and I wanted to know why.", "label": "declined_transfer", "label_id": 27}
@@ -5046,11 +5044,11 @@
 {"id": "train-05609", "text": "It's declining my transfers. Normally this works, but my card is being declined now and I've tried more than once.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05610", "text": "I tried to transfer but it was declined", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05611", "text": "Seems like my transfer was declined how come?", "label": "declined_transfer", "label_id": 27}
-{"id": "train-05613", "text": "I didn't see any reason why my transfer was declined. What gives?", "label": "declined_transfer", "label_id": 27}
+{"id": "train-05612", "text": "Help me figure out why my transfer was declined", "label": "declined_transfer", "label_id": 27}
+{"id": "train-05614", "text": "Tell me why my transfer was declined.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05615", "text": "I got a message that my transfer was declined.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05616", "text": "My transfer was declined. What might the reason be?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05617", "text": "I tried to do a transfer but I got a message that it was declined.", "label": "declined_transfer", "label_id": 27}
-{"id": "train-05618", "text": "I had everything lined up to make a transfer, and then it rejected it.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05619", "text": "Why are my transfers and purchases keep getting declined?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05620", "text": "how come my transfer declined", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05621", "text": "What do I do with my \"decline\" message on a transfer?", "label": "declined_transfer", "label_id": 27}
@@ -5059,20 +5057,21 @@
 {"id": "train-05624", "text": "My transfer was declined, why is that?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05625", "text": "I've made more than one attempt to make a purchase and the card keeps getting declined. Why do you keep denying my transfers?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05626", "text": "Could not complete transfer, states 'declined'", "label": "declined_transfer", "label_id": 27}
-{"id": "train-05627", "text": "I'm having problems making a transfer to another account. I keep getting a declined message. I know that the information I'm putting in is accurate because I have checked it more than once.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05628", "text": "My transfer has been declined.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05629", "text": "I wanted to know why my transaction didn't go through.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05630", "text": "Unable to complete transfer, states 'declined'", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05631", "text": "I received a decline message on a transfer", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05632", "text": "I wanted to buy something online yesterday, but I could not because the card got declined on the day of and the following day. What is wrong with the card?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05633", "text": "why did i get declined transfer", "label": "declined_transfer", "label_id": 27}
+{"id": "train-05634", "text": "I am sure I have plenty of money to transfer but my transfer is being declined.", "label": "declined_transfer", "label_id": 27}
+{"id": "train-05635", "text": "Why are my transfers being declined? It normally works but now it's declining my card. I've tried it a few times but it's still not working.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05636", "text": "Is there a reason my transfer would have been declined?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05637", "text": "I received a \"declined\" message when doing a transfer", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05638", "text": "Why did I get declined during a transfer?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05639", "text": "It says the transfer wasn't accepted.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05640", "text": "I can't seem to figure out why my transfers are getting declined.", "label": "declined_transfer", "label_id": 27}
+{"id": "train-05641", "text": "I tried to do a transfer and it's saying it declined.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05642", "text": "I tried to buy something online yesterday but it kept saying declined. Tried again today but same thing happened. What's wrong?", "label": "declined_transfer", "label_id": 27}
-{"id": "train-05643", "text": "I'm trying to move money from my account to elsewhere, but it's giving me an error message.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05644", "text": "I have tried a couple of times to make a purchase and my card keeps getting declined. Why do you keep denying my transfers? I have already tried a couple of times and it's not working.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05645", "text": "unsupported transfer declined", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05646", "text": "Why would my transfer result in a decline message?", "label": "declined_transfer", "label_id": 27}
@@ -5088,12 +5087,10 @@
 {"id": "train-05656", "text": "I have been trying to make a transfer and it won't go through. I have checked all the receipts and its all correct but still won't let me do it.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05657", "text": "I got a declining message during a transfer? please tell me why", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05658", "text": "I think there has been a mistake with my transfer", "label": "declined_transfer", "label_id": 27}
-{"id": "train-05659", "text": "I have double-checked all of my recipient details but for some reason all of my transfers keep getting declined. I have no clue as to why.", "label": "declined_transfer", "label_id": 27}
-{"id": "train-05660", "text": "Why are my transfers getting declined?  I havent had a problem in the past.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05661", "text": "Help me. My transfer was declined. How could this happen?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05662", "text": "i have tried everything to complete a transfer but can't, what should i do next", "label": "declined_transfer", "label_id": 27}
+{"id": "train-05663", "text": "I don't know what's going on but all of my transfers keep getting declined. I have checked over the recipient details twice. These details are all correct.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05664", "text": "Hi, Yesterdays i was unable to do online shopping as it was getting declined. Today I am facing the same issue. Please help me in this respect.", "label": "declined_transfer", "label_id": 27}
-{"id": "train-05665", "text": "My transfers keep on getting declined. My card was working fine up until now, however it has suddenly stopped working. Why is this?", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05666", "text": "I went to do a transfer and it was declined.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05667", "text": "Why are all my transfers failing?  I have the details right and they won't complete.  I've been trying all day and they still won't go through, this is URGENT, please help.", "label": "declined_transfer", "label_id": 27}
 {"id": "train-05668", "text": "Declined, transfer not completed.", "label": "declined_transfer", "label_id": 27}
@@ -5258,6 +5255,7 @@
 {"id": "train-05844", "text": "I was just shopping online for some tickets and the payment was declined by you.  Why has this happened?  I am certain I have the right amount of funds in my account.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05845", "text": "I am very upset that i went to use my new card today and it kept getting declined. Why is this happening and what do I do to not have it declined?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05846", "text": "What are the reasons why a card payment would be declined?", "label": "declined_card_payment", "label_id": 25}
+{"id": "train-05847", "text": "The card payment I attempted to make failed.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05849", "text": "I went to use my new card today and the card was repeatedly declined. I would really like to use this card and need to know what to do about it.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05850", "text": "I was out today looking forward to paying with my new card, but the payment just kept getting declined. This is really sad, what's going on?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05851", "text": "What is the reason my payment was not accepted?", "label": "declined_card_payment", "label_id": 25}
@@ -5265,27 +5263,26 @@
 {"id": "train-05853", "text": "You have declined my  payment.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05854", "text": "Can you tell me why my card keeps getting declined every time I try to use it?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05855", "text": "Can you tell me why my card is not working? I keep trying to use it but it keeps rejecting my payment. I am being careful and entering the info correctly but it still happens.", "label": "declined_card_payment", "label_id": 25}
-{"id": "train-05856", "text": "Apparently, I went out today to use my new card and was informed my payment was decline. This is really embarrassing, what happen?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05857", "text": "I NEED HELP WITH MY CARD!!!!! please. It keeps getting declined when I try to use it. I have tried a few times to use it and it keeps getting rejected. I have no idea why.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05858", "text": "How do I check to see why my card payment was declined?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05859", "text": "Why was my card declined in a shop?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05860", "text": "The payment for the card did not go through", "label": "declined_card_payment", "label_id": 25}
+{"id": "train-05861", "text": "My card was rejected", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05862", "text": "I use this card all the time so why did it get declined at the store today?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05863", "text": "I couldn't pay with my card", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05864", "text": "Why are all my card payments being declined?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05865", "text": "I couldn't pay with card in a shop", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05866", "text": "Why is my payment declined? It looked like everything worked ok and my account was fine.", "label": "declined_card_payment", "label_id": 25}
-{"id": "train-05869", "text": "My latest payment was declined! What happened! I was told everything had been resolved and was back to working order again.", "label": "declined_card_payment", "label_id": 25}
+{"id": "train-05867", "text": "My card payment failed.", "label": "declined_card_payment", "label_id": 25}
+{"id": "train-05868", "text": "My payment has been declined!! What's going on, I thought everything was alright and working well?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05870", "text": "My card wasn't working in a shop", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05871", "text": "I'm sure I have enough money so why didn't the store accept my card?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05872", "text": "Why has my payment been declined? I paid by card.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05873", "text": "can you tell me why my card was declined?", "label": "declined_card_payment", "label_id": 25}
-{"id": "train-05874", "text": "My card didn't go through.  It doesn't make sense.  You told me that everything was ok.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05875", "text": "Please explain why my payment was declined? I thought everything was good.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05876", "text": "When I use my card, it says decline?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05877", "text": "My card payment didn't work", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05878", "text": "I was just shopping and my payment was declined in a store!  It was very embarrassing, what is going on and when will it be fixed?", "label": "declined_card_payment", "label_id": 25}
-{"id": "train-05879", "text": "Why was my card declined?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05880", "text": "I tried to make a purchase in the store but my card was declined.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05881", "text": "My card payment wasn't accepted.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05882", "text": "is there a reason that my payment didnt go through", "label": "declined_card_payment", "label_id": 25}
@@ -5301,7 +5298,6 @@
 {"id": "train-05892", "text": "How can a payment be declined", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05893", "text": "The store card reader would not accept my card.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05894", "text": "Why was my payment declined? I keep trying my card but it's not working.", "label": "declined_card_payment", "label_id": 25}
-{"id": "train-05895", "text": "My card was declined", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05896", "text": "my payment was rejected", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05897", "text": "I was wondering why my card was declined", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05898", "text": "Please help me in this, as i was unable to make any payment by my new card,  it was getting declined repeatedly. I am not very happy with this incident.", "label": "declined_card_payment", "label_id": 25}
@@ -5311,14 +5307,10 @@
 {"id": "train-05902", "text": "Why did my card payment get declined?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05903", "text": "Why won't you accept my payment? I keep trying with this card and it's not working.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05904", "text": "My card payment is being declined and I've tried several times.", "label": "declined_card_payment", "label_id": 25}
-{"id": "train-05906", "text": "Why has my card declined", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05907", "text": "A shop I go to didn't let me pay.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05908", "text": "Why did my payment fail?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05909", "text": "Can you tell me why my card payment did not work?", "label": "declined_card_payment", "label_id": 25}
-{"id": "train-05910", "text": "My card would not work at a shop.", "label": "declined_card_payment", "label_id": 25}
-{"id": "train-05911", "text": "I could not get my card to work at a shop.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05912", "text": "My card payment has been declined", "label": "declined_card_payment", "label_id": 25}
-{"id": "train-05913", "text": "I've tried using my card multiple times and it keeps getting declined.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05914", "text": "My card was refused", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05915", "text": "Why is it saying my card payment is declined when I made it?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05916", "text": "My card failed to work when I was shopping in a store", "label": "declined_card_payment", "label_id": 25}
@@ -5332,12 +5324,13 @@
 {"id": "train-05924", "text": "Could you explain why my card payment did not work?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05925", "text": "Hi, Today i have tried to make payment by my new card, but payment got declined many times. I am very disappointed, please look into this.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05926", "text": "I don't know why my card payment did not work", "label": "declined_card_payment", "label_id": 25}
-{"id": "train-05927", "text": "my card was refused, why?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05928", "text": "I don't understand why my payment was declined. I thought everything was ok.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05929", "text": "I tried to pay with my card and it didn't work", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05930", "text": "Why do you keep declining my payment?I tried several times already with this card and it is just not working.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05931", "text": "The card payment is declined.  Please inform me why.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05932", "text": "My card payment has been declined, why?", "label": "declined_card_payment", "label_id": 25}
+{"id": "train-05933", "text": "Why would you decline my card?", "label": "declined_card_payment", "label_id": 25}
+{"id": "train-05934", "text": "My payment for my card is not working", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05935", "text": "Why would a card payment be declined?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05936", "text": "I was so embarrassed. Why didn't my payment clear?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05937", "text": "It seems like my card payment didn't work.", "label": "declined_card_payment", "label_id": 25}
@@ -5353,21 +5346,24 @@
 {"id": "train-05948", "text": "I had a decline on my card. Why?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05949", "text": "When I tried to pay in a store my card din't work", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05950", "text": "I was just needing to know why my card got declined", "label": "declined_card_payment", "label_id": 25}
-{"id": "train-05951", "text": "My payment was declined", "label": "declined_card_payment", "label_id": 25}
+{"id": "train-05952", "text": "Why was the payment on my card declined?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05953", "text": "I made a card payment but it didn't work. Why not?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05954", "text": "I was out today looking forward to paying with my brand new card, turns out the payment just kept getting declined. This is pretty sad, what's going on?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05955", "text": "Do you know the reason why my card payment was declined?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05956", "text": "What is going on with it saying my card payment was declined?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05957", "text": "I keep trying to make a payment, but it doesn't work.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05958", "text": "What could the reason be that my payment card was declined?", "label": "declined_card_payment", "label_id": 25}
+{"id": "train-05959", "text": "My card did not go through in a shop", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05960", "text": "Is there an issue with my card payment as it has not gone through.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05961", "text": "Why wasn't my card payment accepted?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05962", "text": "I keep trying to use my card to buy some things and you keep declining it. Why? I've tried multiple times to make it go through but it won't.", "label": "declined_card_payment", "label_id": 25}
+{"id": "train-05963", "text": "The card payment I made didn't work.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05964", "text": "I received my new card and tried using it today, just to have it show declined over and over again.  Why is this happening?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05965", "text": "My card payment won't work.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05966", "text": "My card payment has failed.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05967", "text": "Whats the reason for my payment being declined? It looked like everything went through ok and my account was good.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05968", "text": "I just got my new card and tried using it and it was declined?", "label": "declined_card_payment", "label_id": 25}
+{"id": "train-05969", "text": "I know there's money in my account, why did my account decline me?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05970", "text": "Why are the payments being declined on my new card?  I tried several times to use my new card to pay for my gas at the Shell station in my neighborhood.  I am very distressed about my new card not working.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05971", "text": "Why would my card payment not work?", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05972", "text": "My card payment wasn't declined", "label": "declined_card_payment", "label_id": 25}
@@ -5386,6 +5382,7 @@
 {"id": "train-05985", "text": "Card payment didn't go through.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05986", "text": "Please help to explain to me why my new card was declined when I tried to use it at my grocery store this morning to pay for the items I needed.  I tried three times to use it and it kept being declined.  I was very embarrassed standing there trying to buy my groceries.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05987", "text": "My card payment was not successful.", "label": "declined_card_payment", "label_id": 25}
+{"id": "train-05988", "text": "Tell me why my card payment was declined.", "label": "declined_card_payment", "label_id": 25}
 {"id": "train-05989", "text": "i put in money for vacation and its not showing. i need that money today, how long will it take", "label": "pending_transfer", "label_id": 48}
 {"id": "train-05990", "text": "I can't figure out why a transfer is still pending?", "label": "pending_transfer", "label_id": 48}
 {"id": "train-05991", "text": "Transfers can take up to one day to process before departing for the beneficiary accounts. Please confirm that you've entered your account details correctly. SEPA transfers can take up to two working days, while SWIFT transfers can take up to five working days.", "label": "pending_transfer", "label_id": 48}
@@ -6269,18 +6266,17 @@
 {"id": "train-06968", "text": "Set a new PIN please.", "label": "change_pin", "label_id": 21}
 {"id": "train-06969", "text": "Can I change my PIN online?", "label": "change_pin", "label_id": 21}
 {"id": "train-06970", "text": "How do I change my PIN abroad?", "label": "change_pin", "label_id": 21}
-{"id": "train-06971", "text": "How can I change my Rowlock ?", "label": "change_pin", "label_id": 21}
 {"id": "train-06972", "text": "How can I change my old pin to a new one?", "label": "change_pin", "label_id": 21}
+{"id": "train-06973", "text": "Changing my PIN", "label": "change_pin", "label_id": 21}
 {"id": "train-06974", "text": "Can I get a new pin number at any ATM using my card?", "label": "change_pin", "label_id": 21}
 {"id": "train-06975", "text": "Please let me know how to change my PIN?", "label": "change_pin", "label_id": 21}
 {"id": "train-06976", "text": "Can I change my PIN without going to a bank branch?", "label": "change_pin", "label_id": 21}
-{"id": "train-06977", "text": "Tell me how to setup a new PIN.", "label": "change_pin", "label_id": 21}
+{"id": "train-06978", "text": "Can my PIN be changed in any cash machine?", "label": "change_pin", "label_id": 21}
 {"id": "train-06979", "text": "Can you tell me what I need to do to have my pin changed?", "label": "change_pin", "label_id": 21}
 {"id": "train-06980", "text": "Am I allowed to change my PIN anywhere?", "label": "change_pin", "label_id": 21}
 {"id": "train-06981", "text": "I want to replace my current PIN.", "label": "change_pin", "label_id": 21}
 {"id": "train-06982", "text": "Help me change my PIN.", "label": "change_pin", "label_id": 21}
 {"id": "train-06983", "text": "Are their certain cash machines where I can change my pin?", "label": "change_pin", "label_id": 21}
-{"id": "train-06984", "text": "\nWhich cash machines will allow me to change my PIN?", "label": "change_pin", "label_id": 21}
 {"id": "train-06985", "text": "How can I change my PIN?  Help.", "label": "change_pin", "label_id": 21}
 {"id": "train-06986", "text": "Do you know how to change my card PIN?", "label": "change_pin", "label_id": 21}
 {"id": "train-06987", "text": "Where do I go to change my PIN?", "label": "change_pin", "label_id": 21}
@@ -6289,10 +6285,10 @@
 {"id": "train-06990", "text": "What ATMs will allow me to change my PIN?", "label": "change_pin", "label_id": 21}
 {"id": "train-06991", "text": "Your card pin can be changed at any Visa or MasterCard ATM with Pin services, excluding countries such as Belgium, Luxembourg, Austria, Germany, Spain, and France.", "label": "change_pin", "label_id": 21}
 {"id": "train-06992", "text": "Do I have to go to an actual bank to change my PIN?", "label": "change_pin", "label_id": 21}
-{"id": "train-06993", "text": "Can I change my pin at ATMs?  If so, what ones?", "label": "change_pin", "label_id": 21}
 {"id": "train-06994", "text": "Can I change my card PIN?", "label": "change_pin", "label_id": 21}
 {"id": "train-06995", "text": "Which atms allow me to change my pin?", "label": "change_pin", "label_id": 21}
 {"id": "train-06996", "text": "Is there a way to change my PIN without having to go to the bank?", "label": "change_pin", "label_id": 21}
+{"id": "train-06997", "text": "Tell me what ATMs allow me to change my PIN.", "label": "change_pin", "label_id": 21}
 {"id": "train-06998", "text": "Can I change my PIN on holiday?", "label": "change_pin", "label_id": 21}
 {"id": "train-06999", "text": "What is the process to change my PIN?", "label": "change_pin", "label_id": 21}
 {"id": "train-07000", "text": "Please tell me how to change my pin.", "label": "change_pin", "label_id": 21}
@@ -8046,6 +8042,7 @@
 {"id": "train-08942", "text": "There has been an unusual withdrawal from my account, can you help?", "label": "cash_withdrawal_not_recognised", "label_id": 20}
 {"id": "train-08943", "text": "Some cash I didn't get shows in my app", "label": "cash_withdrawal_not_recognised", "label_id": 20}
 {"id": "train-08944", "text": "How much is the exchange fee?", "label": "exchange_charge", "label_id": 31}
+{"id": "train-08945", "text": "Are there any hidden extra fees for currency exchanges?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08946", "text": "If I exchange currencies on a frequent basis can I receive a discount?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08947", "text": "Is there any cost to change foreign money to local?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08948", "text": "What are the currency exchange fees?", "label": "exchange_charge", "label_id": 31}
@@ -8060,12 +8057,11 @@
 {"id": "train-08957", "text": "Exchange fee help?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08958", "text": "What's the exchange fee?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08959", "text": "exchanging currencies costs what?", "label": "exchange_charge", "label_id": 31}
-{"id": "train-08961", "text": "How much extra will I be charged for exchanging foreign currency?", "label": "exchange_charge", "label_id": 31}
+{"id": "train-08960", "text": "How much will I be charged for a cross-currency exchange?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08962", "text": "Do I pay extra for exchange?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08963", "text": "Do I need to pay extra for exchanging currencies?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08964", "text": "How much to exchange currencies?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08965", "text": "Could you help my figure out the exchange fee?", "label": "exchange_charge", "label_id": 31}
-{"id": "train-08966", "text": "IS there a fee to exchange currency?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08967", "text": "Do I get a discount if I exchange currencies a lot?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08968", "text": "What kind of costs are involved for exchanging currency?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08969", "text": "Are there any discounts in exchanging currencies frequently?", "label": "exchange_charge", "label_id": 31}
@@ -8074,6 +8070,7 @@
 {"id": "train-08972", "text": "would I need to pay extra for exchanging currencies?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08973", "text": "What is the charge for exchanging currencies?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08974", "text": "Are there any discounts for frequent currency exchanges?", "label": "exchange_charge", "label_id": 31}
+{"id": "train-08975", "text": "how much do I have to pay for exchange of currency?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08976", "text": "I need to exchange foreign currency will i be charged?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08977", "text": "Since I need to exchange currencies frequently, would you be able to offer me a discount?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08978", "text": "always exchanging currencies, do you offer a discount?", "label": "exchange_charge", "label_id": 31}
@@ -8082,10 +8079,10 @@
 {"id": "train-08981", "text": "I exchange my currency quite a bit.  Do I get an exchange price break?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08982", "text": "If I exchange currencies on a regular basis, is there a discount?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08983", "text": "Do you charge extra for exchanging currencies?", "label": "exchange_charge", "label_id": 31}
-{"id": "train-08986", "text": "How much does currency exchange cost?", "label": "exchange_charge", "label_id": 31}
+{"id": "train-08984", "text": "Will there be a charge for exchanging foreign currency?", "label": "exchange_charge", "label_id": 31}
+{"id": "train-08985", "text": "What's the cost for exchanges?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08987", "text": "My currencies needed to be exchanged often and I was wondering if there were any discounts available for this?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08988", "text": "is there a frequent currency discount?", "label": "exchange_charge", "label_id": 31}
-{"id": "train-08989", "text": "Would I need to pay extra for currency exchanges?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08990", "text": "Are there any extras for exchanging currency?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08991", "text": "Will I get charged on a foreign currencies exchange?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08992", "text": "Fees for currency exchange", "label": "exchange_charge", "label_id": 31}
@@ -8095,7 +8092,6 @@
 {"id": "train-08996", "text": "Do currency exchanges cost extra?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08997", "text": "Is there an additional cost to exchange currencies?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-08998", "text": "I've been to several different countries, can I exchange the cash with a discount for a large transaction?", "label": "exchange_charge", "label_id": 31}
-{"id": "train-08999", "text": "What do you charge for an exchange fee?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09000", "text": "I exchange currencies a lot.  Can I get a discount?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09001", "text": "Is there a charge for exchanging foreign currencies?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09002", "text": "What is the fee for accepting money from a foreign country?", "label": "exchange_charge", "label_id": 31}
@@ -8105,20 +8101,18 @@
 {"id": "train-09006", "text": "If I exchange foreign currency, are there any other charges?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09007", "text": "What is the cost for currency exchanges?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09008", "text": "Do yo charge a fee for exchanging foreign currencies?", "label": "exchange_charge", "label_id": 31}
-{"id": "train-09009", "text": "What is the exchange fee that is charged?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09010", "text": "How much does it cost to exchange my balance into a foreign currency?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09011", "text": "Are there discounts for frequent currency exchanges?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09012", "text": "What is the currency exchange fee?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09013", "text": "Do you offer a discount for those who perform frequent currency exchanges?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09014", "text": "What kind of charges should I expect to exchange currencies?", "label": "exchange_charge", "label_id": 31}
-{"id": "train-09015", "text": "What is your currency exchange fee?", "label": "exchange_charge", "label_id": 31}
-{"id": "train-09016", "text": "I have foreign currency i would like to change how much will it cost me?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09017", "text": "Is there a charge for exchanging foreign currency?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09018", "text": "If I exchange currency frequently, can I get a discounted rate?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09019", "text": "Will there be a cost if I exchange currency?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09020", "text": "What fee will be charged for exchanges?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09021", "text": "Can I have a discount if I exchange currency often?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09022", "text": "Will you charge me for exchanging foreign currencies?", "label": "exchange_charge", "label_id": 31}
+{"id": "train-09023", "text": "What is the rate for exchange fees?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09024", "text": "What is the charge for exchanging currency?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09025", "text": "Is there a fee for exchanging currency?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09026", "text": "Does a discount apply if I exchange currencies frequently?", "label": "exchange_charge", "label_id": 31}
@@ -8128,24 +8122,26 @@
 {"id": "train-09030", "text": "How much will I be charged for exchanging foreign currency", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09031", "text": "Will I be charged for exchanging foreign currencies?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09032", "text": "Is there a few for exchanging foreign currencies?", "label": "exchange_charge", "label_id": 31}
-{"id": "train-09034", "text": "Please provide currency exchange rates", "label": "exchange_charge", "label_id": 31}
+{"id": "train-09035", "text": "What are the charges if I exchange foreign currency?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09036", "text": "Do I get any sort of discount on volume for a lot fo currency exchanges?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09037", "text": "Any extra charges for exchanging currencies?", "label": "exchange_charge", "label_id": 31}
-{"id": "train-09039", "text": "Will there be any extra fees if I exchange currencies?", "label": "exchange_charge", "label_id": 31}
+{"id": "train-09038", "text": "Are currency exchanges free?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09040", "text": "Does it cost anything to do currency exchanges?", "label": "exchange_charge", "label_id": 31}
+{"id": "train-09041", "text": "Is it free to exchange currency?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09042", "text": "If someone in a different country sends me money, do I have to pay a fee?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09043", "text": "how much is it to exchange currency", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09044", "text": "Do I have to pay more for exchanges?", "label": "exchange_charge", "label_id": 31}
+{"id": "train-09045", "text": "Can I be charged for exchanging foreign currency?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09046", "text": "Would you be able to offer me a discount, since I need to exchange currencies frequently?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09047", "text": "Is it possible to have a discount for exchanging currency frequently?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09048", "text": "What's the fee for exchange of foreign currencies?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09049", "text": "My job requires me to do a lot of exchanging currency, and I was wondering about any possible discounts or lower prices.", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09050", "text": "I wanted to know what discounts were offered for current exchanges as it is something that occurs frequently.", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09051", "text": "Are there any fees when exchanging to foreign currencies?", "label": "exchange_charge", "label_id": 31}
-{"id": "train-09052", "text": "are there any exchange fees", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09053", "text": "Is there an extra fee to exchange currencies?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09054", "text": "What is the fee for a foreign currency exchange?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09055", "text": "Do I need to pay more for exchanging currencies?", "label": "exchange_charge", "label_id": 31}
+{"id": "train-09056", "text": "where do i find out about exchange fees", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09057", "text": "What exactly is the exchange fee?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09058", "text": "I need to exchange some foreign currency. What's the charge for doing that?", "label": "exchange_charge", "label_id": 31}
 {"id": "train-09059", "text": "Is there an additional charge to exchange currencies?", "label": "exchange_charge", "label_id": 31}
@@ -8904,9 +8900,9 @@
 {"id": "train-09894", "text": "What countries do your accounts send and receive to?", "label": "country_support", "label_id": 24}
 {"id": "train-09895", "text": "How do I get a card in the EU?", "label": "country_support", "label_id": 24}
 {"id": "train-09896", "text": "How does a US resident go about acquiring a new card?", "label": "country_support", "label_id": 24}
-{"id": "train-09897", "text": "Can you tell me the countries you operate in?", "label": "country_support", "label_id": 24}
-{"id": "train-09899", "text": "May I get one of your cards?  I live in the EU.", "label": "country_support", "label_id": 24}
+{"id": "train-09898", "text": "As far as courtries go which ones are supported?", "label": "country_support", "label_id": 24}
 {"id": "train-09900", "text": "can i get a card if I live in the usa?", "label": "country_support", "label_id": 24}
+{"id": "train-09901", "text": "What countries do you operate in?", "label": "country_support", "label_id": 24}
 {"id": "train-09902", "text": "Where are you present globally?", "label": "country_support", "label_id": 24}
 {"id": "train-09903", "text": "What are the countries that you operate in?", "label": "country_support", "label_id": 24}
 {"id": "train-09904", "text": "Which countries are supported", "label": "country_support", "label_id": 24}
@@ -8914,16 +8910,15 @@
 {"id": "train-09906", "text": "Is it possible to get one of your cards in the European Union?", "label": "country_support", "label_id": 24}
 {"id": "train-09907", "text": "Are you located in other countries?", "label": "country_support", "label_id": 24}
 {"id": "train-09908", "text": "Although I am not located in the UK area, may i still receive a card?", "label": "country_support", "label_id": 24}
-{"id": "train-09909", "text": "can usa residents get a card?", "label": "country_support", "label_id": 24}
-{"id": "train-09911", "text": "What countries are you available in?", "label": "country_support", "label_id": 24}
+{"id": "train-09910", "text": "What countries can I use my account in?", "label": "country_support", "label_id": 24}
 {"id": "train-09912", "text": "Is it possible for a person who lives in the US to get a card?", "label": "country_support", "label_id": 24}
+{"id": "train-09914", "text": "Are cards issued to people living in the US?", "label": "country_support", "label_id": 24}
 {"id": "train-09915", "text": "In which countries does your app work", "label": "country_support", "label_id": 24}
 {"id": "train-09916", "text": "Any chance of getting the card outside the UK?", "label": "country_support", "label_id": 24}
 {"id": "train-09917", "text": "Which countries do you work with?", "label": "country_support", "label_id": 24}
 {"id": "train-09918", "text": "I would like to know the countries you are offer services in?", "label": "country_support", "label_id": 24}
 {"id": "train-09919", "text": "Can I get a card in the US?", "label": "country_support", "label_id": 24}
 {"id": "train-09920", "text": "Can I get support?", "label": "country_support", "label_id": 24}
-{"id": "train-09921", "text": "I don't live in the UK. Can I still get a card?", "label": "country_support", "label_id": 24}
 {"id": "train-09922", "text": "Can you tell me what countries you offer support for?", "label": "country_support", "label_id": 24}
 {"id": "train-09923", "text": "Can I use it outside of Europe?", "label": "country_support", "label_id": 24}
 {"id": "train-09924", "text": "Can I apply for one of your cards if I live in the EU?", "label": "country_support", "label_id": 24}
@@ -8937,18 +8932,17 @@
 {"id": "train-09932", "text": "How do I sign up for a card if I'm in America?", "label": "country_support", "label_id": 24}
 {"id": "train-09933", "text": "Will my new card work outside of the EU?", "label": "country_support", "label_id": 24}
 {"id": "train-09934", "text": "Is it possible to get a card when i'm not in the UK?", "label": "country_support", "label_id": 24}
-{"id": "train-09935", "text": "Can I get a card if I don't reside in the UK?", "label": "country_support", "label_id": 24}
 {"id": "train-09936", "text": "If I don't live in the UK, can I get a card?", "label": "country_support", "label_id": 24}
+{"id": "train-09937", "text": "can I use it in any country?", "label": "country_support", "label_id": 24}
 {"id": "train-09938", "text": "What countries are you issuing cards for?", "label": "country_support", "label_id": 24}
 {"id": "train-09939", "text": "Can I get a card? I live in the US.", "label": "country_support", "label_id": 24}
 {"id": "train-09940", "text": "I would like to get your card in EU. Is that possible?", "label": "country_support", "label_id": 24}
-{"id": "train-09942", "text": "I have my residency in the US, but I would love to get a card.", "label": "country_support", "label_id": 24}
+{"id": "train-09941", "text": "Do you offer cards for those in other countries?", "label": "country_support", "label_id": 24}
 {"id": "train-09943", "text": "I reside in the US, but I want a card.", "label": "country_support", "label_id": 24}
 {"id": "train-09944", "text": "are there any country restrictions?", "label": "country_support", "label_id": 24}
 {"id": "train-09945", "text": "How do I find out what countries you service and what countries you do not?", "label": "country_support", "label_id": 24}
 {"id": "train-09946", "text": "what countries can i use my card in", "label": "country_support", "label_id": 24}
 {"id": "train-09947", "text": "What countries can I use your services?", "label": "country_support", "label_id": 24}
-{"id": "train-09948", "text": "I live in the EU.  Can I order one of your cards?", "label": "country_support", "label_id": 24}
 {"id": "train-09949", "text": "Where can I get a card in the EU?", "label": "country_support", "label_id": 24}
 {"id": "train-09950", "text": "Can I get a card that works in other countries like Africa and Indonesia?", "label": "country_support", "label_id": 24}
 {"id": "train-09951", "text": "Are you available in my country?", "label": "country_support", "label_id": 24}
@@ -8957,6 +8951,7 @@
 {"id": "train-09954", "text": "Which countries do you support?", "label": "country_support", "label_id": 24}
 {"id": "train-09955", "text": "How do I know which countries you provide service in?", "label": "country_support", "label_id": 24}
 {"id": "train-09956", "text": "Please tell me how to get a card if I reside in the US.", "label": "country_support", "label_id": 24}
+{"id": "train-09957", "text": "What countries have access to this service.", "label": "country_support", "label_id": 24}
 {"id": "train-09958", "text": "I live in America, but I would like a card.", "label": "country_support", "label_id": 24}
 {"id": "train-09959", "text": "Do you issue cards for someone living in the US?", "label": "country_support", "label_id": 24}
 {"id": "train-09960", "text": "Is this card available to Americans?", "label": "country_support", "label_id": 24}
@@ -8964,9 +8959,9 @@
 {"id": "train-09962", "text": "If I don't live in the UK, can I still get a card?", "label": "country_support", "label_id": 24}
 {"id": "train-09963", "text": "Is there anywhere  In the  Eu  this card can not be delivered in", "label": "country_support", "label_id": 24}
 {"id": "train-09964", "text": "I'm not in the UK, but can I still get a card?", "label": "country_support", "label_id": 24}
-{"id": "train-09965", "text": "In which countries can I get a card?", "label": "country_support", "label_id": 24}
 {"id": "train-09966", "text": "Can someone in the US have a card?", "label": "country_support", "label_id": 24}
-{"id": "train-09968", "text": "You operate in which countries?", "label": "country_support", "label_id": 24}
+{"id": "train-09967", "text": "Can I have a card even if I am not living in the UK?", "label": "country_support", "label_id": 24}
+{"id": "train-09969", "text": "i want to get a card but i live in the US", "label": "country_support", "label_id": 24}
 {"id": "train-09970", "text": "What are your supported countries?", "label": "country_support", "label_id": 24}
 {"id": "train-09971", "text": "where do you have locations at", "label": "country_support", "label_id": 24}
 {"id": "train-09972", "text": "Do you support countries other than mine?", "label": "country_support", "label_id": 24}
@@ -8975,7 +8970,6 @@
 {"id": "train-09975", "text": "I live in the EU, can I get one of your cards?", "label": "country_support", "label_id": 24}
 {"id": "train-09976", "text": "Can an American resident apply to get a card?", "label": "country_support", "label_id": 24}
 {"id": "train-09977", "text": "What countries can I use the card in?", "label": "country_support", "label_id": 24}
-{"id": "train-09978", "text": "I need a new card and I live in the United States.", "label": "country_support", "label_id": 24}
 {"id": "train-09979", "text": "Supported countries", "label": "country_support", "label_id": 24}
 {"id": "train-09980", "text": "What are the countries you support.", "label": "country_support", "label_id": 24}
 {"id": "train-09981", "text": "Which countries are you in?", "label": "country_support", "label_id": 24}
@@ -8993,8 +8987,9 @@
 {"id": "train-09993", "text": "can I use it all over the world?", "label": "country_support", "label_id": 24}
 {"id": "train-09994", "text": "Do you work in Greece?", "label": "country_support", "label_id": 24}
 {"id": "train-09995", "text": "What countries do your accounts support?", "label": "country_support", "label_id": 24}
+{"id": "train-09996", "text": "I live in the US and I would like to get a card. How do I go about getting one?", "label": "country_support", "label_id": 24}
 {"id": "train-09997", "text": "I just moved to the US how do I get a card?", "label": "country_support", "label_id": 24}
+{"id": "train-09998", "text": "You provide support in what countries?", "label": "country_support", "label_id": 24}
 {"id": "train-09999", "text": "What countries are you supporting?", "label": "country_support", "label_id": 24}
-{"id": "train-10000", "text": "What countries are getting support?", "label": "country_support", "label_id": 24}
 {"id": "train-10001", "text": "Are cards available in the EU?", "label": "country_support", "label_id": 24}
 {"id": "train-10002", "text": "Which countries are represented?", "label": "country_support", "label_id": 24}
