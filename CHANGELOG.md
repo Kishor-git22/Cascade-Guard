@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.8.2](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.8.1...v1.8.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* drop Banking77 train texts that also appear in test ([2c3b0e5](https://github.com/Kishor-git22/Cascade-Guard/commit/2c3b0e516ab8a516c617bce385e6c91b2eb34ff7))
+
+
+### Maintenance
+
+* **deps:** bump the actions-minor-patch group with 2 updates ([a4d1313](https://github.com/Kishor-git22/Cascade-Guard/commit/a4d1313f5a2b9473f42b8382d7b7796995cd8ee3))
+* **deps:** bump the gomod-minor-patch group in /go with 3 updates ([9c2ce7d](https://github.com/Kishor-git22/Cascade-Guard/commit/9c2ce7d171203da16b1a181a100eb92a1190cd65))
+
 ## [1.8.1](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.8.0...v1.8.1) (2026-12-21)
 
 
