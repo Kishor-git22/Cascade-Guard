@@ -9,14 +9,22 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-from collections.abc import Iterable, Sequence
+from collections.abc import Sequence
 from pathlib import Path
 
-from prepare_data import Row, read_jsonl, shared_texts
+from prepare_data import LeakageError, Row, check_no_leakage, drop_test_duplicates, read_jsonl
 
-
-class LeakageError(RuntimeError):
-    """The frozen test split overlaps the data used to train or calibrate."""
+# The leakage helpers live in prepare_data (#88) and are re-exported for the spike.
+__all__ = [
+    "LeakageError",
+    "check_no_leakage",
+    "conformal_qhat",
+    "decision",
+    "drop_test_duplicates",
+    "load_splits",
+    "prediction_set",
+    "summarise",
+]
 
 
 def load_splits(splits_dir: Path) -> dict[str, list[Row]]:
@@ -31,31 +39,6 @@ def load_splits(splits_dir: Path) -> dict[str, list[Row]]:
             raise LeakageError(f"{name} does not match MANIFEST.json (sha256 {digest[:12]})")
         out[name] = read_jsonl(path)
     return out
-
-
-def _norm(text: str) -> str:
-    return " ".join(text.lower().split())
-
-
-def drop_test_duplicates(rows: Iterable[Row], test: Iterable[Row]) -> tuple[list[Row], int]:
-    """Remove rows whose text (case and space folded) also appears in test.
-
-    Banking77's upstream train and test share a few texts; the test split stays frozen,
-    so the duplicates are dropped from the training side.
-    """
-    rows = list(rows)
-    test_texts = {_norm(r.text) for r in test}
-    kept = [r for r in rows if _norm(r.text) not in test_texts]
-    return kept, len(rows) - len(kept)
-
-
-def check_no_leakage(train: Iterable[Row], calib: Iterable[Row], test: Iterable[Row]) -> None:
-    """Refuse to run if any test text also appears in train or calib."""
-    test = list(test)
-    for name, rows in (("train", train), ("calib", calib)):
-        overlap = shared_texts(rows, test)
-        if overlap:
-            raise LeakageError(f"{overlap} test texts also appear in {name}")
 
 
 def conformal_qhat(true_probs: Sequence[float], alpha: float) -> float:

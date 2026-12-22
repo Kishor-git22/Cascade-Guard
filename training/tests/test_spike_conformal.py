@@ -90,7 +90,7 @@ def test_real_splits_pass_manifest_and_leakage_checks():
 
     splits = load_splits(Path(__file__).resolve().parents[2] / "data" / "splits")
     train, dropped = drop_test_duplicates(splits["train"], splits["test"])
-    assert dropped == 7  # upstream Banking77 train/test duplicates, all same label
+    assert dropped == 0  # prepare_data already drops the 7 upstream duplicates (#88)
     check_no_leakage(train, splits["calib"], splits["test"])
 
 

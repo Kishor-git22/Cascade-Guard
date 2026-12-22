@@ -47,7 +47,26 @@ def test_split_sizes_match_banking77() -> None:
     calib = pd.read_jsonl(SPLITS / "calib.jsonl")
     test = pd.read_jsonl(SPLITS / "test.jsonl")
     assert len(test) == 3080
-    assert len(train) + len(calib) == 10003
+    # Upstream train has 10,003 rows; the texts also in test are dropped (#88).
+    assert len(train) + len(calib) == 10003 - 7
+
+
+def test_manifest_records_the_dropped_test_duplicates(manifest: dict) -> None:
+    assert manifest["dropped_test_duplicates"] == 7
+
+
+def test_test_split_is_unchanged(manifest: dict) -> None:
+    sha = "1df800d558a3b1b701bf414006c4ebf15ee3f91fb68770d1d0683546012334b7"
+    assert manifest["files"]["test"]["sha256"] == sha
+    assert pd.sha256_file(SPLITS / "test.jsonl") == sha
+
+
+def test_no_test_text_in_train_or_calib() -> None:
+    pd.check_no_leakage(
+        pd.read_jsonl(SPLITS / "train.jsonl"),
+        pd.read_jsonl(SPLITS / "calib.jsonl"),
+        pd.read_jsonl(SPLITS / "test.jsonl"),
+    )
 
 
 def test_no_row_in_two_splits() -> None:

@@ -214,8 +214,9 @@ Hinglish: not run. The 50-ticket draft set (#26) does not exist yet.
   loaded with `weights_only=True`, `trust_remote_code=False`.
 - Training: {args.epochs} epochs, lr {args.lr}, batch {args.batch}, max length {args.max_len},
   seed {args.seed}, AdamW, linear schedule with 6% warm-up.
-- Data: `train` minus {dropped} rows whose text also appears in `test` (upstream Banking77
-  duplicates); `calib` and `test` unchanged. Manifest SHA-256 and leakage checks passed.
+- Data: splits as in `MANIFEST.json`; `prepare_data` already dropped the train texts that
+  also appear in `test` (#88), and {dropped} more were dropped here. Manifest SHA-256 and
+  leakage checks passed.
 - Environment: {platform.machine()} {platform.system()}, device `{dev}`, torch {torch.__version__},
   transformers {transformers.__version__}. Wall time {(time.time() - started) / 60:.1f} min.
 - LLM calls: none.

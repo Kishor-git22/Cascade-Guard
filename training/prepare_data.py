@@ -45,6 +45,10 @@ class ChecksumError(RuntimeError):
     """A downloaded file does not match its pinned SHA-256."""
 
 
+class LeakageError(RuntimeError):
+    """A test text also appears in train or calib."""
+
+
 @dataclass(frozen=True)
 class Row:
     id: str
@@ -148,13 +152,14 @@ def read_jsonl(path: Path) -> list[Row]:
         return [Row(**json.loads(line)) for line in f if line.strip()]
 
 
-def build_manifest(files: dict[str, Path], counts: dict[str, int]) -> dict:
+def build_manifest(files: dict[str, Path], counts: dict[str, int], dropped: int = 0) -> dict:
     return {
         "dataset": DATASET,
         "revision": REVISION,
         "license": LICENSE,
         "seed": SEED,
         "calib_fraction": CALIB_FRACTION,
+        "dropped_test_duplicates": dropped,
         "raw_sha256": {split: sha for split, (_, sha) in RAW_FILES.items()},
         "files": {
             name: {"path": path.name, "rows": counts[name], "sha256": sha256_file(path)}
@@ -163,13 +168,31 @@ def build_manifest(files: dict[str, Path], counts: dict[str, int]) -> dict:
     }
 
 
+def fold(text: str) -> str:
+    """Case and space folded text, for duplicate checks."""
+    return " ".join(text.lower().split())
+
+
 def shared_texts(a: Iterable[Row], b: Iterable[Row]) -> int:
     """Count distinct texts that appear in both row sets (case and space folded)."""
+    return len({fold(r.text) for r in a} & {fold(r.text) for r in b})
 
-    def norm(rows: Iterable[Row]) -> set[str]:
-        return {" ".join(r.text.lower().split()) for r in rows}
 
-    return len(norm(a) & norm(b))
+def drop_test_duplicates(rows: Iterable[Row], test: Iterable[Row]) -> tuple[list[Row], int]:
+    """Remove rows whose folded text also appears in test. Test itself is never changed."""
+    rows = list(rows)
+    test_texts = {fold(r.text) for r in test}
+    kept = [r for r in rows if fold(r.text) not in test_texts]
+    return kept, len(rows) - len(kept)
+
+
+def check_no_leakage(train: Iterable[Row], calib: Iterable[Row], test: Iterable[Row]) -> None:
+    """Raise LeakageError if any test text also appears in train or calib."""
+    test = list(test)
+    for name, rows in (("train", train), ("calib", calib)):
+        overlap = shared_texts(rows, test)
+        if overlap:
+            raise LeakageError(f"{overlap} test texts also appear in {name}")
 
 
 def main() -> int:
@@ -181,7 +204,9 @@ def main() -> int:
 
     train_all = read_rows(train_raw, "train", names)
     test = read_rows(test_raw, "test", names)
+    train_all, dropped = drop_test_duplicates(train_all, test)
     train, calib = stratified_split(train_all, CALIB_FRACTION, SEED)
+    check_no_leakage(train, calib, test)
 
     SPLITS_DIR.mkdir(parents=True, exist_ok=True)
     files = {
@@ -196,11 +221,12 @@ def main() -> int:
     labels_path.write_text(json.dumps(names, indent=2) + "\n", encoding="utf-8")
 
     counts = {"train": len(train), "calib": len(calib), "test": len(test), "labels": len(names)}
-    manifest = build_manifest({**files, "labels": labels_path}, counts)
+    manifest = build_manifest({**files, "labels": labels_path}, counts, dropped)
     (SPLITS_DIR / "MANIFEST.json").write_text(
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
     )
     print(f"train={len(train)} calib={len(calib)} test={len(test)} labels={len(names)}")
+    print(f"train rows dropped because their text is in test: {dropped}")
     print(f"texts shared by train and calib: {shared_texts(train, calib)}")
     return 0
 

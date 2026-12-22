@@ -157,7 +157,7 @@ cascadeguard/
 | `hinglish_300.jsonl` (ours) | Realistic India test | 300 Banking77 test messages rewritten by the LLM into Hindi and Hinglish, then checked line by line by me |
 
 **Splits (frozen in Phase 1):**
-- Banking77 train → 90% `train`, 10% `calib` (stratified, seed 42). `calib` is used only for temperature scaling and conformal calibration.
+- Banking77 train → 90% `train`, 10% `calib` (stratified, seed 42). Train texts that also appear in test (case and space folded) are dropped first, and the count is recorded in the manifest (#88). `calib` is used only for temperature scaling and conformal calibration.
 - Banking77 test → `test` (never touched for training or calibration).
 - Write `data/splits/MANIFEST.json` with row counts and SHA256 of each file. A test checks the manifest on every run.
 
