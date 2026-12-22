@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.8.1](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.8.0...v1.8.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* report LLM cache hits from the gateway, not from a zero cost ([8fe3d4a](https://github.com/Kishor-git22/Cascade-Guard/commit/8fe3d4a2ea4c1ae1bbdf05dc1304011486730db1))
+
+
+### Maintenance
+
+* add the LLM-only baseline results on the Banking77 test split ([95de046](https://github.com/Kishor-git22/Cascade-Guard/commit/95de046b94a472585855c59b2862579f66d55daf))
+* run the LLM-only baseline and commit the results table ([d3e6f43](https://github.com/Kishor-git22/Cascade-Guard/commit/d3e6f43a0ea7c9a5e0a1bf1101ae30228cce7505))
+
 ## [1.8.0](https://github.com/Kishor-git22/Cascade-Guard/compare/v1.7.0...v1.8.0) (2026-12-21)
 
 
