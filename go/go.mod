@@ -8,7 +8,7 @@ tool (
 )
 
 require (
-	github.com/anthropics/anthropic-sdk-go/v2 v2.22.0
+	github.com/anthropics/anthropic-sdk-go/v2 v2.26.0
 	go.yaml.in/yaml/v3 v3.0.6
 	golang.org/x/sync v0.25.0
 	golang.org/x/time v0.16.0
