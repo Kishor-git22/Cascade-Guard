@@ -154,7 +154,7 @@ jobs:
           --config p/secrets --config p/owasp-top-ten
           --config p/python --config p/golang --config p/rust
           --error --metrics off
-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
           tool: cargo-deny@0.22.3
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
@@ -182,7 +182,7 @@ jobs:
         if: contains(fromJSON(needs.changes.outputs.targets), 'rust')
         with:
           workspaces: crates
-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         if: contains(fromJSON(needs.changes.outputs.targets), 'rust')
         with:
           tool: cargo-llvm-cov@0.9.4
